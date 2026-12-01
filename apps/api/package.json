@@ -30,7 +30,7 @@
     "jsonwebtoken": "^9.0.2",
     "node-pg-migrate": "^7.9.1",
     "pg": "^8.23.1",
-    "postgraphile": "^4.13.0"
+    "postgraphile": "^5.2.1"
   },
   "devDependencies": {
     "@types/bcrypt": "^5.0.2",
