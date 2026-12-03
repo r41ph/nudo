@@ -44,3 +44,44 @@ export function stripUnknownMarks<T>(value: T): T {
 
   return (changed ? next : value) as T;
 }
+
+const BLOCKQUOTE = 'blockquote';
+const PARAGRAPH = 'p';
+
+const isTextLeaf = (node: unknown) =>
+  !!node && typeof node === 'object' && typeof (node as Node).text === 'string';
+
+// Before Plate 53 a blockquote was a text block holding leaves directly; now it
+// is a container of blocks. Plate's normalizer would convert these too, but
+// only as editor operations after mount, which autosave reads as an edit.
+// Done here instead so opening an old document stays clean. Returns the
+// original reference when there is nothing to upgrade.
+export function upgradeLegacyBlockquotes<T>(value: T): T {
+  if (!Array.isArray(value)) return value;
+
+  let changed = false;
+
+  const next = value.map((node) => {
+    if (!node || typeof node !== 'object') return node;
+
+    const current = node as Node;
+    if (!Array.isArray(current.children)) return node;
+
+    // A flat quote only ever held leaves and inlines, so one paragraph keeps it.
+    if (current.type === BLOCKQUOTE && current.children.some(isTextLeaf)) {
+      changed = true;
+      return {
+        ...current,
+        children: [{ type: PARAGRAPH, children: current.children }],
+      };
+    }
+
+    const children = upgradeLegacyBlockquotes(current.children);
+    if (children === current.children) return node;
+
+    changed = true;
+    return { ...current, children };
+  });
+
+  return (changed ? next : value) as T;
+}

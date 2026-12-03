@@ -37,7 +37,10 @@ import { FontSizeToolbarButton } from '@ui/components/editor/font-size-toolbar-b
 import { FontColorToolbarButton } from '@ui/components/editor/font-color-toolbar-button';
 import { setBlockType } from '@ui/components/editor/transforms';
 import { BlockToolbarButton } from '@ui/components/editor/block-toolbar-button';
-import { stripUnknownMarks } from '@ui/components/editor/sanitize-content';
+import {
+  stripUnknownMarks,
+  upgradeLegacyBlockquotes,
+} from '@ui/components/editor/sanitize-content';
 import { ToolbarCustomButton } from '../toolbar-custom-button/toolbar-custom-button';
 
 export function PlateEditor({
@@ -70,7 +73,7 @@ export function PlateEditor({
     ],
     value:
       initialContent && initialContent.length > 0
-        ? stripUnknownMarks(initialContent as Value)
+        ? upgradeLegacyBlockquotes(stripUnknownMarks(initialContent as Value))
         : undefined,
   });
 
