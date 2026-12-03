@@ -7,7 +7,10 @@ import { AlignKit } from '@ui/components/editor/plugins/align-kit';
 import { BasicNodesKit } from '@ui/components/editor/plugins/basic-nodes-kit';
 import { FontKit } from '@ui/components/editor/plugins/font-kit';
 import { setBlockType } from '@ui/components/editor/transforms';
-import { stripUnknownMarks } from '@ui/components/editor/sanitize-content';
+import {
+  stripUnknownMarks,
+  upgradeLegacyBlockquotes,
+} from '@ui/components/editor/sanitize-content';
 import { TOOLBAR_TOOLS } from '@web/features/toolbar/toolbar.constants';
 
 // Lives here because packages/ui has no test runner. Exercises the production
@@ -52,14 +55,19 @@ describe('editor toolbar tools', () => {
       expect(firstBlock(editor).type).toBe(KEYS.p);
     });
 
-    it('Paragraph (¶) converts a blockquote back to body text', () => {
+    it('Paragraph (¶) takes a paragraph out of a blockquote', () => {
       const editor = makeEditor([
-        { type: KEYS.blockquote, children: [{ text: 'Quote' }] },
+        {
+          type: KEYS.blockquote,
+          children: [{ type: KEYS.p, children: [{ text: 'Quote' }] }],
+        },
       ]);
 
       setBlockType(editor, KEYS.p);
 
-      expect(firstBlock(editor).type).toBe(KEYS.p);
+      expect(editor.children).toEqual([
+        { type: KEYS.p, children: [{ text: 'Quote' }] },
+      ]);
     });
 
     it('Paragraph (¶) never writes a `pilcrow` mark onto the text', () => {
@@ -92,14 +100,19 @@ describe('editor toolbar tools', () => {
       }
     });
 
-    it('Blockquote toggles the block type', () => {
-      const editor = makeEditor(paragraph());
+    it('Blockquote wraps a paragraph and unwraps it again', () => {
+      const editor = makeEditor(paragraph('Quote'));
 
       editor.tf.blockquote.toggle();
-      expect(firstBlock(editor).type).toBe(KEYS.blockquote);
+      expect(editor.children).toEqual([
+        {
+          type: KEYS.blockquote,
+          children: [{ type: KEYS.p, children: [{ text: 'Quote' }] }],
+        },
+      ]);
 
       editor.tf.blockquote.toggle();
-      expect(firstBlock(editor).type).toBe(KEYS.p);
+      expect(editor.children).toEqual(paragraph('Quote'));
     });
   });
 
@@ -183,6 +196,42 @@ describe('editor toolbar tools', () => {
           children: [{ type: KEYS.p, children: [{ text: 'Quote' }] }],
         },
       ]);
+    });
+
+    it('wraps the leaves of a pre-Plate-53 flat blockquote in a paragraph', () => {
+      const value = [
+        { type: KEYS.p, children: [{ text: 'Before' }] },
+        {
+          type: KEYS.blockquote,
+          id: 'q1',
+          children: [{ text: 'An old ' }, { text: 'quote', bold: true }],
+        },
+      ];
+
+      expect(upgradeLegacyBlockquotes(value)).toEqual([
+        { type: KEYS.p, children: [{ text: 'Before' }] },
+        {
+          type: KEYS.blockquote,
+          id: 'q1',
+          children: [
+            {
+              type: KEYS.p,
+              children: [{ text: 'An old ' }, { text: 'quote', bold: true }],
+            },
+          ],
+        },
+      ]);
+    });
+
+    it('leaves a container blockquote untouched, by reference', () => {
+      const value = [
+        {
+          type: KEYS.blockquote,
+          children: [{ type: KEYS.p, children: [{ text: 'A new quote' }] }],
+        },
+      ];
+
+      expect(upgradeLegacyBlockquotes(value)).toBe(value);
     });
 
     it('returns the original reference when there is nothing to strip', () => {

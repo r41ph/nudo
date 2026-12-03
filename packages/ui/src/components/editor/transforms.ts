@@ -49,21 +49,23 @@ export const setBlockType = (
       }
     };
 
-    if (at) {
-      const entry = editor.api.node<TElement>(at);
+    const entry = at ? editor.api.node<TElement>(at) : undefined;
 
-      if (entry) {
-        setEntry(entry);
-
-        return;
-      }
+    if (entry) {
+      setEntry(entry);
+    } else {
+      editor.api.blocks({ mode: 'lowest' }).forEach(setEntry);
     }
 
-    const entries = editor.api.blocks({ mode: 'lowest' });
-
-    entries.forEach((entry) => {
-      setEntry(entry);
-    });
+    // Blockquotes are containers since Plate 53: the lowest block inside one
+    // is already a paragraph, so ¶ has to lift it out to mean "plain text".
+    if (type === KEYS.p) {
+      editor.tf.unwrapNodes({
+        ...(entry ? { at: entry[1] } : {}),
+        match: { type: editor.getType(KEYS.blockquote) },
+        split: true,
+      });
+    }
   });
 };
 
