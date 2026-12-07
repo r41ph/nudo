@@ -1,11 +1,15 @@
 'use client';
 
-import type { PlateEditor } from 'platejs/react';
-
-import { type NodeEntry, type Path, type TElement, KEYS } from 'platejs';
+import {
+  type NodeEntry,
+  type Path,
+  type SlateEditor,
+  type TElement,
+  KEYS,
+} from 'platejs';
 
 const setList = (
-  editor: PlateEditor,
+  editor: SlateEditor,
   type: string,
   entry: NodeEntry<TElement>
 ) => {
@@ -22,7 +26,7 @@ const setList = (
 
 const setBlockMap: Record<
   string,
-  (editor: PlateEditor, type: string, entry: NodeEntry<TElement>) => void
+  (editor: SlateEditor, type: string, entry: NodeEntry<TElement>) => void
 > = {
   [KEYS.listTodo]: setList,
   [KEYS.ol]: setList,
@@ -30,7 +34,7 @@ const setBlockMap: Record<
 };
 
 export const setBlockType = (
-  editor: PlateEditor,
+  editor: SlateEditor,
   type: string,
   { at }: { at?: Path } = {}
 ) => {
@@ -57,16 +61,46 @@ export const setBlockType = (
       editor.api.blocks({ mode: 'lowest' }).forEach(setEntry);
     }
 
-    // Blockquotes are containers since Plate 53: the lowest block inside one
-    // is already a paragraph, so ¶ has to lift it out to mean "plain text".
-    if (type === KEYS.p) {
-      editor.tf.unwrapNodes({
-        ...(entry ? { at: entry[1] } : {}),
-        match: { type: editor.getType(KEYS.blockquote) },
-        split: true,
-      });
+    // Blockquotes are containers since Plate 53, so turning a quoted line into
+    // text or a heading means lifting it out, as it did when quotes were flat.
+    if (type !== KEYS.blockquote) {
+      liftOutOfBlockquote(editor, entry?.[1]);
     }
   });
+};
+
+// `split` lifts only the selected blocks, leaving the rest of the quote, and
+// `all` clears nested quotes too (pasted HTML can create them).
+const liftOutOfBlockquote = (editor: SlateEditor, at?: Path) => {
+  editor.tf.unwrapNodes({
+    ...(at ? { at } : {}),
+    match: { type: editor.getType(KEYS.blockquote) },
+    mode: 'all',
+    split: true,
+  });
+};
+
+const isInBlockquote = (editor: SlateEditor) =>
+  editor.api.some({ match: { type: editor.getType(KEYS.blockquote) } });
+
+// Plate's own toggle unwraps the whole quote when turning it off; this keeps
+// the Quote button consistent with ¶, which lifts only the selected blocks.
+export const toggleBlockquote = (editor: SlateEditor) => {
+  if (isInBlockquote(editor)) {
+    liftOutOfBlockquote(editor);
+  } else {
+    editor.tf.toggleBlock(editor.getType(KEYS.blockquote), { wrap: true });
+  }
+};
+
+// For the block shortcuts, whose Plate default (`toggleBlock`) only retypes
+// the block inside a quote and never leaves it.
+export const toggleBlockType = (editor: SlateEditor, type: string) => {
+  const isActive =
+    type !== KEYS.p &&
+    editor.api.some({ match: { type: editor.getType(type) }, mode: 'lowest' });
+
+  setBlockType(editor, isActive ? KEYS.p : type);
 };
 
 export const getBlockType = (block: TElement) => {

@@ -36,10 +36,37 @@ const storyContent = normalizeNodeId([
   },
 ]);
 
+// Documents saved before Plate 53 store a quote's text directly inside it.
+const legacyQuoteContent = normalizeNodeId([
+  {
+    children: [{ text: 'A document saved before Plate 53' }],
+    type: 'h1',
+  },
+  {
+    children: [{ text: 'An old flat quote, holding text directly.' }],
+    type: 'blockquote',
+  },
+  {
+    children: [
+      {
+        children: [{ text: 'A current quote, first paragraph.' }],
+        type: 'p',
+      },
+      {
+        children: [{ text: 'A current quote, second paragraph.' }],
+        type: 'p',
+      },
+    ],
+    type: 'blockquote',
+  },
+]);
+
 function MainEditorWithDialog({
   enabledTools: initialEnabledTools,
+  content = storyContent,
 }: {
   enabledTools: ToolbarToolName[];
+  content?: unknown[];
 }) {
   const [dialogState, setDialog] = useAtom(dialogAtom);
   const enabledTools = useAtomValue(enabledToolsAtom);
@@ -57,7 +84,7 @@ function MainEditorWithDialog({
       handleEditToolbarDialog={() =>
         setDialog({ activeDialog: DIALOG.EDITOR_TOOLBAR })
       }
-      initialContent={storyContent}
+      initialContent={content}
       onContentChange={() => {}}
     >
       <EditorToolbarDialog />
@@ -101,4 +128,18 @@ export const BlockTypeTools: Story = {
   args: {
     enabledTools: ['paragraph', 'headings', 'blockquote'],
   },
+};
+
+// Both quotes should render alike. ¶, a heading or the Quote button on one
+// paragraph of the second quote should lift only that paragraph out.
+export const LegacyBlockquotes: Story = {
+  args: {
+    enabledTools: ['paragraph', 'headings', 'blockquote'],
+  },
+  render: (args) => (
+    <MainEditorWithDialog
+      enabledTools={args.enabledTools}
+      content={legacyQuoteContent}
+    />
+  ),
 };

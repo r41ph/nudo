@@ -6,7 +6,10 @@ import { KEYS } from 'platejs';
 import { AlignKit } from '@ui/components/editor/plugins/align-kit';
 import { BasicNodesKit } from '@ui/components/editor/plugins/basic-nodes-kit';
 import { FontKit } from '@ui/components/editor/plugins/font-kit';
-import { setBlockType } from '@ui/components/editor/transforms';
+import {
+  setBlockType,
+  toggleBlockquote,
+} from '@ui/components/editor/transforms';
 import {
   stripUnknownMarks,
   upgradeLegacyBlockquotes,
@@ -41,6 +44,16 @@ const heading = (text = 'Chapter One'): Value => [
 const paragraph = (text = 'Chapter One'): Value => [
   { type: KEYS.p, children: [{ text }] },
 ];
+
+type Node = Value[number];
+const quoted = (text: string): Node => ({
+  type: KEYS.p,
+  children: [{ text }],
+});
+const quote = (...children: Node[]): Node => ({
+  type: KEYS.blockquote,
+  children,
+});
 
 const firstBlock = (editor: Editor) => editor.children[0] as unknown as Block;
 const firstLeaf = (editor: Editor) => firstBlock(editor).children[0];
@@ -100,19 +113,97 @@ describe('editor toolbar tools', () => {
       }
     });
 
+    it('Headings take a paragraph out of a blockquote', () => {
+      const editor = makeEditor([quote(quoted('Quote'))]);
+
+      setBlockType(editor, 'h1');
+
+      expect(editor.children).toEqual([
+        { type: 'h1', children: [{ text: 'Quote' }] },
+      ]);
+    });
+
+    it('Paragraph (¶) takes a paragraph out of nested blockquotes', () => {
+      const editor = makeEditor([quote(quote(quoted('Deep')))]);
+
+      setBlockType(editor, KEYS.p);
+
+      expect(editor.children).toEqual([quoted('Deep')]);
+    });
+
     it('Blockquote wraps a paragraph and unwraps it again', () => {
       const editor = makeEditor(paragraph('Quote'));
 
-      editor.tf.blockquote.toggle();
-      expect(editor.children).toEqual([
-        {
-          type: KEYS.blockquote,
-          children: [{ type: KEYS.p, children: [{ text: 'Quote' }] }],
-        },
-      ]);
+      toggleBlockquote(editor);
+      expect(editor.children).toEqual([quote(quoted('Quote'))]);
 
-      editor.tf.blockquote.toggle();
+      toggleBlockquote(editor);
       expect(editor.children).toEqual(paragraph('Quote'));
+    });
+
+    it.each([
+      ['Blockquote', toggleBlockquote],
+      ['Paragraph (¶)', (e: Editor) => setBlockType(e, KEYS.p)],
+    ])(
+      '%s lifts only the selected paragraph out of a longer quote',
+      (_label, transform) => {
+        const editor = makeEditor([
+          quote(quoted('One'), quoted('Two'), quoted('Three')),
+        ]);
+        editor.tf.select([0, 1]);
+
+        transform(editor);
+
+        expect(editor.children).toEqual([
+          quote(quoted('One')),
+          quoted('Two'),
+          quote(quoted('Three')),
+        ]);
+      }
+    );
+  });
+
+  describe('block shortcuts', () => {
+    const pressShortcut = (editor: Editor, plugin: string, name: string) =>
+      editor.getPlugin({ key: plugin }).shortcuts[name]!.handler!({
+        editor,
+        event: new KeyboardEvent('keydown'),
+        eventDetails: {},
+      });
+
+    it('⌘+Alt+0 takes a paragraph out of a blockquote, like ¶', () => {
+      const editor = makeEditor([quote(quoted('Quote'))]);
+
+      pressShortcut(editor, KEYS.p, 'toggleParagraph');
+
+      expect(editor.children).toEqual([quoted('Quote')]);
+    });
+
+    it('⌘+Alt+1 turns a quoted paragraph into a heading outside the quote', () => {
+      const editor = makeEditor([quote(quoted('Quote'))]);
+
+      pressShortcut(editor, KEYS.h1, 'toggle');
+
+      expect(editor.children).toEqual([
+        { type: 'h1', children: [{ text: 'Quote' }] },
+      ]);
+    });
+
+    it('⌘+Alt+1 toggles a heading back to a paragraph', () => {
+      const editor = makeEditor(heading());
+
+      pressShortcut(editor, KEYS.h1, 'toggle');
+
+      expect(editor.children).toEqual(paragraph());
+    });
+
+    it('⌘+Shift+. lifts only the selected paragraph out of a quote', () => {
+      const editor = makeEditor([quote(quoted('One'), quoted('Two'))]);
+      editor.tf.select([0, 1]);
+
+      pressShortcut(editor, KEYS.blockquote, 'toggle');
+
+      expect(editor.children).toEqual([quote(quoted('One')), quoted('Two')]);
     });
   });
 
@@ -218,6 +309,30 @@ describe('editor toolbar tools', () => {
               type: KEYS.p,
               children: [{ text: 'An old ' }, { text: 'quote', bold: true }],
             },
+          ],
+        },
+      ]);
+    });
+
+    it('wraps only the leaves of a blockquote that also holds blocks', () => {
+      const value = [
+        {
+          type: KEYS.blockquote,
+          children: [
+            { text: 'a' },
+            { type: KEYS.p, children: [{ text: 'b' }] },
+            { text: 'c' },
+          ],
+        },
+      ];
+
+      expect(upgradeLegacyBlockquotes(value)).toEqual([
+        {
+          type: KEYS.blockquote,
+          children: [
+            { type: KEYS.p, children: [{ text: 'a' }] },
+            { type: KEYS.p, children: [{ text: 'b' }] },
+            { type: KEYS.p, children: [{ text: 'c' }] },
           ],
         },
       ]);

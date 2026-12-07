@@ -35,7 +35,10 @@ import {
 import { TurnIntoToolbarButton } from '@ui/components/ui/turn-into-toolbar-button';
 import { FontSizeToolbarButton } from '@ui/components/editor/font-size-toolbar-button';
 import { FontColorToolbarButton } from '@ui/components/editor/font-color-toolbar-button';
-import { setBlockType } from '@ui/components/editor/transforms';
+import {
+  setBlockType,
+  toggleBlockquote,
+} from '@ui/components/editor/transforms';
 import { BlockToolbarButton } from '@ui/components/editor/block-toolbar-button';
 import {
   stripUnknownMarks,
@@ -192,7 +195,7 @@ export function PlateEditor({
           {isEnabled('blockquote') && (
             <BlockToolbarButton
               nodeType={KEYS.blockquote}
-              onTransform={() => editor.tf.blockquote.toggle()}
+              onTransform={() => toggleBlockquote(editor)}
               tooltip="Blockquote (⌘+Shift+>)"
             >
               <Quote />

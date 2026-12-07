@@ -1,3 +1,5 @@
+import { KEYS } from 'platejs';
+
 // Leaf properties written by past bugs that no plugin registers; harmless to
 // render but they persist in saved content and would leak into exports.
 // `pilcrow`: the old Paragraph button was a `MarkToolbarButton` and wrote this
@@ -45,11 +47,34 @@ export function stripUnknownMarks<T>(value: T): T {
   return (changed ? next : value) as T;
 }
 
-const BLOCKQUOTE = 'blockquote';
-const PARAGRAPH = 'p';
+// The editor registers no inline elements, so any element child is a block.
+const isElement = (node: unknown) =>
+  !!node && typeof node === 'object' && Array.isArray((node as Node).children);
 
-const isTextLeaf = (node: unknown) =>
-  !!node && typeof node === 'object' && typeof (node as Node).text === 'string';
+// Mirrors Plate's normalizeBlockquoteChildren: runs of leaves become one
+// paragraph each, blocks stay as they are.
+const groupLeavesIntoParagraphs = (children: unknown[]) => {
+  const grouped: unknown[] = [];
+  let leaves: unknown[] = [];
+
+  const flush = () => {
+    if (leaves.length === 0) return;
+    grouped.push({ type: KEYS.p, children: leaves });
+    leaves = [];
+  };
+
+  for (const child of children) {
+    if (isElement(child)) {
+      flush();
+      grouped.push(child);
+    } else {
+      leaves.push(child);
+    }
+  }
+  flush();
+
+  return grouped;
+};
 
 // Before Plate 53 a blockquote was a text block holding leaves directly; now it
 // is a container of blocks. Plate's normalizer would convert these too, but
@@ -67,12 +92,14 @@ export function upgradeLegacyBlockquotes<T>(value: T): T {
     const current = node as Node;
     if (!Array.isArray(current.children)) return node;
 
-    // A flat quote only ever held leaves and inlines, so one paragraph keeps it.
-    if (current.type === BLOCKQUOTE && current.children.some(isTextLeaf)) {
+    if (
+      current.type === KEYS.blockquote &&
+      !current.children.every(isElement)
+    ) {
       changed = true;
       return {
         ...current,
-        children: [{ type: PARAGRAPH, children: current.children }],
+        children: groupLeavesIntoParagraphs(current.children),
       };
     }
 
