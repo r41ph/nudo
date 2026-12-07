@@ -6,13 +6,13 @@ import { KEYS } from 'platejs';
 import { AlignKit } from '@ui/components/editor/plugins/align-kit';
 import { BasicNodesKit } from '@ui/components/editor/plugins/basic-nodes-kit';
 import { FontKit } from '@ui/components/editor/plugins/font-kit';
-import { setBlockType } from '@ui/components/editor/transforms';
-import { stripUnknownMarks } from '@ui/components/editor/sanitize-content';
-import { TOOLBAR_TOOLS } from '@web/features/toolbar/toolbar.constants';
+import {
+  setBlockType,
+  toggleBlockquote,
+} from '@ui/components/editor/transforms';
 
 // Lives here because packages/ui has no test runner. Exercises the production
-// transforms each toolbar button invokes; also locks the Paragraph (¶) fix,
-// which used to write a `pilcrow` mark no plugin registers.
+// transforms each toolbar button invokes.
 
 type Leaf = Record<string, unknown> & { text: string };
 type Block = { type: string; align?: string; children: Leaf[] };
@@ -39,6 +39,16 @@ const paragraph = (text = 'Chapter One'): Value => [
   { type: KEYS.p, children: [{ text }] },
 ];
 
+type Node = Value[number];
+const quoted = (text: string): Node => ({
+  type: KEYS.p,
+  children: [{ text }],
+});
+const quote = (...children: Node[]): Node => ({
+  type: KEYS.blockquote,
+  children,
+});
+
 const firstBlock = (editor: Editor) => editor.children[0] as unknown as Block;
 const firstLeaf = (editor: Editor) => firstBlock(editor).children[0];
 
@@ -52,14 +62,19 @@ describe('editor toolbar tools', () => {
       expect(firstBlock(editor).type).toBe(KEYS.p);
     });
 
-    it('Paragraph (¶) converts a blockquote back to body text', () => {
+    it('Paragraph (¶) takes a paragraph out of a blockquote', () => {
       const editor = makeEditor([
-        { type: KEYS.blockquote, children: [{ text: 'Quote' }] },
+        {
+          type: KEYS.blockquote,
+          children: [{ type: KEYS.p, children: [{ text: 'Quote' }] }],
+        },
       ]);
 
       setBlockType(editor, KEYS.p);
 
-      expect(firstBlock(editor).type).toBe(KEYS.p);
+      expect(editor.children).toEqual([
+        { type: KEYS.p, children: [{ text: 'Quote' }] },
+      ]);
     });
 
     it('Paragraph (¶) never writes a `pilcrow` mark onto the text', () => {
@@ -92,14 +107,97 @@ describe('editor toolbar tools', () => {
       }
     });
 
-    it('Blockquote toggles the block type', () => {
-      const editor = makeEditor(paragraph());
+    it('Headings take a paragraph out of a blockquote', () => {
+      const editor = makeEditor([quote(quoted('Quote'))]);
 
-      editor.tf.blockquote.toggle();
-      expect(firstBlock(editor).type).toBe(KEYS.blockquote);
+      setBlockType(editor, 'h1');
 
-      editor.tf.blockquote.toggle();
-      expect(firstBlock(editor).type).toBe(KEYS.p);
+      expect(editor.children).toEqual([
+        { type: 'h1', children: [{ text: 'Quote' }] },
+      ]);
+    });
+
+    it('Paragraph (¶) takes a paragraph out of nested blockquotes', () => {
+      const editor = makeEditor([quote(quote(quoted('Deep')))]);
+
+      setBlockType(editor, KEYS.p);
+
+      expect(editor.children).toEqual([quoted('Deep')]);
+    });
+
+    it('Blockquote wraps a paragraph and unwraps it again', () => {
+      const editor = makeEditor(paragraph('Quote'));
+
+      toggleBlockquote(editor);
+      expect(editor.children).toEqual([quote(quoted('Quote'))]);
+
+      toggleBlockquote(editor);
+      expect(editor.children).toEqual(paragraph('Quote'));
+    });
+
+    it.each([
+      ['Blockquote', toggleBlockquote],
+      ['Paragraph (¶)', (e: Editor) => setBlockType(e, KEYS.p)],
+    ])(
+      '%s lifts only the selected paragraph out of a longer quote',
+      (_label, transform) => {
+        const editor = makeEditor([
+          quote(quoted('One'), quoted('Two'), quoted('Three')),
+        ]);
+        editor.tf.select([0, 1]);
+
+        transform(editor);
+
+        expect(editor.children).toEqual([
+          quote(quoted('One')),
+          quoted('Two'),
+          quote(quoted('Three')),
+        ]);
+      }
+    );
+  });
+
+  describe('block shortcuts', () => {
+    const pressShortcut = (editor: Editor, plugin: string, name: string) =>
+      editor.getPlugin({ key: plugin }).shortcuts[name]!.handler!({
+        editor,
+        event: new KeyboardEvent('keydown'),
+        eventDetails: {},
+      });
+
+    it('⌘+Alt+0 takes a paragraph out of a blockquote, like ¶', () => {
+      const editor = makeEditor([quote(quoted('Quote'))]);
+
+      pressShortcut(editor, KEYS.p, 'toggleParagraph');
+
+      expect(editor.children).toEqual([quoted('Quote')]);
+    });
+
+    it('⌘+Alt+1 turns a quoted paragraph into a heading outside the quote', () => {
+      const editor = makeEditor([quote(quoted('Quote'))]);
+
+      pressShortcut(editor, KEYS.h1, 'toggle');
+
+      expect(editor.children).toEqual([
+        { type: 'h1', children: [{ text: 'Quote' }] },
+      ]);
+    });
+
+    it('⌘+Alt+1 toggles a heading back to a paragraph', () => {
+      const editor = makeEditor(heading());
+
+      pressShortcut(editor, KEYS.h1, 'toggle');
+
+      expect(editor.children).toEqual(paragraph());
+    });
+
+    it('⌘+Shift+. lifts only the selected paragraph out of a quote', () => {
+      const editor = makeEditor([quote(quoted('One'), quoted('Two'))]);
+      editor.tf.select([0, 1]);
+
+      pressShortcut(editor, KEYS.blockquote, 'toggle');
+
+      expect(editor.children).toEqual([quote(quoted('One')), quoted('Two')]);
     });
   });
 
@@ -150,53 +248,6 @@ describe('editor toolbar tools', () => {
       editor.tf.textAlign.setNodes('center');
 
       expect(firstBlock(editor).align).toBe('center');
-    });
-  });
-
-  describe('legacy content cleanup', () => {
-    it('strips `pilcrow` marks the old Paragraph button wrote into saved content', () => {
-      const value = [
-        {
-          type: KEYS.p,
-          children: [{ text: 'Chapter One', pilcrow: true, bold: true }],
-        },
-      ];
-
-      expect(stripUnknownMarks(value)).toEqual([
-        { type: KEYS.p, children: [{ text: 'Chapter One', bold: true }] },
-      ]);
-    });
-
-    it('strips `pilcrow` marks from nested children', () => {
-      const value = [
-        {
-          type: KEYS.blockquote,
-          children: [
-            { type: KEYS.p, children: [{ text: 'Quote', pilcrow: true }] },
-          ],
-        },
-      ];
-
-      expect(stripUnknownMarks(value)).toEqual([
-        {
-          type: KEYS.blockquote,
-          children: [{ type: KEYS.p, children: [{ text: 'Quote' }] }],
-        },
-      ]);
-    });
-
-    it('returns the original reference when there is nothing to strip', () => {
-      const value = [{ type: KEYS.p, children: [{ text: 'Chapter One' }] }];
-
-      // Same reference, or loading a clean document would mark it dirty.
-      expect(stripUnknownMarks(value)).toBe(value);
-    });
-  });
-
-  describe('tool labels', () => {
-    it('labels the inline-code tool "Inline Code" under its legacy key', () => {
-      // The key stays `codeBlock` so persisted toolbar settings keep resolving.
-      expect(TOOLBAR_TOOLS.codeBlock).toBe('Inline Code');
     });
   });
 });

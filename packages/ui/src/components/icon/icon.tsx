@@ -59,7 +59,7 @@ const icons = {
   underline: UnderlineIcon,
   strikethrough: StrikethroughIcon,
   blockquote: Quote,
-  codeBlock: CodeIcon,
+  inlineCode: CodeIcon,
   highlightColor: HighlighterIcon,
   textAlignment: AlignLeftIcon,
   headings: Heading1,

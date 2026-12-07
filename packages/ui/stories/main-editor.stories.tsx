@@ -36,10 +36,23 @@ const storyContent = normalizeNodeId([
   },
 ]);
 
+const quoteContent = normalizeNodeId([
+  {
+    children: [
+      { children: [{ text: 'A quote, first paragraph.' }], type: 'p' },
+      { children: [{ text: 'A quote, second paragraph.' }], type: 'p' },
+      { children: [{ text: 'A quote, third paragraph.' }], type: 'p' },
+    ],
+    type: 'blockquote',
+  },
+]);
+
 function MainEditorWithDialog({
   enabledTools: initialEnabledTools,
+  content = storyContent,
 }: {
   enabledTools: ToolbarToolName[];
+  content?: unknown[];
 }) {
   const [dialogState, setDialog] = useAtom(dialogAtom);
   const enabledTools = useAtomValue(enabledToolsAtom);
@@ -57,7 +70,7 @@ function MainEditorWithDialog({
       handleEditToolbarDialog={() =>
         setDialog({ activeDialog: DIALOG.EDITOR_TOOLBAR })
       }
-      initialContent={storyContent}
+      initialContent={content}
       onContentChange={() => {}}
     >
       <EditorToolbarDialog />
@@ -101,4 +114,18 @@ export const BlockTypeTools: Story = {
   args: {
     enabledTools: ['paragraph', 'headings', 'blockquote'],
   },
+};
+
+// ¶, a heading or the Quote button on the middle paragraph should lift only
+// that paragraph out, leaving a quote above and below.
+export const Blockquotes: Story = {
+  args: {
+    enabledTools: ['paragraph', 'headings', 'blockquote'],
+  },
+  render: (args) => (
+    <MainEditorWithDialog
+      enabledTools={args.enabledTools}
+      content={quoteContent}
+    />
+  ),
 };

@@ -35,9 +35,11 @@ import {
 import { TurnIntoToolbarButton } from '@ui/components/ui/turn-into-toolbar-button';
 import { FontSizeToolbarButton } from '@ui/components/editor/font-size-toolbar-button';
 import { FontColorToolbarButton } from '@ui/components/editor/font-color-toolbar-button';
-import { setBlockType } from '@ui/components/editor/transforms';
+import {
+  setBlockType,
+  toggleBlockquote,
+} from '@ui/components/editor/transforms';
 import { BlockToolbarButton } from '@ui/components/editor/block-toolbar-button';
-import { stripUnknownMarks } from '@ui/components/editor/sanitize-content';
 import { ToolbarCustomButton } from '../toolbar-custom-button/toolbar-custom-button';
 
 export function PlateEditor({
@@ -70,7 +72,7 @@ export function PlateEditor({
     ],
     value:
       initialContent && initialContent.length > 0
-        ? stripUnknownMarks(initialContent as Value)
+        ? (initialContent as Value)
         : undefined,
   });
 
@@ -189,15 +191,13 @@ export function PlateEditor({
           {isEnabled('blockquote') && (
             <BlockToolbarButton
               nodeType={KEYS.blockquote}
-              onTransform={() => editor.tf.blockquote.toggle()}
+              onTransform={() => toggleBlockquote(editor)}
               tooltip="Blockquote (⌘+Shift+>)"
             >
               <Quote />
             </BlockToolbarButton>
           )}
-          {/* Keyed `codeBlock` for backwards-compat with persisted toolbar
-                settings, but this applies an inline code mark. */}
-          {isEnabled('codeBlock') && (
+          {isEnabled('inlineCode') && (
             <MarkToolbarButton nodeType={KEYS.code} tooltip="Inline code (⌘+E)">
               <CodeIcon />
             </MarkToolbarButton>
