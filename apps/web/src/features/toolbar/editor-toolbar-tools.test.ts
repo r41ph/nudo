@@ -10,15 +10,9 @@ import {
   setBlockType,
   toggleBlockquote,
 } from '@ui/components/editor/transforms';
-import {
-  stripUnknownMarks,
-  upgradeLegacyBlockquotes,
-} from '@ui/components/editor/sanitize-content';
-import { TOOLBAR_TOOLS } from '@web/features/toolbar/toolbar.constants';
 
 // Lives here because packages/ui has no test runner. Exercises the production
-// transforms each toolbar button invokes; also locks the Paragraph (¶) fix,
-// which used to write a `pilcrow` mark no plugin registers.
+// transforms each toolbar button invokes.
 
 type Leaf = Record<string, unknown> & { text: string };
 type Block = { type: string; align?: string; children: Leaf[] };
@@ -254,113 +248,6 @@ describe('editor toolbar tools', () => {
       editor.tf.textAlign.setNodes('center');
 
       expect(firstBlock(editor).align).toBe('center');
-    });
-  });
-
-  describe('legacy content cleanup', () => {
-    it('strips `pilcrow` marks the old Paragraph button wrote into saved content', () => {
-      const value = [
-        {
-          type: KEYS.p,
-          children: [{ text: 'Chapter One', pilcrow: true, bold: true }],
-        },
-      ];
-
-      expect(stripUnknownMarks(value)).toEqual([
-        { type: KEYS.p, children: [{ text: 'Chapter One', bold: true }] },
-      ]);
-    });
-
-    it('strips `pilcrow` marks from nested children', () => {
-      const value = [
-        {
-          type: KEYS.blockquote,
-          children: [
-            { type: KEYS.p, children: [{ text: 'Quote', pilcrow: true }] },
-          ],
-        },
-      ];
-
-      expect(stripUnknownMarks(value)).toEqual([
-        {
-          type: KEYS.blockquote,
-          children: [{ type: KEYS.p, children: [{ text: 'Quote' }] }],
-        },
-      ]);
-    });
-
-    it('wraps the leaves of a pre-Plate-53 flat blockquote in a paragraph', () => {
-      const value = [
-        { type: KEYS.p, children: [{ text: 'Before' }] },
-        {
-          type: KEYS.blockquote,
-          id: 'q1',
-          children: [{ text: 'An old ' }, { text: 'quote', bold: true }],
-        },
-      ];
-
-      expect(upgradeLegacyBlockquotes(value)).toEqual([
-        { type: KEYS.p, children: [{ text: 'Before' }] },
-        {
-          type: KEYS.blockquote,
-          id: 'q1',
-          children: [
-            {
-              type: KEYS.p,
-              children: [{ text: 'An old ' }, { text: 'quote', bold: true }],
-            },
-          ],
-        },
-      ]);
-    });
-
-    it('wraps only the leaves of a blockquote that also holds blocks', () => {
-      const value = [
-        {
-          type: KEYS.blockquote,
-          children: [
-            { text: 'a' },
-            { type: KEYS.p, children: [{ text: 'b' }] },
-            { text: 'c' },
-          ],
-        },
-      ];
-
-      expect(upgradeLegacyBlockquotes(value)).toEqual([
-        {
-          type: KEYS.blockquote,
-          children: [
-            { type: KEYS.p, children: [{ text: 'a' }] },
-            { type: KEYS.p, children: [{ text: 'b' }] },
-            { type: KEYS.p, children: [{ text: 'c' }] },
-          ],
-        },
-      ]);
-    });
-
-    it('leaves a container blockquote untouched, by reference', () => {
-      const value = [
-        {
-          type: KEYS.blockquote,
-          children: [{ type: KEYS.p, children: [{ text: 'A new quote' }] }],
-        },
-      ];
-
-      expect(upgradeLegacyBlockquotes(value)).toBe(value);
-    });
-
-    it('returns the original reference when there is nothing to strip', () => {
-      const value = [{ type: KEYS.p, children: [{ text: 'Chapter One' }] }];
-
-      // Same reference, or loading a clean document would mark it dirty.
-      expect(stripUnknownMarks(value)).toBe(value);
-    });
-  });
-
-  describe('tool labels', () => {
-    it('labels the inline-code tool "Inline Code" under its legacy key', () => {
-      // The key stays `codeBlock` so persisted toolbar settings keep resolving.
-      expect(TOOLBAR_TOOLS.codeBlock).toBe('Inline Code');
     });
   });
 });

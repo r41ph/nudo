@@ -10,12 +10,12 @@ describe('enabledToolsAtom', () => {
 
   it('can be updated with new tools', () => {
     const store = createStore();
-    store.set(enabledToolsAtom, ['bold', 'italic', 'underline', 'codeBlock']);
+    store.set(enabledToolsAtom, ['bold', 'italic', 'underline', 'inlineCode']);
     expect(store.get(enabledToolsAtom)).toEqual([
       'bold',
       'italic',
       'underline',
-      'codeBlock',
+      'inlineCode',
     ]);
   });
 });

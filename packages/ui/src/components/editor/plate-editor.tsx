@@ -40,10 +40,6 @@ import {
   toggleBlockquote,
 } from '@ui/components/editor/transforms';
 import { BlockToolbarButton } from '@ui/components/editor/block-toolbar-button';
-import {
-  stripUnknownMarks,
-  upgradeLegacyBlockquotes,
-} from '@ui/components/editor/sanitize-content';
 import { ToolbarCustomButton } from '../toolbar-custom-button/toolbar-custom-button';
 
 export function PlateEditor({
@@ -76,7 +72,7 @@ export function PlateEditor({
     ],
     value:
       initialContent && initialContent.length > 0
-        ? upgradeLegacyBlockquotes(stripUnknownMarks(initialContent as Value))
+        ? (initialContent as Value)
         : undefined,
   });
 
@@ -201,9 +197,7 @@ export function PlateEditor({
               <Quote />
             </BlockToolbarButton>
           )}
-          {/* Keyed `codeBlock` for backwards-compat with persisted toolbar
-                settings, but this applies an inline code mark. */}
-          {isEnabled('codeBlock') && (
+          {isEnabled('inlineCode') && (
             <MarkToolbarButton nodeType={KEYS.code} tooltip="Inline code (⌘+E)">
               <CodeIcon />
             </MarkToolbarButton>

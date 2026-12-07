@@ -36,26 +36,12 @@ const storyContent = normalizeNodeId([
   },
 ]);
 
-// Documents saved before Plate 53 store a quote's text directly inside it.
-const legacyQuoteContent = normalizeNodeId([
-  {
-    children: [{ text: 'A document saved before Plate 53' }],
-    type: 'h1',
-  },
-  {
-    children: [{ text: 'An old flat quote, holding text directly.' }],
-    type: 'blockquote',
-  },
+const quoteContent = normalizeNodeId([
   {
     children: [
-      {
-        children: [{ text: 'A current quote, first paragraph.' }],
-        type: 'p',
-      },
-      {
-        children: [{ text: 'A current quote, second paragraph.' }],
-        type: 'p',
-      },
+      { children: [{ text: 'A quote, first paragraph.' }], type: 'p' },
+      { children: [{ text: 'A quote, second paragraph.' }], type: 'p' },
+      { children: [{ text: 'A quote, third paragraph.' }], type: 'p' },
     ],
     type: 'blockquote',
   },
@@ -130,16 +116,16 @@ export const BlockTypeTools: Story = {
   },
 };
 
-// Both quotes should render alike. ¶, a heading or the Quote button on one
-// paragraph of the second quote should lift only that paragraph out.
-export const LegacyBlockquotes: Story = {
+// ¶, a heading or the Quote button on the middle paragraph should lift only
+// that paragraph out, leaving a quote above and below.
+export const Blockquotes: Story = {
   args: {
     enabledTools: ['paragraph', 'headings', 'blockquote'],
   },
   render: (args) => (
     <MainEditorWithDialog
       enabledTools={args.enabledTools}
-      content={legacyQuoteContent}
+      content={quoteContent}
     />
   ),
 };
