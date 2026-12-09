@@ -1,10 +1,64 @@
 # Implementation Plan: Accessibility Constraints
 
-> Spec: `docs/specs/quality-constraints-accessibility.md` (Draft)
+> Spec: `docs/specs/quality-constraints-accessibility.md` (Draft: its open
+> questions must be settled before PR 1 starts)
 > Map: `docs/specs/quality-constraints.md` (module `accessibility-constraints`)
+> Tasks: `docs/specs/quality-constraints-accessibility.tasks.md`
 
-Only the baseline is written so far. Overview, decisions, risks and
-checkpoints come when planning starts.
+## Overview
+
+Two PRs, in order:
+
+1. **Remediation** (`fix/accessibility-baseline` at `../accessibility-baseline`):
+   clear every finding below so the gates can land green. UI fixes only,
+   with no committed tooling, gate, rule or CI change.
+2. **Accessibility constraints** (new branch from `main` after PR 1
+   merges): the rule, the gates and the CI jobs from the spec's Scope.
+
+The end goal is PR 2's rule plus gates: an agent finishing UI work runs
+them, and CI stops what it misses. PR 1 exists only so those gates don't
+start red.
+
+## Architecture decisions
+
+- **PR 1 measures with local, uncommitted tooling.** The three dev
+  dependencies and their configs land in PR 2 with the gates, so each
+  tool arrives together with the check that uses it. In PR 1 they are
+  installed in the worktree, run, and discarded before committing.
+- **Fix the component, never the check.** No story-level
+  `a11y.config.rules`, no axe `exclude`, no `eslint-disable` to get green.
+  A finding that can't be fixed in PR 1 becomes an accepted risk in the
+  rule's exceptions section, with a reason and a follow-up.
+- **Colour fixes happen at the token level** (CSS variables in
+  `packages/ui`), never per component, and keep the hue. Each change is
+  listed in the PR with old/new values and ratios.
+- **shadcn files stay untouched** (`packages/ui/src/components/ui/`). If a
+  violation comes from one, fix it at the call site (props, wrapper
+  element) or record it as an exception.
+- **One tag set everywhere:** `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`,
+  `wcag22aa`. Lighthouse runs its own audit list; its score is the gate.
+
+## Risks
+
+| Risk                                                                         | Mitigation                                                                                                      |
+| ---------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Token shade changes shift the look more than expected                        | Nearest passing shade only; check both themes in Storybook; ask before going further than that.                |
+| Plot grid role fixes break its keyboard navigation or dnd-kit sorting        | Run `pnpm test:web plot`; manual keyboard check of the plot board.                                              |
+| Radix `aria-hidden-focus` comes from portalled content we don't control       | Reproduce in one story first; if it's Radix itself, record an exception instead of patching shadcn files.      |
+| Keyboard reorder in the outline doesn't fit the current headless-tree setup  | Spec open question 1 decides up front: build it, or record an accepted risk with a follow-up spec.             |
+| Vitest browser provider wants a newer Chromium than the arm64 cache has      | Settle it in PR 1's measure task and write the fix into CLAUDE.md in PR 2.                                      |
+| CI workflow changes can't be merged through the GitHub API (no `workflow` scope) | Merge PR 2 in the GitHub UI.                                                                               |
+
+## Verification checkpoints
+
+- After PR 1's measure task: this baseline is complete (jsx-a11y and
+  page-level axe counts added), and the task list is adjusted to it.
+- After each PR 1 fix task: the related stories pass with
+  `a11y.test: 'error'` locally, and the affected web tests pass.
+- End of PR 1: every check in the baseline passes locally, `pnpm lint` and
+  `pnpm test:web` pass, and the local tooling is gone from the diff.
+- End of PR 2: each CI gate has gone red on a deliberate violation and
+  green on its revert, and every success criterion in the spec is ticked.
 
 ## Baseline (measured 2026-12-08)
 
