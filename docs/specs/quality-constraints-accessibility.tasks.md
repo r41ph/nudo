@@ -1,126 +1,102 @@
 # Tasks: Accessibility Constraints
 
 > Plan: `docs/specs/quality-constraints-accessibility.plan.md` · Spec: `docs/specs/quality-constraints-accessibility.md`
-> Query context7 for each tool's version before configuring it (Storybook 10 addon-a11y and addon-vitest, Vitest 4 browser mode, jsx-a11y flat config, `@axe-core/playwright`, `@lhci/cli`).
-> Ask first before adding a dev dependency, changing a colour token beyond the nearest passing shade, or excluding anything from a check.
+> Query context7 for each tool's version before configuring it (Storybook 10 addon-a11y and addon-vitest, Vitest 4 browser mode, ESLint 9.39 bulk suppressions, jsx-a11y flat config, `@axe-core/playwright`, `@lhci/cli`).
+> Ask first before adding a dev dependency or excluding anything beyond a seeded baseline entry. Fix no existing violation here.
 
-## PR 1 — Remediation (`fix/accessibility-baseline`)
+## PR — `feat/accessibility-constraints`
 
-The tooling in Task 1 stays local; none of it is committed in this PR.
-
-### Task 1: Measure everything
+### Task 1: Storybook runner
 
 **Acceptance criteria:**
-- [ ] Locally, uncommitted: `a11y.test: 'error'` with the WCAG 2.2 AA tags, jsx-a11y `flatConfigs.recommended` for `apps/web` and `packages/ui/src`, a scratch axe scan of the project, document and plot pages and the four dialogs, and Lighthouse on `/login` and `/register`.
-- [ ] The Vitest browser Chromium mismatch on linux-arm64 is resolved, and how is noted for PR 2's CLAUDE.md update.
-- [ ] The plan's baseline is updated: story counts re-measured, jsx-a11y and page-level axe findings added.
-- [ ] Tasks 2–7 are adjusted if the new findings don't fit them.
+- [ ] The Vitest browser Chromium mismatch on linux-arm64 is resolved without a config workaround, and the fix is noted for CLAUDE.md.
+- [ ] `packages/ui` has a `test` script (`vitest run --project storybook`) and the root a `test:storybook` script.
+- [ ] `main-editor.stories.tsx` loads in the browser run.
 
 **Verification:**
-- [ ] Each tool runs and reports; the baseline lists every finding it reported.
+- [ ] `pnpm test:storybook` runs every story (a11y still `todo`).
 
-**Files:** `docs/specs/quality-constraints-accessibility.plan.md`
+**Files:** `packages/ui/package.json`, `package.json`, `main-editor.stories.tsx` and whatever it fails to import
 **Scope:** S
 
-### Task 2: Colour tokens
+### Task 2: Storybook axe gate and baseline
 
 **Acceptance criteria:**
-- [ ] Every `color-contrast` failure is fixed by moving the token to the nearest shade that passes AA (4.5:1 text, 3:1 large text and UI parts), same hue, in both themes.
-- [ ] No component gets a one-off colour to pass.
-- [ ] The PR description lists each changed token: old/new value, old/new ratio.
+- [ ] `preview.js`: `a11y.test: 'error'`, axe limited to the WCAG 2.2 AA tags.
+- [ ] Each failing story turns off only its failing rule ids in `parameters.a11y.config.rules`, seeded from the first run.
 
 **Verification:**
-- [ ] No `color-contrast` violation in any story or page scan.
-- [ ] Manual: changed tokens viewed in Storybook, light and dark.
+- [ ] `pnpm test:storybook` passes.
+- [ ] A temporary new violation in a baselined story fails it.
 
-**Files:** `packages/ui/src/tailwind.css`
+**Files:** `packages/ui/.storybook/preview.js`, the failing stories
 **Scope:** M
 
-### Task 3: Plot grid roles
+### Task 3: jsx-a11y gate and baseline
 
 **Acceptance criteria:**
-- [ ] Every `role="rowheader"` / `gridcell` sits inside a `role="row"` inside the grid, or the grid roles are dropped for plain structure if the board isn't a real grid.
-- [ ] Keyboard behaviour of the plot board is unchanged.
+- [ ] `eslint-plugin-jsx-a11y` `flatConfigs.recommended` as errors for `apps/web/**` and `packages/ui/src/**`, shadcn files still ignored.
+- [ ] `eslint-suppressions.json` seeded with `--suppress-all`, limited to `jsx-a11y/*` rules (`--suppress-rule`).
+- [ ] Behaviour of a fixed-but-still-suppressed violation checked and documented (unused-suppression error, `--prune-suppressions`).
 
 **Verification:**
-- [ ] `plot-plotline-label` and `plot-page` stories pass axe.
-- [ ] `pnpm test:web plot`
-- [ ] Manual: move a card on the plot board with the keyboard.
+- [ ] `pnpm lint` passes; a temporary `<div onClick>` fails it.
+- [ ] A commit touching a suppressed file passes pre-commit.
 
-**Files:** `apps/web/src/features/plot/components/board/plotline-label.tsx` and the board components that render the rows
+**Files:** `eslint.config.mts`, `eslint-suppressions.json`, `package.json`, `pnpm-lock.yaml`
 **Scope:** S
 
-### Task 4: ARIA misuse in stories
+### Task 4: E2E axe gate and baseline
 
 **Acceptance criteria:**
-- [ ] `aria-hidden-focus`: no focusable element left inside an `aria-hidden` sibling while a menu or dialog is open. If the cause is Radix itself, it becomes an exception with a reason instead.
-- [ ] `aria-valid-attr-value` and `aria-prohibited-attr` fixed at the call sites.
-- [ ] The status dropdown's accessible name contains its visible text.
+- [ ] `@axe-core/playwright` in `e2e`; `e2e/tests/a11y.spec.ts` with the shared exact-match helper and one test per screen: project, document and plot pages, and the four dialogs.
+- [ ] `KNOWN_VIOLATIONS` seeded from the first run.
 
 **Verification:**
-- [ ] The affected stories pass axe.
-- [ ] Web tests that query these elements by role or name still pass (`pnpm test:web` filtered to the changed components).
+- [ ] `pnpm docker:up && pnpm test:db:setup && pnpm test:e2e a11y` passes.
+- [ ] It fails on a temporary new violation, and on a listed rule removed from the page.
 
-**Files:** to be listed by Task 1
-**Scope:** S
-
-### Task 5: App shell and editor
-
-**Acceptance criteria:**
-- [ ] `/login` (and `/register`) and the plot page have one `<main>` landmark.
-- [ ] The sidebar account menu trigger's accessible name contains its visible text.
-- [ ] The sidebar `SidebarMenu` contains only `SidebarMenuItem` children.
-- [ ] The outline "Collapse" button's hit area is at least 24×24 px, with no layout shift in the row.
-- [ ] The Plate editor's `contenteditable` has an accessible name.
-
-**Verification:**
-- [ ] Lighthouse accessibility is 100 on `/login`, `/register`, the document page and the plot page.
-- [ ] `pnpm test:web sidebar-footer-actions outline-row login`
-
-**Files:** `apps/web/src/features/auth/components/login-page.tsx`, `apps/web/src/features/plot/...` (page root), `apps/web/src/features/sidebar/components/sidebar-footer-actions.tsx`, `apps/web/src/features/outline/components/outline-row.tsx`, the editor component
-**Scope:** S
-
-### Task 6: `main-editor` story import
-
-**Acceptance criteria:**
-- [ ] `main-editor.stories.tsx` loads in the Vitest browser run and passes axe, or the reason it can't is recorded as an exception.
-
-**Verification:**
-- [ ] The story file runs in `vitest run --project storybook`.
-
-**Files:** `packages/ui/stories/**/main-editor.stories.tsx` and whatever it fails to import
-**Scope:** S
-
-### Task 7: Outline reorder by keyboard
-
-Depends on the spec's open question 1. If the answer is "accepted risk", this task only writes the exception and the follow-up.
-
-**Acceptance criteria:**
-- [ ] Outline rows can be reordered with the keyboard (headless-tree's keyboard drag-and-drop), and a row menu offers move up / move down as the single-pointer alternative.
-- [ ] Tests first: keyboard reorder and the menu actions persist the new order.
-
-**Verification:**
-- [ ] `pnpm test:web outline`
-- [ ] `pnpm test:e2e reorder`
-
-**Files:** `apps/web/src/features/outline/components/outline-tree.tsx`, `outline-row.tsx`, their tests
+**Files:** `e2e/package.json`, `e2e/tests/a11y.spec.ts`, `pnpm-lock.yaml`
 **Scope:** M
 
-### Task 8: PR
+### Task 5: Lighthouse CI and baseline
 
 **Acceptance criteria:**
-- [ ] Every check in the baseline passes locally; `pnpm lint` and `pnpm test:web` pass.
-- [ ] No tooling, config or dependency change in the diff.
-- [ ] Opened with `Spec: docs/specs/quality-constraints-accessibility.md`, the token table, and any exceptions with their reasons.
+- [ ] `@lhci/cli`, `lighthouserc.cjs` collecting `/login` and `/register` from `vite preview`, accessibility only, `numberOfRuns: 1`, filesystem upload.
+- [ ] Every accessibility audit asserted as `error`, with the failing ones `off` per URL in `assertMatrix`; root `test:lighthouse` script.
 
-## PR 2 — Accessibility constraints (`feat/accessibility-constraints`)
+**Verification:**
+- [ ] `pnpm --filter @nudo/web build && pnpm test:lighthouse` passes; a temporary new violation on `/login` (an unlabelled input) fails it.
 
-Outline only; detailed when PR 1 merges.
+**Files:** `lighthouserc.cjs`, `package.json`, `pnpm-lock.yaml`
+**Scope:** S
 
-- **Task 9: Rule and docs.** `.claude/rules/accessibility.md` with the spec's six sections, linked from `frontend.md`; `testing.md` matrix rows and DoD item; CLAUDE.md commands, the Chromium note, and the stale `pnpm test` note fixed.
-- **Task 10: jsx-a11y lint gate.** `eslint-plugin-jsx-a11y` recommended as errors; a temporary `<div onClick>` fails `pnpm lint`.
-- **Task 11: Storybook gate.** `a11y.test: 'error'` with the tags, `packages/ui` `test` script, root `test:storybook`.
-- **Task 12: E2E axe gate.** `@axe-core/playwright`, `e2e/tests/a11y.spec.ts` with the shared helper, one test per page and dialog.
-- **Task 13: Lighthouse CI.** `@lhci/cli`, `lighthouserc.cjs`, `test:lighthouse`, results to the filesystem only.
-- **Task 14: CI jobs.** `accessibility` and `lighthouse` jobs; each goes red on a deliberate violation, then green on the revert.
-- **Task 15: Security review and PR.** `/security-review` (new dependencies), PR with the spec link, and the spec's status line updated in the same PR.
+### Task 6: Rule and docs
+
+**Acceptance criteria:**
+- [ ] `.claude/rules/accessibility.md` with the spec's six sections, naming the real baseline files; linked from `frontend.md`.
+- [ ] `testing.md`: the UI component row requires the story to pass axe, a new row for pages/routes/dialogs requires an `a11y.spec.ts` entry, and the DoD has an accessibility item.
+- [ ] CLAUDE.md: the new commands, the Chromium note from Task 1, and the stale `pnpm test` note fixed.
+- [ ] Claude Code docs checked for rule frontmatter (`paths`) before writing.
+
+**Verification:**
+- [ ] The rule loads when a file under `apps/web/src` is read.
+
+**Files:** `.claude/rules/accessibility.md`, `.claude/rules/frontend.md`, `.claude/rules/testing.md`, `CLAUDE.md`
+**Scope:** S
+
+### Task 7: CI jobs
+
+**Acceptance criteria:**
+- [ ] `accessibility` job (Postgres service, `pnpm test:db:setup`, Playwright Chromium, `pnpm test:storybook`, `pnpm test:e2e a11y`) and `lighthouse` job (web build, `pnpm test:lighthouse`), no `continue-on-error`.
+- [ ] Each job goes red on a deliberate violation pushed to the branch, then green on its revert, both kept in the history.
+
+**Files:** `.github/workflows/ci.yml`
+**Scope:** S
+
+### Task 8: Security review and PR
+
+**Acceptance criteria:**
+- [ ] `/security-review` (new dependencies); every finding fixed or recorded in the PR.
+- [ ] PR opened with `Spec: docs/specs/quality-constraints-accessibility.md`, the success criteria and how each is verified, and the baseline sizes per gate.
+- [ ] The spec's status line records the PR, committed into the same PR.

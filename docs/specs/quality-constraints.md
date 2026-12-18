@@ -33,5 +33,7 @@ Decisions recorded at map approval:
 Module specs:
 
 - `docs/specs/quality-constraints-security.md`
-- `docs/specs/quality-constraints-accessibility.md` (not written yet)
+- `docs/specs/quality-constraints-accessibility.md`, followed by
+  `docs/specs/accessibility-remediation.md` (fixes the existing UI against
+  the gates' baseline)
 - `docs/specs/quality-constraints-performance.md` (not written yet)
