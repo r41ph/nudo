@@ -100,12 +100,17 @@ needs them recorded in the baseline so the gates start green.
 **Out of scope**
 
 - Fixing the existing violations: `docs/specs/accessibility-remediation.md`.
-- Running the full e2e suite in CI. This module runs only `a11y.spec.ts`.
+- Running the full e2e suite in CI. This module runs only `a11y.spec.ts`:
+  the whole suite adds CI time and flakiness risk, so it gets its own
+  follow-up.
 - Manual audits with screen readers (NVDA, VoiceOver) as a gate. The rule
   asks for a smoke check on UI PRs; it isn't automated.
 - WCAG AAA, or accessibility of the Plate editor's internals beyond what axe
   reports on the document page.
-- Lighthouse on logged-in pages (they're covered by e2e axe).
+- Lighthouse on logged-in pages. It would repeat e2e's axe checks (same
+  engine) and need the API, database and a login, where `/login` and
+  `/register` need only `vite preview`. `performance-constraints` revisits
+  it, where editor-page numbers matter.
 
 ## Rule content (`.claude/rules/accessibility.md`)
 
@@ -269,22 +274,3 @@ async function expectOnlyKnownViolations(page: Page, screen: Screen) {
 - [ ] CI's `accessibility` and `lighthouse` jobs run on every PR and pass.
 - [ ] CLAUDE.md lists the new commands and no longer says `pnpm test`
       fails for lack of a `packages/ui` runner.
-
-## Open questions
-
-1. **E2E in CI:** this spec runs only `a11y.spec.ts`. Running the whole
-   suite would catch more, but it adds CI time and flakiness risk to this
-   PR. Recommendation: keep it to `a11y.spec.ts` here and give the full
-   suite its own follow-up.
-
-## Resolved in review
-
-- **Order:** the constraint lands first with a baseline; remediation is a
-  separate spec and PR that empties it (2026-12-18).
-- **Lighthouse scope:** public pages only; logged-in pages get axe in e2e.
-  Lighthouse on `/login` and `/register` needs only `vite preview`, no API,
-  database or login. On logged-in pages it would repeat e2e's axe checks
-  (same engine). Revisit in `performance-constraints`, where editor-page
-  numbers matter.
-- **Strictness:** Lighthouse accessibility score 100 once the baseline is
-  empty; jsx-a11y `recommended`.
