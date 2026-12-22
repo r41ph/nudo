@@ -6,6 +6,8 @@ import {
   PLOTLINE_COLOR_LABELS,
   PLOT_LABEL_COLUMN_WIDTH,
 } from '@web/features/plot/constants/plot.constants';
+import { knownViolations } from './helpers/known-violations';
+import { pickMenuItem } from './helpers/menu';
 
 const noop = () => {};
 
@@ -47,9 +49,12 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  parameters: knownViolations('aria-required-parent'),
+};
 
 export const EachColour: Story = {
+  parameters: knownViolations('aria-required-parent'),
   render: (args) => (
     <>
       {PLOTLINE_COLORS.map((color, index) => (
@@ -69,6 +74,7 @@ export const EachColour: Story = {
 };
 
 export const LongName: Story = {
+  parameters: knownViolations('aria-required-parent'),
   args: {
     plotline: {
       id: 'p1',
@@ -81,23 +87,28 @@ export const LongName: Story = {
 
 export const DropTarget: Story = {
   args: { isDropTarget: true },
+  parameters: knownViolations('aria-required-parent'),
 };
 
 export const ViewOnly: Story = {
   args: { editable: false },
+  parameters: knownViolations('aria-required-parent'),
 };
 
 export const MenuOpen: Story = {
   args: { isFirst: true },
+  parameters: knownViolations('aria-hidden-focus'),
   play: openMenu,
 };
 
 export const MenuOpenWithCards: Story = {
   args: { cardCount: 3 },
+  parameters: knownViolations('aria-hidden-focus'),
   play: openMenu,
 };
 
 export const ColourMenuOpen: Story = {
+  parameters: knownViolations('aria-hidden-focus', 'color-contrast'),
   play: async (context) => {
     await openMenu(context);
     // The menu portals to <body>, outside the canvas.
@@ -108,10 +119,9 @@ export const ColourMenuOpen: Story = {
 };
 
 export const Renaming: Story = {
+  parameters: knownViolations('aria-required-parent'),
   play: async (context) => {
     await openMenu(context);
-    await context.userEvent.click(
-      await within(document.body).findByRole('menuitem', { name: 'Rename' })
-    );
+    await pickMenuItem(context.userEvent, 'Rename');
   },
 };

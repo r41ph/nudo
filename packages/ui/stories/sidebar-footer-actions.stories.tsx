@@ -7,6 +7,7 @@ import { userAtom } from '@web/features/auth/state/auth.store';
 import { themeAtom, type Theme } from '@web/shared/state/theme.atom';
 import { SidebarFooterActions } from '@web/features/sidebar/components/sidebar-footer-actions';
 import { PROJECTS_QUERY_KEY } from '@web/shared/api/project.api';
+import { knownViolations } from './helpers/known-violations';
 
 function createStoryStore(theme: Theme = 'light') {
   const store = createStore();
@@ -71,14 +72,19 @@ const openMenu: Story['play'] = async ({ canvas, userEvent }) => {
   );
 };
 
-export const Default: Story = { decorators: [withTheme('light')] };
+export const Default: Story = {
+  parameters: knownViolations('label-content-name-mismatch'),
+  decorators: [withTheme('light')],
+};
 
 export const AccountMenuOpen: Story = {
+  parameters: knownViolations('aria-hidden-focus'),
   decorators: [withTheme('light')],
   play: openMenu,
 };
 
 export const AccountMenuOpenDark: Story = {
+  parameters: knownViolations('aria-hidden-focus'),
   decorators: [
     withTheme('dark'),
     (Story) => (

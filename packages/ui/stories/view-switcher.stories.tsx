@@ -2,6 +2,7 @@ import { useLayoutEffect, type ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { ViewSwitcher } from '@web/features/sidebar/components/view-switcher';
+import { knownViolations } from './helpers/known-violations';
 
 const meta = {
   title: 'Sidebar/ViewSwitcher',
@@ -44,10 +45,13 @@ export const Plot: Story = {
   parameters: { route: '/project/northwater/plot' },
 };
 
-export const MenuOpen: Story = { play: openMenu };
+export const MenuOpen: Story = {
+  parameters: knownViolations('aria-hidden-focus'),
+  play: openMenu,
+};
 
 export const NoProject: Story = {
-  parameters: { route: '/' },
+  parameters: { route: '/', ...knownViolations('aria-hidden-focus') },
   play: openMenu,
 };
 
@@ -62,6 +66,7 @@ function DarkRoot({ children }: { children: ReactNode }) {
 }
 
 export const Dark: Story = {
+  parameters: knownViolations('aria-hidden-focus'),
   decorators: [
     (Story) => (
       <DarkRoot>

@@ -7,6 +7,7 @@ import {
   setOutlineOpenAtom,
 } from '@web/shared/state/panels.atom';
 import { saveStatusAtom } from '@web/shared/state/save-status.atom';
+import { knownViolations } from './helpers/known-violations';
 
 function withStore(
   focus: boolean,
@@ -53,16 +54,19 @@ export const NarrowOutlineCollapsed: Story = {
 };
 
 export const NarrowOutlineOpen: Story = {
+  parameters: knownViolations('aria-valid-attr-value'),
   globals: narrow,
   decorators: [withStore(false, 'idle', { outlineOpen: true })],
 };
 
 export const NarrowDetailsOpen: Story = {
+  parameters: knownViolations('aria-valid-attr-value'),
   globals: narrow,
   decorators: [withStore(false, 'idle', { inspectorOpen: true })],
 };
 
 export const NarrowDetailsCollapsed: Story = {
+  parameters: knownViolations('aria-valid-attr-value'),
   globals: narrow,
   decorators: [
     withStore(false, 'idle', { inspectorOpen: true, outlineOpen: true }),

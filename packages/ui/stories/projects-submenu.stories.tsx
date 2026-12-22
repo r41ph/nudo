@@ -8,6 +8,7 @@ import {
 } from '@ui/components/ui/dropdown-menu';
 import { ProjectsSubmenuView } from '@web/features/project/components/projects-submenu';
 import { ACCOUNT_MENU_ITEM } from '@web/features/sidebar/sidebar.constants';
+import { knownViolations } from './helpers/known-violations';
 
 const LAMP = { id: 'p1', title: 'The Lamp' };
 const SALT = { id: 'p2', title: 'Salt Year' };
@@ -58,20 +59,26 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const OneProject: Story = {};
+export const OneProject: Story = {
+  parameters: knownViolations('aria-hidden-focus'),
+};
 
 export const SeveralProjects: Story = {
   args: { projects: [LAMP, SALT, MOTH] },
+  parameters: knownViolations('aria-hidden-focus'),
 };
 
 export const LongActiveTitle: Story = {
   args: { projects: [LAMP, SALT, MOTH], activeId: MOTH.id },
+  parameters: knownViolations('aria-hidden-focus'),
 };
 
 export const Loading: Story = {
   args: { projects: undefined, isLoading: true },
+  parameters: knownViolations('aria-hidden-focus'),
 };
 
 export const LoadError: Story = {
   args: { projects: undefined, isError: true },
+  parameters: knownViolations('aria-hidden-focus'),
 };

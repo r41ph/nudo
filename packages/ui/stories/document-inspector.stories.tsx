@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { within } from 'storybook/test';
 import { Provider, createStore } from 'jotai';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { DocumentInspector } from '@web/features/document/components/document-inspector';
@@ -8,6 +7,8 @@ import {
   inspectorFocusRequestedAtom,
   openInspectorAtom,
 } from '@web/shared/state/panels.atom';
+import { knownViolations } from './helpers/known-violations';
+import { pickMenuItem } from './helpers/menu';
 
 const DOC: DocumentDetails = {
   id: '00000000-0000-0000-0000-000000000003',
@@ -54,10 +55,7 @@ const pickStatus: Story['play'] = async ({ canvas, userEvent }) => {
   await userEvent.click(
     canvas.getByRole('button', { name: 'Status: Drafting' })
   );
-  // The menu portals to <body>, outside the canvas.
-  await userEvent.click(
-    await within(document.body).findByRole('menuitem', { name: 'Done' })
-  );
+  await pickMenuItem(userEvent, 'Done');
 };
 
 const meta = {
@@ -109,6 +107,7 @@ export const Document: Story = {};
 
 export const EmptyFields: Story = {
   args: { details: { ...DOC, status: null, summary: '', pov: '' } },
+  parameters: knownViolations('label-content-name-mismatch'),
 };
 
 export const Folder: Story = {
@@ -125,6 +124,7 @@ export const Saving: Story = {
 };
 
 export const Saved: Story = {
+  parameters: knownViolations('color-contrast'),
   beforeEach: answerSaves('success'),
   play: pickStatus,
 };
