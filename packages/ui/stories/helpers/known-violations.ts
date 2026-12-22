@@ -1,18 +1,14 @@
-// Grouped by the task in docs/specs/accessibility-remediation.tasks.md that
-// fixes them. This list only shrinks: new stories must pass every rule.
+// Axe rules that fail today, fixed by docs/specs/accessibility-remediation.md.
+// This list only shrinks: new stories must pass every rule.
 type KnownRule =
-  // Task 1: App shell and editor
-  | 'aria-input-field-name'
-  | 'target-size'
-  // Task 2: ARIA misuse
   | 'aria-hidden-focus'
+  | 'aria-input-field-name'
   | 'aria-prohibited-attr'
-  | 'aria-valid-attr-value'
-  | 'label-content-name-mismatch'
-  // Task 3: Plot grid roles
   | 'aria-required-parent'
-  // Task 4: Colour tokens
-  | 'color-contrast';
+  | 'aria-valid-attr-value'
+  | 'color-contrast'
+  | 'label-content-name-mismatch'
+  | 'target-size';
 
 export const knownViolations = (...ids: KnownRule[]) => ({
   a11y: { config: { rules: ids.map((id) => ({ id, enabled: false })) } },
