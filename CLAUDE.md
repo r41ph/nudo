@@ -42,9 +42,13 @@ directly to `main`, or non-trivial and needs a branch + PR.
    up, or you can create one from the main checkout's root:
 
    ```bash
-   git fetch origin && git worktree add -b feature-name ../feature-name origin/main
-   git ls-files -oi --exclude-from=.worktreeinclude | xargs -I{} cp {} ../feature-name/{}
+   git fetch origin && git worktree add -b feature-name ../nudo-worktrees/feature-name origin/main
+   git ls-files -oi --exclude-from=.worktreeinclude | xargs -I{} cp {} ../nudo-worktrees/feature-name/{}
    ```
+
+   Always create them in `../nudo-worktrees/` with these commands. Claude Code's
+   built-in worktrees go to `.claude/worktrees/`, which ESLint and Prettier
+   would scan from the main checkout.
 
    The second line copies the gitignored files listed in `.worktreeinclude`
    (the `.env` files). Plain `git worktree add` ignores that file; only
