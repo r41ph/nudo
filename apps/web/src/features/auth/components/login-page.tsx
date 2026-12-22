@@ -62,6 +62,7 @@ export function LoginPage() {
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
+            <Input type="text" />
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input
