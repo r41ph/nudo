@@ -20,8 +20,8 @@ const everyAudit = Object.fromEntries(
     .map(({ id }) => [id, ['error', { minScore: 1 }]])
 );
 
-// Audits that fail today, fixed by docs/specs/accessibility-remediation.md.
-// Remove an entry with its fix, never add one.
+// Baseline: remove an entry with its fix, never add one.
+// See .claude/rules/accessibility.md.
 const KNOWN_VIOLATIONS = {
   '/login': ['landmark-one-main'],
   '/register': ['landmark-one-main'],

@@ -1,5 +1,5 @@
-// Axe rules that fail today, fixed by docs/specs/accessibility-remediation.md.
-// This list only shrinks: new stories must pass every rule.
+// Baseline: remove an entry with its fix, never add one.
+// See .claude/rules/accessibility.md.
 type KnownRule =
   | 'aria-hidden-focus'
   | 'aria-input-field-name'

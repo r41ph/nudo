@@ -154,8 +154,8 @@ the real API.
 - Drag dnd-kit lists (Plot board, Plot sidebar) with `pointerDrag` from
   `e2e/fixtures/dnd.ts`. `dragBefore` fires HTML5 drag events, which dnd-kit
   ignores, so the drag silently does nothing.
-- The API allows 10 sign-ups per 15 minutes per IP, and a run past that fails
-  with `429`. Use the shared signed-in user unless the test changes its data.
+- The API rate-limits sign-ups per IP, and a run past the limit fails with
+  `429`. Use the shared signed-in user unless the test changes its data.
 
 ---
 

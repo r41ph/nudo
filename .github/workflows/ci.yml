@@ -163,7 +163,7 @@ jobs:
       - name: Create & migrate test database
         run: pnpm test:db:setup
 
-      # Only this spec: the rest of the e2e suite doesn't run in CI yet.
+      # Only this spec: the full suite would add CI time and flakiness.
       - name: Logged-in pages and dialogs
         run: pnpm test:e2e a11y
 

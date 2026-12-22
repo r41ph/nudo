@@ -16,8 +16,8 @@ type Screen =
   | 'delete project dialog'
   | 'plot card editor dialog';
 
-// Axe rule ids that fail today, fixed by docs/specs/accessibility-remediation.md.
-// Exact match: remove an entry with its fix, never add one.
+// Baseline, matched exactly: remove an entry with its fix, never add one.
+// See .claude/rules/accessibility.md.
 const KNOWN_VIOLATIONS: Partial<Record<Screen, string[]>> = {
   'empty project page': ['label-content-name-mismatch', 'list'],
   'document page': [
@@ -110,7 +110,7 @@ test('delete project dialog', async ({ page }) => {
 });
 
 // These change the user's data, so each gets its own user. The rest share the
-// setup project's: the API allows 10 sign-ups per 15 minutes.
+// setup project's, because the API rate-limits sign-ups.
 test.describe('with a fresh user', () => {
   test.use({ storageState: { cookies: [], origins: [] } });
 
