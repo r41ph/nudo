@@ -79,7 +79,7 @@ needs them recorded in the baseline so the gates start green.
 
   | Gate      | Where the known violations are listed                                         | A new violation | A fixed entry left in the list    |
   | --------- | ----------------------------------------------------------------------------- | --------------- | --------------------------------- |
-  | jsx-a11y  | `eslint-suppressions.json` (ESLint bulk suppressions)                          | fails lint      | flagged; `--prune-suppressions`   |
+  | jsx-a11y  | `eslint-suppressions.json` (ESLint bulk suppressions)                          | fails lint      | fails lint and pre-commit until `--prune-suppressions` |
   | Storybook | per story, `parameters.a11y.config.rules` turning off only the failing rule   | fails the story | not detected                      |
   | E2E axe   | a `KNOWN_VIOLATIONS` map (page → axe rule ids) in `a11y.spec.ts`              | fails the test  | fails the test (exact match)      |
   | Lighthouse | per-audit assertions in `assertMatrix`, the failing audits `off` per URL     | fails the job   | not detected                      |
