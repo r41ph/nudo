@@ -126,8 +126,8 @@ Frontmatter loads it for `apps/web/src/**`, `packages/ui/src/**` and
    an accessible name that contains its visible text. Make everything
    operable by keyboard with a visible focus indicator. Give every drag
    interaction a keyboard path and a single-pointer alternative. Announce
-   async status (saving, errors) through a live region; SaveBar already
-   does. Take colours from design tokens only. Respect
+   async status (saving, errors) through a live region, as
+   `DetailsSaveStatus` does. Take colours from design tokens only. Respect
    `prefers-reduced-motion` for any animation beyond a short opacity or
    colour transition. Interactive targets are at least 24×24 px. When you
    fix a baselined violation, remove its entry in the same change.
