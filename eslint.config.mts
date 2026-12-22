@@ -41,6 +41,10 @@ export default defineConfig([
     },
   },
   {
+    files: ['**/*.cjs'],
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
+  },
+  {
     ...pluginReact.configs.flat.recommended,
     settings: {
       react: {
