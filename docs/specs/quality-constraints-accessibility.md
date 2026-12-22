@@ -185,8 +185,8 @@ CLAUDE.md                                     → commands; drop the stale `pnpm
 
 ## Code style
 
-Matches `security.md`: short sections, imperative bullets, bad/good examples
-only where the rule is easy to misread.
+Short sections, imperative bullets, bad/good examples only where the rule is
+easy to misread.
 
 ```md
 ---
