@@ -14,7 +14,6 @@ const meta = {
         <MemoryRouter>
           <div className="w-[560px]">
             <Story />
-            <button type="button" className="size-8" />
           </div>
         </MemoryRouter>
       </QueryClientProvider>
