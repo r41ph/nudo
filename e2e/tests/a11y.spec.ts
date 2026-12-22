@@ -1,0 +1,158 @@
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test, type Page } from '@playwright/test';
+import { registerUser } from '../fixtures/auth';
+import { graphqlOperation, signInAndStartPlot } from '../fixtures/plot';
+
+const WCAG_22_AA = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
+
+const DOCUMENT_URL = /\/project\/([0-9a-f-]+)\/document\/[0-9a-f-]+$/i;
+
+type Screen =
+  | 'empty project page'
+  | 'document page'
+  | 'plot page'
+  | 'project title dialog'
+  | 'delete document dialog'
+  | 'delete project dialog'
+  | 'plot card editor dialog';
+
+// Axe rule ids that fail today, fixed by docs/specs/accessibility-remediation.md.
+// Exact match: remove an entry with its fix, never add one.
+const KNOWN_VIOLATIONS: Partial<Record<Screen, string[]>> = {
+  'empty project page': ['label-content-name-mismatch', 'list'],
+  'document page': [
+    'aria-input-field-name',
+    'label-content-name-mismatch',
+    'list',
+    'target-size',
+  ],
+  'plot page': ['label-content-name-mismatch'],
+};
+
+async function expectOnlyKnownViolations(page: Page, screen: Screen) {
+  // Mid-fade colours would fail contrast. Endless animations never finish.
+  await page.evaluate(() =>
+    Promise.allSettled(
+      document
+        .getAnimations()
+        .filter((a) => a.effect?.getComputedTiming().endTime !== Infinity)
+        .map((a) => a.finished)
+    )
+  );
+
+  const { violations } = await new AxeBuilder({ page })
+    .withTags(WCAG_22_AA)
+    .analyze();
+  const details = violations.flatMap((v) =>
+    v.nodes.map((node) => `${v.id}: ${node.target.join(' ')}`)
+  );
+  expect(
+    violations.map((v) => v.id).sort(),
+    `axe on the ${screen}:\n${details.join('\n')}`
+  ).toEqual([...(KNOWN_VIOLATIONS[screen] ?? [])].sort());
+}
+
+async function expectWelcomeDocument(page: Page) {
+  await page.waitForURL(DOCUMENT_URL);
+  await expect(page.locator('[data-slate-editor="true"]')).toContainText(
+    'Your Story Starts Here'
+  );
+}
+
+async function openWelcomeDocument(page: Page) {
+  await page.goto('/');
+  await expectWelcomeDocument(page);
+}
+
+async function openProjectAction(page: Page, action: RegExp) {
+  await page.getByRole('button', { name: /^Account:/ }).click();
+  await page.getByRole('menuitem', { name: 'Projects' }).click();
+  await page.getByRole('menuitem', { name: action }).click();
+}
+
+async function openDeleteChapterOne(page: Page) {
+  await page.getByRole('treeitem', { name: 'Chapter One' }).hover();
+  await page.getByRole('button', { name: 'Actions for Chapter One' }).click();
+  await page.getByRole('menuitem', { name: 'Delete…' }).click();
+  const dialog = page.getByRole('alertdialog', { name: /Chapter One/ });
+  await expect(dialog).toBeVisible();
+  return dialog;
+}
+
+test('document page', async ({ page }) => {
+  await openWelcomeDocument(page);
+  await expect(
+    page.getByRole('treeitem', { name: 'Welcome Document' })
+  ).toBeVisible();
+  await expectOnlyKnownViolations(page, 'document page');
+});
+
+test('project title dialog', async ({ page }) => {
+  await openWelcomeDocument(page);
+  await openProjectAction(page, /^New project/);
+  await expect(page.getByRole('dialog', { name: 'New project' })).toBeVisible();
+  await expectOnlyKnownViolations(page, 'project title dialog');
+});
+
+test('delete document dialog', async ({ page }) => {
+  await openWelcomeDocument(page);
+  await openDeleteChapterOne(page);
+  await expectOnlyKnownViolations(page, 'delete document dialog');
+});
+
+test('delete project dialog', async ({ page }) => {
+  await openWelcomeDocument(page);
+  await openProjectAction(page, /^Delete/);
+  await expect(
+    page.getByRole('alertdialog', { name: /Untitled manuscript/ })
+  ).toBeVisible();
+  await expectOnlyKnownViolations(page, 'delete project dialog');
+});
+
+// These change the user's data, so each gets its own user. The rest share the
+// setup project's: the API allows 10 sign-ups per 15 minutes.
+test.describe('with a fresh user', () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+
+  test('empty project page', async ({ page, request }) => {
+    const { creds } = await registerUser(request);
+    await page.goto('/login');
+    await page.getByLabel('Email').fill(creds.email);
+    await page.getByLabel('Password').fill(creds.password);
+    await page.getByRole('button', { name: 'Sign In' }).click();
+    await expectWelcomeDocument(page);
+
+    const projectId = DOCUMENT_URL.exec(page.url())![1];
+    const dialog = await openDeleteChapterOne(page);
+    await dialog.getByRole('button', { name: 'Delete' }).click();
+    await expect(page.getByRole('treeitem')).toHaveCount(0);
+
+    await page.goto(`/project/${projectId}`);
+    await expect(
+      page.getByRole('button', { name: 'Create Your First Document' })
+    ).toBeVisible();
+    await expectOnlyKnownViolations(page, 'empty project page');
+  });
+
+  test('plot page', async ({ page, request }) => {
+    await signInAndStartPlot(page, request);
+    await page.getByRole('button', { name: 'Add card' }).first().click();
+    const dialog = page.getByRole('dialog', { name: 'Edit card' });
+    await dialog.getByLabel('Title').fill('The lamp goes dark');
+    const created = graphqlOperation(page, 'CreatePlotCard');
+    await dialog.getByRole('button', { name: 'Save' }).click();
+    await created;
+    await expect(dialog).toBeHidden();
+    await expect(
+      page.getByRole('button', { name: 'The lamp goes dark' })
+    ).toBeVisible();
+    await expectOnlyKnownViolations(page, 'plot page');
+  });
+
+  test('plot card editor dialog', async ({ page, request }) => {
+    await signInAndStartPlot(page, request);
+    await page.getByRole('button', { name: 'Add card' }).first().click();
+    await expect(page.getByRole('dialog', { name: 'Edit card' })).toBeVisible();
+    await expectOnlyKnownViolations(page, 'plot card editor dialog');
+  });
+});
