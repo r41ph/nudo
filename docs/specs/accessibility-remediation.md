@@ -1,6 +1,6 @@
 # Spec: Accessibility Remediation
 
-> Status: Draft (2026-12-18)
+> Status: In progress (Task 1: PR #82 — https://github.com/r41ph/nudo/pull/82)
 > Depends on: `docs/specs/quality-constraints-accessibility.md` (merged first)
 
 ## Objective
