@@ -1,6 +1,6 @@
 # Spec: Accessibility Constraints
 
-> Status: Draft (2026-12-18)
+> Status: Implemented (PR #80 — https://github.com/r41ph/nudo/pull/80)
 > Module: `accessibility-constraints` (see `docs/specs/quality-constraints.md`)
 > Followed by: `docs/specs/accessibility-remediation.md`
 
@@ -79,16 +79,15 @@ needs them recorded in the baseline so the gates start green.
 
   | Gate      | Where the known violations are listed                                         | A new violation | A fixed entry left in the list    |
   | --------- | ----------------------------------------------------------------------------- | --------------- | --------------------------------- |
-  | jsx-a11y  | `eslint-suppressions.json` (ESLint bulk suppressions)                          | fails lint      | flagged; `--prune-suppressions`   |
+  | jsx-a11y  | `eslint-suppressions.json` (ESLint bulk suppressions)                          | fails lint      | fails lint and pre-commit until `--prune-suppressions` |
   | Storybook | per story, `parameters.a11y.config.rules` turning off only the failing rule   | fails the story | not detected                      |
   | E2E axe   | a `KNOWN_VIOLATIONS` map (page → axe rule ids) in `a11y.spec.ts`              | fails the test  | fails the test (exact match)      |
   | Lighthouse | per-audit assertions in `assertMatrix`, the failing audits `off` per URL     | fails the job   | not detected                      |
 
   Every gate asserts per audit or per rule instead of on a total, so a
-  listed violation never hides a new one. Each entry names its
-  remediation item. Lighthouse asserts the category score of 100 once its
-  list is empty; until then, every accessibility audit asserts as `error`
-  except the listed ones.
+  listed violation never hides a new one. Lighthouse asserts the category
+  score of 100 once its list is empty; until then, every accessibility
+  audit asserts as `error` except the listed ones.
 - **CI:**
   - an `accessibility` job: Postgres service, `pnpm test:db:setup`, install
     the Playwright Chromium, then `pnpm test:storybook` and
@@ -126,8 +125,8 @@ Frontmatter loads it for `apps/web/src/**`, `packages/ui/src/**` and
    an accessible name that contains its visible text. Make everything
    operable by keyboard with a visible focus indicator. Give every drag
    interaction a keyboard path and a single-pointer alternative. Announce
-   async status (saving, errors) through a live region; SaveBar already
-   does. Take colours from design tokens only. Respect
+   async status (saving, errors) through a live region, as
+   `DetailsSaveStatus` does. Take colours from design tokens only. Respect
    `prefers-reduced-motion` for any animation beyond a short opacity or
    colour transition. Interactive targets are at least 24×24 px. When you
    fix a baselined violation, remove its entry in the same change.
@@ -257,20 +256,20 @@ async function expectOnlyKnownViolations(page: Page, screen: Screen) {
 
 ## Success criteria
 
-- [ ] `.claude/rules/accessibility.md` exists with the six sections above
+- [x] `.claude/rules/accessibility.md` exists with the six sections above
       and loads for the configured paths; `frontend.md` links to it.
-- [ ] `testing.md` matrix: the UI component row requires the story to pass
+- [x] `testing.md` matrix: the UI component row requires the story to pass
       axe, and a new row "New/changed page, route or dialog" requires an
       entry in `a11y.spec.ts`. The DoD has an accessibility item.
-- [ ] `pnpm lint` fails on a new `<div onClick>` in `apps/web` or
+- [x] `pnpm lint` fails on a new `<div onClick>` in `apps/web` or
       `packages/ui/src`, and passes on `main` with the suppressions file.
-- [ ] `pnpm test:storybook` runs all stories with axe as errors and passes;
+- [x] `pnpm test:storybook` runs all stories with axe as errors and passes;
       a new violation in a baselined story still fails.
-- [ ] `pnpm test:e2e a11y` scans the project, document and plot pages and
+- [x] `pnpm test:e2e a11y` scans the project, document and plot pages and
       the four dialogs, and passes; it fails on a new violation and on a
       listed one that no longer occurs.
-- [ ] `pnpm test:lighthouse` asserts every accessibility audit on `/login`
+- [x] `pnpm test:lighthouse` asserts every accessibility audit on `/login`
       and `/register`, with only the baselined ones off, and passes.
-- [ ] CI's `accessibility` and `lighthouse` jobs run on every PR and pass.
-- [ ] CLAUDE.md lists the new commands and no longer says `pnpm test`
+- [x] CI's `accessibility` and `lighthouse` jobs run on every PR and pass.
+- [x] CLAUDE.md lists the new commands and no longer says `pnpm test`
       fails for lack of a `packages/ui` runner.

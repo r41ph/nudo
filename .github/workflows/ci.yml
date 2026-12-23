@@ -114,3 +114,85 @@ jobs:
 
       - name: API integration tests
         run: pnpm test:api:int
+
+  accessibility:
+    name: Accessibility (axe)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: nudo
+          POSTGRES_PASSWORD: nudo_dev
+          POSTGRES_DB: nudo
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U nudo"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DB_USER: nudo
+      DB_PASSWORD: nudo_dev
+      DB_NAME: nudo
+      DB_HOST: localhost
+      DB_PORT: '5432'
+      JWT_SECRET: ci-placeholder-secret
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Chromium
+        run: pnpm --filter @nudo/e2e exec playwright install --with-deps chromium
+
+      - name: Storybook stories
+        run: pnpm test:storybook
+
+      - name: Create & migrate test database
+        run: pnpm test:db:setup
+
+      # Only this spec: the full suite would add CI time and flakiness.
+      - name: Logged-in pages and dialogs
+        run: pnpm test:e2e a11y
+
+  lighthouse:
+    name: Accessibility (Lighthouse)
+    runs-on: ubuntu-latest
+    env:
+      # Baked into the build; /login and /register load without calling it.
+      VITE_API_URL: http://localhost:3001
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Chromium
+        run: pnpm --filter @nudo/e2e exec playwright install --with-deps chromium
+
+      - name: Build web app
+        run: pnpm --filter @nudo/web build
+
+      - name: Public pages
+        run: pnpm test:lighthouse

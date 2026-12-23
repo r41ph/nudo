@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { within } from 'storybook/test';
 import { BeatHeader } from '@web/features/plot/components/board/beat-header';
 import { PLOT_BEAT_COLUMN_WIDTH } from '@web/features/plot/constants/plot.constants';
+import { knownViolations } from './helpers/known-violations';
+import { pickMenuItem } from './helpers/menu';
 
 const noop = () => {};
 
@@ -42,32 +43,36 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  parameters: knownViolations('aria-required-parent'),
+};
 
 export const DropTarget: Story = {
   args: { isDropTarget: true },
+  parameters: knownViolations('aria-required-parent'),
 };
 
 export const ViewOnly: Story = {
   args: { editable: false },
+  parameters: knownViolations('aria-required-parent'),
 };
 
 export const MenuOpen: Story = {
   args: { isLast: true },
+  parameters: knownViolations('aria-hidden-focus'),
   play: openMenu,
 };
 
 export const MenuOpenWithCards: Story = {
   args: { hasCards: true },
+  parameters: knownViolations('aria-hidden-focus'),
   play: openMenu,
 };
 
 export const Renaming: Story = {
+  parameters: knownViolations('aria-required-parent'),
   play: async (context) => {
     await openMenu(context);
-    // The menu portals to <body>, outside the canvas.
-    await context.userEvent.click(
-      await within(document.body).findByRole('menuitem', { name: 'Rename' })
-    );
+    await pickMenuItem(context.userEvent, 'Rename');
   },
 };

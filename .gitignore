@@ -3,4 +3,5 @@ node_modules
 storybook-static
 .env
 coverage
+.lighthouseci
 .claude/settings.local.json

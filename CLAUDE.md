@@ -8,13 +8,17 @@ pnpm test:api              # Run API unit tests (fast, DB-free)
 pnpm test:api:int          # Run API integration tests (needs docker:up + test:db:setup)
 pnpm test:db:setup         # Create/migrate the nudo_test database
 pnpm storybook             # UI component explorer (port 6006)
-pnpm lint                  # Lint entire monorepo
+pnpm test:storybook        # Every story under axe (Vitest browser mode)
+pnpm test:e2e a11y         # Logged-in pages and dialogs under axe (needs docker:up + test:db:setup)
+pnpm --filter @nudo/web build && pnpm test:lighthouse   # /login and /register under Lighthouse
+pnpm lint                  # Lint entire monorepo (includes jsx-a11y)
+pnpm exec eslint . --prune-suppressions   # After fixing a violation listed in eslint-suppressions.json
 pnpm db:migrate            # Run pending migrations (requires docker:up)
 pnpm docker:up             # Start PostgreSQL and wait until it accepts connections
 pnpm audit --prod --audit-level=high   # Dependency gate (same as CI)
 ```
 
-Note: `pnpm test` (root) fails because `packages/ui` has no test runner configured yet — use `pnpm test:web` instead.
+The Storybook, e2e and Lighthouse commands run in Playwright's Chromium. If one fails because the browser executable doesn't exist (usually after a Playwright bump), run `pnpm --filter @nudo/e2e exec playwright install chromium`; don't pin a browser path in the config.
 
 After changing `overrides` in `pnpm-workspace.yaml`, delete `node_modules/.pnpm-workspace-state-v1.json` before `pnpm install`; pnpm 11.3 doesn't detect override changes and skips resolution.
 

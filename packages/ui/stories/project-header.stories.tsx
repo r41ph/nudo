@@ -4,6 +4,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { Sidebar, SidebarProvider } from '@ui/components/ui/sidebar';
 import { ProjectHeaderView } from '@web/features/sidebar/components/project-header';
 import { SIDEBAR_WIDTH } from '@web/features/sidebar/sidebar.constants';
+import { knownViolations } from './helpers/known-violations';
 
 const sidebarStyle = { '--sidebar-width': SIDEBAR_WIDTH } as CSSProperties;
 
@@ -40,6 +41,7 @@ export const Default: Story = {
 
 export const Loading: Story = {
   args: { title: undefined, isLoading: true },
+  parameters: knownViolations('aria-prohibited-attr'),
 };
 
 export const LoadError: Story = {

@@ -3,6 +3,7 @@ import { DndContext } from '@dnd-kit/core';
 import { SortableContext } from '@dnd-kit/sortable';
 import { PlotCard } from '@web/features/plot/components/board/plot-card';
 import { PLOT_BEAT_COLUMN_WIDTH } from '@web/features/plot/constants/plot.constants';
+import { knownViolations } from './helpers/known-violations';
 
 const CELL = { plotlineId: 'p1', beatId: 'b1' };
 
@@ -46,9 +47,12 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  parameters: knownViolations('label-content-name-mismatch'),
+};
 
 export const Untitled: Story = {
+  parameters: knownViolations('label-content-name-mismatch'),
   args: {
     card: {
       id: 'c2',
@@ -74,6 +78,7 @@ export const TitleOnly: Story = {
 };
 
 export const Long: Story = {
+  parameters: knownViolations('label-content-name-mismatch'),
   args: {
     card: {
       id: 'c4',
@@ -90,6 +95,7 @@ export const Long: Story = {
 
 // The faded ghost left in the cell while the card is picked up.
 export const Dragging: Story = {
+  parameters: knownViolations('color-contrast', 'label-content-name-mismatch'),
   play: async ({ canvas, userEvent }) => {
     canvas.getByRole('button', { name: 'Mara cases the vault' }).focus();
     await userEvent.keyboard('[Space]');

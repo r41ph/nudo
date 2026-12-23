@@ -1,6 +1,7 @@
 import js from '@eslint/js';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
+import jsxA11y from 'eslint-plugin-jsx-a11y';
 import pluginReact from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
 import { defineConfig } from 'eslint/config';
@@ -40,6 +41,10 @@ export default defineConfig([
     },
   },
   {
+    files: ['**/*.cjs'],
+    rules: { '@typescript-eslint/no-require-imports': 'off' },
+  },
+  {
     ...pluginReact.configs.flat.recommended,
     settings: {
       react: {
@@ -53,6 +58,10 @@ export default defineConfig([
     },
   },
   reactHooks.configs.flat.recommended,
+  {
+    files: ['apps/web/**/*.{js,jsx,ts,tsx}', 'packages/ui/src/**/*.{ts,tsx}'],
+    extends: [jsxA11y.flatConfigs.recommended],
+  },
   {
     files: ['apps/**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
     rules: {

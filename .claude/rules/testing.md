@@ -17,17 +17,18 @@ behavior, not implementation. Coverage is a diagnostic, never a gate.
 
 Every change brings the test layer(s) for its type. This is not optional.
 
-| Change type                                | Required tests                                                               |
-| ------------------------------------------ | ---------------------------------------------------------------------------- |
-| Pure function / util                       | Unit (`*.test.ts`)                                                           |
-| New/changed SQL function or migration      | API integration via GraphQL **+ RLS isolation**                              |
-| New/changed Express/auth route             | API integration (supertest) incl. failure cases                              |
-| New/changed input-handling route           | API integration incl. `400` bad input, `413` oversized, no stack in body     |
-| New/changed dependency                     | `pnpm audit --prod --audit-level=high` green; no unrecorded allow-list entry |
-| New web feature (component + hook + state) | Web integration (`renderWithProviders` + MSW); unit for pure helpers         |
-| New/changed UI component                   | Storybook story (`*.stories.tsx`) covering its meaningful states             |
-| New cross-cutting user journey             | Add/extend one e2e happy path                                                |
-| Bug fix                                    | Failing regression test at the lowest reproducing layer, **then** fix        |
+| Change type                                | Required tests                                                                |
+| ------------------------------------------ | ----------------------------------------------------------------------------- |
+| Pure function / util                       | Unit (`*.test.ts`)                                                            |
+| New/changed SQL function or migration      | API integration via GraphQL **+ RLS isolation**                               |
+| New/changed Express/auth route             | API integration (supertest) incl. failure cases                               |
+| New/changed input-handling route           | API integration incl. `400` bad input, `413` oversized, no stack in body      |
+| New/changed dependency                     | `pnpm audit --prod --audit-level=high` green; no unrecorded allow-list entry  |
+| New web feature (component + hook + state) | Web integration (`renderWithProviders` + MSW); unit for pure helpers          |
+| New/changed UI component                   | Storybook story (`*.stories.tsx`) covering its meaningful states, passing axe |
+| New/changed page, route or dialog          | An entry in `e2e/tests/a11y.spec.ts` that scans it                            |
+| New cross-cutting user journey             | Add/extend one e2e happy path                                                 |
+| Bug fix                                    | Failing regression test at the lowest reproducing layer, **then** fix         |
 
 ## Feature definition of done
 
@@ -42,6 +43,8 @@ A feature/PR is not done until:
 - [ ] Bug fixes ship with a regression test that failed before the fix.
 - [ ] New or changed UI components ship a `*.stories.tsx` covering their
       meaningful states (default, loading, error, empty…). API-only work skips.
+- [ ] UI changes meet `accessibility.md`: its gates are green with nothing added
+      to a baseline, and the by-hand checks are done.
 - [ ] Errors are handled, not swallowed: web surfaces failures to the user
       (SaveBar / query error state); API returns correct status codes.
 - [ ] Unit tests stay DB-free so `pnpm test:api` remains fast.
@@ -60,6 +63,8 @@ pnpm test:web <partial-filename>     # web unit + integration (Vitest); filter m
 pnpm test:api <partial-filename>     # API unit only — fast, DB-free; same filter
 pnpm test:api:int                    # API integration — needs Docker + test DB
 pnpm test:db:setup                   # create/migrate the nudo_test database
+pnpm test:storybook <partial-filename>   # stories under axe
+pnpm test:e2e <partial-filename>     # Playwright — needs Docker + test DB
 ```
 
 Integration tests need the database up: `pnpm docker:up`, then
@@ -149,6 +154,8 @@ the real API.
 - Drag dnd-kit lists (Plot board, Plot sidebar) with `pointerDrag` from
   `e2e/fixtures/dnd.ts`. `dragBefore` fires HTML5 drag events, which dnd-kit
   ignores, so the drag silently does nothing.
+- The API rate-limits sign-ups per IP, and a run past the limit fails with
+  `429`. Use the shared signed-in user unless the test changes its data.
 
 ---
 

@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { PlotBoard } from '@web/features/plot/components/board/plot-board';
 import { PLOTLINE_COLORS } from '@web/features/plot/constants/plot.constants';
 import type { Plot } from '@web/features/plot/plot.types';
+import { knownViolations } from './helpers/known-violations';
 
 const TITLES = [
   'The vault plans go missing',
@@ -72,7 +73,11 @@ type Story = StoryObj<typeof meta>;
 
 // Width-limited: a short miniature across the whole box.
 export const WideBoard: Story = { args: { plot: makePlot(3, 15) } };
-export const WideBoardDark: Story = { ...WideBoard, decorators: [dark] };
+export const WideBoardDark: Story = {
+  ...WideBoard,
+  parameters: knownViolations('color-contrast'),
+  decorators: [dark],
+};
 
 // Height-limited: a narrow miniature, as tall as it gets.
 export const TallBoard: Story = { args: { plot: makePlot(14, 3) } };
@@ -110,6 +115,7 @@ export const FrameFocusedDark: Story = {
 
 // A card picked up with the keyboard: the minimap fades and lets drops through.
 export const CardDragInProgress: Story = {
+  parameters: knownViolations('color-contrast'),
   args: { plot: makePlot(8, 15) },
   play: async ({ canvasElement, userEvent }) => {
     const card = canvasElement.querySelector<HTMLElement>('[data-card-id]')!;

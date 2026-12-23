@@ -9,6 +9,7 @@ import {
   PLOT_VIEW_STORAGE_PREFIX,
 } from '@web/features/plot/constants/plot.constants';
 import type { Plot } from '@web/features/plot/plot.types';
+import { knownViolations } from './helpers/known-violations';
 
 const PLOT: Plot = {
   plotlines: [
@@ -115,12 +116,7 @@ const DENSE_PLOT: Plot = (() => {
 })();
 
 type PlotResponse =
-  | 'populated'
-  | 'dense'
-  | 'empty'
-  | 'pending'
-  | 'failure'
-  | 'refresh-failure';
+  'populated' | 'dense' | 'empty' | 'pending' | 'failure' | 'refresh-failure';
 
 // Storybook has no API, so the plot's requests are answered here. The client
 // reads globalThis.fetch per request, which makes a swap enough. Mutations
@@ -220,14 +216,17 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Populated: Story = {
+  parameters: knownViolations('label-content-name-mismatch'),
   beforeEach: stubPlot('populated'),
 };
 
 export const Dense: Story = {
+  parameters: knownViolations('label-content-name-mismatch'),
   beforeEach: stubPlot('dense'),
 };
 
 export const FilteredFromTheSidebar: Story = {
+  parameters: knownViolations('label-content-name-mismatch'),
   beforeEach: stubPlot('populated'),
   render: () => (
     <>
@@ -240,6 +239,7 @@ export const FilteredFromTheSidebar: Story = {
 };
 
 export const ReadOnly: Story = {
+  parameters: knownViolations('label-content-name-mismatch'),
   beforeEach: stubPlot('populated', { editable: false }),
 };
 
@@ -248,6 +248,7 @@ export const Empty: Story = {
 };
 
 export const Loading: Story = {
+  parameters: knownViolations('aria-prohibited-attr'),
   beforeEach: stubPlot('pending'),
 };
 
@@ -271,6 +272,7 @@ export const EverythingHidden: Story = {
 };
 
 export const RefreshFailed: Story = {
+  parameters: knownViolations('label-content-name-mismatch'),
   beforeEach: stubPlot('refresh-failure'),
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(
