@@ -73,7 +73,6 @@ const openMenu: Story['play'] = async ({ canvas, userEvent }) => {
 };
 
 export const Default: Story = {
-  parameters: knownViolations('label-content-name-mismatch'),
   decorators: [withTheme('light')],
 };
 

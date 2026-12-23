@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { graphql, HttpResponse } from 'msw';
 import { toast } from 'sonner';
@@ -63,6 +63,16 @@ afterEach(() => {
 });
 
 describe('PlotPage', () => {
+  it('keeps one main landmark from loading through to the board', async () => {
+    renderPage();
+
+    expect(
+      within(screen.getByRole('main')).getByLabelText('Loading plot')
+    ).toBeInTheDocument();
+    const heading = await screen.findByRole('heading', { name: 'Plot' });
+    expect(screen.getByRole('main')).toContainElement(heading);
+  });
+
   it('shows a skeleton while the plot loads', async () => {
     const { gate, release } = deferred();
     server.use(

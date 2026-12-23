@@ -23,8 +23,8 @@ const everyAudit = Object.fromEntries(
 // Baseline: remove an entry with its fix, never add one.
 // See .claude/rules/accessibility.md.
 const KNOWN_VIOLATIONS = {
-  '/login': ['landmark-one-main'],
-  '/register': ['landmark-one-main'],
+  '/login': [],
+  '/register': [],
 };
 
 module.exports = {

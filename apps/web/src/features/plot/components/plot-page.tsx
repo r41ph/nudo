@@ -8,6 +8,14 @@ import { usePlotMutations } from '@web/features/plot/hooks/use-plot-mutations';
 import { useProjectId } from '@web/shared/hooks/use-project-id';
 
 export function PlotPage() {
+  return (
+    <main className="flex min-w-0 flex-1">
+      <PlotPageContent />
+    </main>
+  );
+}
+
+function PlotPageContent() {
   const projectId = useProjectId()!;
   const { data: plot, isPending, isError, refetch } = usePlot(projectId);
   const { startPlot } = usePlotMutations(projectId);

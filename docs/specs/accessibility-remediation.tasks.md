@@ -10,16 +10,16 @@ measurement; re-check them against the seeded baseline.
 ### Task 1: App shell and editor
 
 **Acceptance criteria:**
-- [ ] `/login` (and `/register`) and the plot page have one `<main>` landmark.
-- [ ] The sidebar account menu trigger's accessible name contains its visible text.
-- [ ] The sidebar `SidebarMenu` contains only `SidebarMenuItem` children.
-- [ ] The outline "Collapse" button's hit area is at least 24×24 px, with no layout shift in the row.
-- [ ] The Plate editor's `contenteditable` has an accessible name.
-- [ ] Their Lighthouse, e2e and lint baseline entries are removed.
+- [x] `/login` (and `/register`) and the plot page have one `<main>` landmark.
+- [x] The sidebar account menu trigger's accessible name contains its visible text.
+- [x] The sidebar `SidebarMenu` contains only `SidebarMenuItem` children. (Removed: the outline is a tree, not a list.)
+- [x] The outline "Collapse" button's hit area is at least 24×24 px, with no layout shift in the row.
+- [x] The Plate editor's `contenteditable` has an accessible name.
+- [x] Their Lighthouse, e2e and lint baseline entries are removed.
 
 **Verification:**
-- [ ] `pnpm test:lighthouse`, `pnpm test:e2e a11y`, `pnpm lint`
-- [ ] `pnpm test:web sidebar-footer-actions outline-row login`
+- [x] `pnpm test:lighthouse`, `pnpm test:e2e a11y`, `pnpm lint`
+- [x] `pnpm test:web sidebar-footer-actions outline-row login`
 
 **Files:** `apps/web/src/features/auth/components/login-page.tsx`, the plot page root, `apps/web/src/features/sidebar/components/sidebar-footer-actions.tsx`, `apps/web/src/features/outline/components/outline-row.tsx`, the editor component, the baseline files
 **Scope:** S

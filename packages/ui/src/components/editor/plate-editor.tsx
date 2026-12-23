@@ -230,7 +230,12 @@ export function PlateEditor({
       </FloatingToolbar>
 
       <EditorContainer variant="default" className="leaf-prose">
-        <Editor variant="none" className="pb-72" placeholder="Type..." />
+        <Editor
+          aria-label="Document content"
+          variant="none"
+          className="pb-72"
+          placeholder="Type..."
+        />
       </EditorContainer>
       {children}
     </Plate>

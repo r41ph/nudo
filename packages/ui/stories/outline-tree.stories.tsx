@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { OutlineTree } from '@web/features/outline/components/outline-tree';
 import type { OutlineNode } from '@web/shared/types/outline.types';
-import { knownViolations } from './helpers/known-violations';
 
 const noop = () => {};
 
@@ -66,11 +65,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Nested: Story = {
-  parameters: knownViolations('target-size'),
-};
+export const Nested: Story = {};
 
 export const WithActiveDocument: Story = {
   args: { activeItemId: 'c3a' },
-  parameters: knownViolations('target-size'),
 };
