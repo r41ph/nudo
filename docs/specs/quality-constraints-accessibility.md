@@ -256,7 +256,7 @@ async function expectOnlyKnownViolations(page: Page, screen: Screen) {
 
 ## Success criteria
 
-- [ ] `.claude/rules/accessibility.md` exists with the six sections above
+- [x] `.claude/rules/accessibility.md` exists with the six sections above
       and loads for the configured paths; `frontend.md` links to it.
 - [x] `testing.md` matrix: the UI component row requires the story to pass
       axe, and a new row "New/changed page, route or dialog" requires an
