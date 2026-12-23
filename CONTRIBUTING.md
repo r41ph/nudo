@@ -41,17 +41,17 @@ From the repository root, create a worktree for your feature:
 
 ```bash
 git fetch origin
-git worktree add -b feature-name ../feature-name origin/main
+git worktree add -b feature-name ../nudo-worktrees/feature-name origin/main
 ```
 
 `-b feature-name` creates a new branch for your work; branching from
 `origin/main` right after a `git fetch` guarantees you start from the latest
 upstream tip. (Omit `-b` and pass a bare ref and Git checks it out in _detached
 HEAD_ with no branch — not what you want.) This puts the new branch in a new
-directory `../feature-name`. Work there as you would in any checkout:
+directory `../nudo-worktrees/feature-name`. Work there as you would in any checkout:
 
 ```bash
-cd ../feature-name
+cd ../nudo-worktrees/feature-name
 pnpm install        # install deps for this worktree
 # ... build the feature ...
 ```
@@ -59,7 +59,7 @@ pnpm install        # install deps for this worktree
 When the feature is merged and you no longer need the worktree, remove it:
 
 ```bash
-git worktree remove ../feature-name
+git worktree remove ../nudo-worktrees/feature-name
 ```
 
 Never develop a feature directly on a shared, long-lived branch — isolation is
