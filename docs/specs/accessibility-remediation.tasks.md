@@ -10,16 +10,16 @@ measurement; re-check them against the seeded baseline.
 ### Task 1: App shell and editor
 
 **Acceptance criteria:**
-- [ ] `/login` (and `/register`) and the plot page have one `<main>` landmark.
-- [ ] The sidebar account menu trigger's accessible name contains its visible text.
-- [ ] The sidebar `SidebarMenu` contains only `SidebarMenuItem` children.
-- [ ] The outline "Collapse" button's hit area is at least 24×24 px, with no layout shift in the row.
-- [ ] The Plate editor's `contenteditable` has an accessible name.
-- [ ] Their Lighthouse, e2e and lint baseline entries are removed.
+- [x] `/login` (and `/register`) and the plot page have one `<main>` landmark.
+- [x] The sidebar account menu trigger's accessible name contains its visible text.
+- [x] The sidebar `SidebarMenu` contains only `SidebarMenuItem` children. (Removed: the outline is a tree, not a list.)
+- [x] The outline "Collapse" button's hit area is at least 24×24 px, with no layout shift in the row.
+- [x] The Plate editor's `contenteditable` has an accessible name.
+- [x] Their Lighthouse, e2e and lint baseline entries are removed.
 
 **Verification:**
-- [ ] `pnpm test:lighthouse`, `pnpm test:e2e a11y`, `pnpm lint`
-- [ ] `pnpm test:web sidebar-footer-actions outline-row login`
+- [x] `pnpm test:lighthouse`, `pnpm test:e2e a11y`, `pnpm lint`
+- [x] `pnpm test:web sidebar-footer-actions outline-row login`
 
 **Files:** `apps/web/src/features/auth/components/login-page.tsx`, the plot page root, `apps/web/src/features/sidebar/components/sidebar-footer-actions.tsx`, `apps/web/src/features/outline/components/outline-row.tsx`, the editor component, the baseline files
 **Scope:** S
@@ -69,20 +69,25 @@ measurement; re-check them against the seeded baseline.
 **Files:** `packages/ui/src/tailwind.css`, the baseline files
 **Scope:** M
 
-### Task 5: Outline reorder by keyboard
+### Task 5: Outline keyboard access and remaining gaps
 
-Depends on the spec's open question 1. If the answer is "accepted exception", this task only writes the exception and the follow-up.
+The reorder criterion depends on the spec's open question 1. If the answer is "accepted exception", that criterion only writes the exception and the follow-up; the rest still applies.
 
 **Acceptance criteria:**
-- [ ] Tests first: keyboard reorder and the menu actions persist the new order.
+- [ ] Tests first: keyboard reorder and the menu actions persist the new order; Enter on a focused outline row opens its document.
 - [ ] Outline rows can be reordered with the keyboard (headless-tree's keyboard drag-and-drop), and a row menu offers move up / move down as the single-pointer alternative.
+- [ ] A focused outline row can be opened (document, folder) or folded (separator) with the keyboard, and the `outline-tree.tsx` lint suppressions are removed.
+- [ ] The login error and the SaveBar's status are announced through a live region.
+- [ ] The document page has one `<main>` landmark while loading, on error and when the document isn't found.
+- [ ] The `document-inspector` (component and test) and `plot-minimap` lint suppressions are fixed and removed.
 
 **Verification:**
-- [ ] `pnpm test:web outline`
-- [ ] `pnpm test:e2e reorder`
+- [ ] `pnpm test:web outline login save-bar document-page document-inspector plot-minimap`
+- [ ] `pnpm test:e2e reorder`, `pnpm test:e2e a11y`, `pnpm lint`
+- [ ] `pnpm test:storybook` for the changed components; `pnpm test:lighthouse` (login changed)
 
-**Files:** `apps/web/src/features/outline/components/outline-tree.tsx`, `outline-row.tsx`, their tests
-**Scope:** M
+**Files:** `apps/web/src/features/outline/components/outline-tree.tsx`, `outline-row.tsx`, `login-page.tsx`, the SaveBar, `document-page.tsx`, `document-inspector.tsx`, `plot-minimap.tsx`, their tests, `eslint-suppressions.json`
+**Scope:** L (split into two PRs if the reorder work grows)
 
 ### Task 6: Remove the ratchet
 

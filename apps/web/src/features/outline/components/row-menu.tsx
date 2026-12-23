@@ -86,6 +86,7 @@ export const RowMenu = memo(function RowMenu({
           variant="ghost"
           size="icon-sm"
           aria-label={`Actions for ${title}`}
+          onClick={(e) => e.stopPropagation()}
           className={TRIGGER}
         >
           <Icon name="moreVertical" decorative />

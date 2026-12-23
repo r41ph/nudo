@@ -10,7 +10,6 @@ import { dialogAtom } from '@web/shared/state/dialog.atom';
 import { enabledToolsAtom } from '@web/features/toolbar/state/toolbar.store';
 import type { ToolbarToolName } from '@web/features/toolbar/toolbar.types';
 import { DIALOG } from '@web/shared/state/dialog.constants';
-import { knownViolations } from './helpers/known-violations';
 
 const ALL_TOOLS = Object.keys(TOOLBAR_TOOLS);
 
@@ -101,12 +100,9 @@ const meta: Meta<typeof MainEditor> = {
 export default meta;
 type Story = StoryObj<typeof MainEditor>;
 
-export const Default: Story = {
-  parameters: knownViolations('aria-input-field-name'),
-};
+export const Default: Story = {};
 
 export const AllTools: Story = {
-  parameters: knownViolations('aria-input-field-name'),
   args: {
     enabledTools: ALL_TOOLS,
   },
@@ -115,7 +111,6 @@ export const AllTools: Story = {
 // Press ¶ on the heading: the button should light up while the caret is in a
 // paragraph, and the toolbar should stay open with the caret intact.
 export const BlockTypeTools: Story = {
-  parameters: knownViolations('aria-input-field-name'),
   args: {
     enabledTools: ['paragraph', 'headings', 'blockquote'],
   },
@@ -124,7 +119,6 @@ export const BlockTypeTools: Story = {
 // ¶, a heading or the Quote button on the middle paragraph should lift only
 // that paragraph out, leaving a quote above and below.
 export const Blockquotes: Story = {
-  parameters: knownViolations('aria-input-field-name'),
   args: {
     enabledTools: ['paragraph', 'headings', 'blockquote'],
   },

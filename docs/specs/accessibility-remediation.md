@@ -1,6 +1,6 @@
 # Spec: Accessibility Remediation
 
-> Status: Draft (2026-12-18)
+> Status: In progress (Task 1: PR #82 — https://github.com/r41ph/nudo/pull/82)
 > Depends on: `docs/specs/quality-constraints-accessibility.md` (merged first)
 
 ## Objective
@@ -43,6 +43,9 @@ finding-by-finding contents, by gate, are in
   its hue, in both themes. Changed tokens are listed in the PR with
   old/new values and ratios, and checked in Storybook light and dark.
 - **Outline reorder by keyboard** (see Open questions).
+- **Gaps found in Task 1 that no gate reports:** opening an outline row by
+  keyboard, live regions for the login error and the SaveBar, and `<main>` on
+  the document page's loading, error and not-found states.
 - **Removing the ratchet** once empty: `eslint-suppressions.json` deleted,
   `KNOWN_VIOLATIONS` and its exact-match helper reduced to a plain "no
   violations" check, Lighthouse switched to asserting

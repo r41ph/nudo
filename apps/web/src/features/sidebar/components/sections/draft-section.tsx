@@ -9,7 +9,6 @@ import {
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
-  SidebarMenu,
 } from '@ui/components/ui/sidebar';
 import {
   CREATE_NODE,
@@ -245,14 +244,12 @@ export function DraftSection() {
         />
       </SidebarGroupLabel>
       <SidebarGroupContent>
-        <SidebarMenu>
-          <OutlineTree
-            ref={treeRef}
-            nodes={nodes}
-            callbacks={callbacks}
-            activeItemId={activeDocId}
-          />
-        </SidebarMenu>
+        <OutlineTree
+          ref={treeRef}
+          nodes={nodes}
+          callbacks={callbacks}
+          activeItemId={activeDocId}
+        />
       </SidebarGroupContent>
     </SidebarGroup>
   );

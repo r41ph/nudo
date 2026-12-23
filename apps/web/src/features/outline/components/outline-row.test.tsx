@@ -213,6 +213,34 @@ describe('OutlineRow — chevron', () => {
   });
 });
 
+// The tree opens a node when its row is clicked.
+describe('OutlineRow — clicks on its actions', () => {
+  function renderInClickableRow(kind: NodeKind) {
+    const onRowClick = vi.fn();
+    renderWithProviders(
+      <div role="presentation" onClick={onRowClick}>
+        <OutlineRow {...baseProps} kind={kind} />
+      </div>
+    );
+    return onRowClick;
+  }
+
+  it.each([
+    ['document', 'Actions for Welcome Document', 'menu'],
+    ['document', 'Set status', 'menu'],
+    ['separator', 'Rename Welcome Document', 'textbox'],
+    ['separator', 'Delete Welcome Document', 'alertdialog'],
+  ] as const)('keeps a %s row from "%s"', async (kind, name, opened) => {
+    const user = userEvent.setup();
+    const onRowClick = renderInClickableRow(kind);
+
+    await user.click(screen.getByRole('button', { name }));
+
+    expect(await screen.findByRole(opened)).toBeInTheDocument();
+    expect(onRowClick).not.toHaveBeenCalled();
+  });
+});
+
 describe('OutlineRow — add inside', () => {
   it('offers "New inside" on a document row, so a document can become a container', async () => {
     const user = userEvent.setup();

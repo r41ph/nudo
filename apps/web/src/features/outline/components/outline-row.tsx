@@ -50,9 +50,10 @@ const CHEVRON_GUTTER = 'pl-3.5';
 const DOCUMENT_GUTTER = 'pl-5';
 const DOCUMENT_GRIP = 'left-1';
 
-// `-mx-1 px-1` widens the hit area without taking layout width.
+// The matching margin and padding widen the hit area to 24px without taking
+// layout width. The z-index keeps it above the grip, which overlaps its edge.
 const TOGGLE =
-  'box-content flex h-full w-3.5 shrink-0 items-center justify-center -mx-1 px-1 hover:cursor-pointer';
+  'relative z-20 box-content flex h-full w-3.5 shrink-0 items-center justify-center -mx-[5px] px-[5px] hover:cursor-pointer';
 const CHEVRON = 'h-3.5 w-3.5 text-muted-foreground transition-transform';
 
 const SEPARATOR_ACTION =
@@ -168,11 +169,14 @@ export const OutlineRow = memo(function OutlineRow({
           </span>
         )}
         <span className="h-px flex-1 bg-sidebar-border" aria-hidden />
-        <div className={cn('shrink-0 items-center', REVEAL)} onClick={stop}>
+        <div className={cn('shrink-0 items-center', REVEAL)}>
           <Button
             variant="ghost"
             size="icon-sm"
-            onClick={rename.start}
+            onClick={(e) => {
+              stop(e);
+              rename.start();
+            }}
             aria-label={`Rename ${title}`}
             className={SEPARATOR_ACTION}
           >
@@ -181,7 +185,10 @@ export const OutlineRow = memo(function OutlineRow({
           <Button
             variant="ghost"
             size="icon-sm"
-            onClick={openDeleteDialog}
+            onClick={(e) => {
+              stop(e);
+              openDeleteDialog();
+            }}
             aria-label={`Delete ${title}`}
             className={SEPARATOR_ACTION}
           >
@@ -253,10 +260,10 @@ export const OutlineRow = memo(function OutlineRow({
         </span>
         {/* On every row, not just folders as the handoff has it — a document's
             own status is what a writer tracks most. */}
-        <div className="flex w-5 justify-center" onClick={stop}>
+        <div className="flex w-5 justify-center">
           <NodeStatusControl status={status} onChange={handleSetStatus} />
         </div>
-        <div className="flex w-5 justify-center" onClick={stop}>
+        <div className="flex w-5 justify-center">
           <RowMenu
             title={title}
             status={status}

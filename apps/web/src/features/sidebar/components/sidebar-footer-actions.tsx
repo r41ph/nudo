@@ -88,16 +88,15 @@ export function SidebarFooterActions() {
             <button
               ref={triggerRef}
               type="button"
-              aria-label={`Account: ${user.email}`}
               className="group flex h-10 items-center gap-2.5 rounded-lg px-2.5 hover:cursor-pointer hover:bg-row-hover data-[state=open]:bg-sidebar-accent"
             >
-              <Avatar className="size-6.5">
+              <Avatar aria-hidden className="size-6.5">
                 <AvatarFallback className="bg-border text-[11px] font-semibold text-prose">
                   {initialsFor(user.displayName, user.email)}
                 </AvatarFallback>
               </Avatar>
               <span className="min-w-0 flex-1 truncate text-left text-[13.5px] text-prose">
-                {user.email}
+                <span className="sr-only">Account:</span> {user.email}
               </span>
               <Icon
                 name="chevronDown"

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { LoginPage } from '@web/features/auth/components/login-page';
@@ -14,6 +14,13 @@ describe('LoginPage', () => {
     expect(screen.getByLabelText('Email')).toBeInTheDocument();
     expect(screen.getByLabelText('Password')).toBeInTheDocument();
     expect(screen.queryByLabelText(/Display Name/)).not.toBeInTheDocument();
+  });
+
+  it('puts the form in the main landmark', () => {
+    renderWithProviders(<LoginPage />);
+    expect(
+      within(screen.getByRole('main')).getByRole('button', { name: 'Sign In' })
+    ).toBeInTheDocument();
   });
 
   it('toggles to register mode', async () => {

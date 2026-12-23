@@ -18,16 +18,7 @@ type Screen =
 
 // Baseline, matched exactly: remove an entry with its fix, never add one.
 // See .claude/rules/accessibility.md.
-const KNOWN_VIOLATIONS: Partial<Record<Screen, string[]>> = {
-  'empty project page': ['label-content-name-mismatch', 'list'],
-  'document page': [
-    'aria-input-field-name',
-    'label-content-name-mismatch',
-    'list',
-    'target-size',
-  ],
-  'plot page': ['label-content-name-mismatch'],
-};
+const KNOWN_VIOLATIONS: Partial<Record<Screen, string[]>> = {};
 
 async function expectOnlyKnownViolations(page: Page, screen: Screen) {
   // Mid-fade colours would fail contrast. Endless animations never finish.
