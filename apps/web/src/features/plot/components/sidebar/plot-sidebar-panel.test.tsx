@@ -94,7 +94,7 @@ describe('PlotSidebarPanel', () => {
     renderPanel();
 
     expect(
-      await screen.findByLabelText('Loading plotlines and beats')
+      await screen.findByText('Loading plotlines and beats')
     ).toBeInTheDocument();
     expect(
       screen.queryByRole('status', { name: 'Plot totals' })
@@ -111,7 +111,7 @@ describe('PlotSidebarPanel', () => {
 
     await waitFor(() =>
       expect(
-        screen.queryByLabelText('Loading plotlines and beats')
+        screen.queryByText('Loading plotlines and beats')
       ).not.toBeInTheDocument()
     );
     expect(container).toBeEmptyDOMElement();

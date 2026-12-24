@@ -50,6 +50,14 @@ describe('ProjectHeader', () => {
     ).toBeInTheDocument();
   });
 
+  it('announces that the project is loading', async () => {
+    renderHeader();
+
+    expect(screen.getByRole('status')).toHaveTextContent('Loading project');
+    await screen.findByRole('heading', { name: MOCK_PROJECT.title });
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  });
+
   it('surfaces a load failure with a working retry', async () => {
     server.use(
       graphql.query(

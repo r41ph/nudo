@@ -1,13 +1,16 @@
 import type { Meta, StoryObj, Decorator } from '@storybook/react-vite';
 import { Provider, createStore } from 'jotai';
 import { EditorTopBar } from '@web/features/document/components/editor-top-bar';
+import {
+  INSPECTOR_PANEL_ID,
+  OUTLINE_PANEL_ID,
+} from '@web/shared/constants/panels.constants';
 import { isFocusModeAtom } from '@web/shared/state/focus-mode.atom';
 import {
   openInspectorAtom,
   setOutlineOpenAtom,
 } from '@web/shared/state/panels.atom';
 import { saveStatusAtom } from '@web/shared/state/save-status.atom';
-import { knownViolations } from './helpers/known-violations';
 
 function withStore(
   focus: boolean,
@@ -23,6 +26,9 @@ function withStore(
     return (
       <Provider store={store}>
         <Story />
+        {/* The toggles' aria-controls must point at panels that exist. */}
+        {panels.outlineOpen && <aside id={OUTLINE_PANEL_ID} hidden />}
+        {panels.inspectorOpen && <aside id={INSPECTOR_PANEL_ID} hidden />}
       </Provider>
     );
   };
@@ -54,19 +60,16 @@ export const NarrowOutlineCollapsed: Story = {
 };
 
 export const NarrowOutlineOpen: Story = {
-  parameters: knownViolations('aria-valid-attr-value'),
   globals: narrow,
   decorators: [withStore(false, 'idle', { outlineOpen: true })],
 };
 
 export const NarrowDetailsOpen: Story = {
-  parameters: knownViolations('aria-valid-attr-value'),
   globals: narrow,
   decorators: [withStore(false, 'idle', { inspectorOpen: true })],
 };
 
 export const NarrowDetailsCollapsed: Story = {
-  parameters: knownViolations('aria-valid-attr-value'),
   globals: narrow,
   decorators: [
     withStore(false, 'idle', { inspectorOpen: true, outlineOpen: true }),

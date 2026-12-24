@@ -83,7 +83,8 @@ finding-by-finding contents, by gate, are in
 ## Success criteria
 
 - [ ] `eslint-suppressions.json` is gone and `pnpm lint` passes.
-- [ ] No story overrides `a11y.config.rules`, and `pnpm test:storybook`
+- [ ] No story overrides `a11y.config.rules` beyond the rule's recorded
+      exceptions, and `pnpm test:storybook`
       passes.
 - [ ] `KNOWN_VIOLATIONS` is gone; `pnpm test:e2e a11y` expects no
       violations and passes.

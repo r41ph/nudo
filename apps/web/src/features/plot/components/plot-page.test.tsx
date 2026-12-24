@@ -67,7 +67,7 @@ describe('PlotPage', () => {
     renderPage();
 
     expect(
-      within(screen.getByRole('main')).getByLabelText('Loading plot')
+      within(screen.getByRole('main')).getByText('Loading plot')
     ).toBeInTheDocument();
     const heading = await screen.findByRole('heading', { name: 'Plot' });
     expect(screen.getByRole('main')).toContainElement(heading);
@@ -90,10 +90,10 @@ describe('PlotPage', () => {
 
     renderPage();
 
-    expect(screen.getByLabelText('Loading plot')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('Loading plot');
     release();
     expect(await screen.findByText('Lay out your story')).toBeInTheDocument();
-    expect(screen.queryByLabelText('Loading plot')).not.toBeInTheDocument();
+    expect(screen.queryByText('Loading plot')).not.toBeInTheDocument();
   });
 
   it('shows an error with Retry, and Retry loads the plot', async () => {

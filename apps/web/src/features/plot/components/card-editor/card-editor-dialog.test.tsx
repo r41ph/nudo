@@ -40,7 +40,7 @@ describe('CardEditorDialog — opening', () => {
     renderBoard();
 
     await user.click(
-      await screen.findByRole('button', { name: "The keeper's logbook" })
+      await screen.findByRole('button', { name: /^The keeper's logbook/ })
     );
 
     const dialog = await screen.findByRole('dialog', { name: 'Edit card' });
@@ -123,8 +123,8 @@ describe('CardEditorDialog — saving', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     expect(
       screen.getByRole('button', {
-        name: 'The lamp goes dark',
-        description: `Who turned it off? ${PLOT_DRAG_INSTRUCTIONS}`,
+        name: 'The lamp goes dark Who turned it off?',
+        description: PLOT_DRAG_INSTRUCTIONS,
       })
     ).toBeInTheDocument();
     await waitFor(() => expect(add).toHaveFocus());
@@ -135,7 +135,7 @@ describe('CardEditorDialog — saving', () => {
     const { variables, release } = holdMutation('UpdatePlotCard');
     renderBoard();
     const card = await screen.findByRole('button', {
-      name: "The keeper's logbook",
+      name: /^The keeper's logbook/,
     });
     holdPlotRefetch();
 
@@ -152,7 +152,7 @@ describe('CardEditorDialog — saving', () => {
     release();
 
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
-    const renamed = screen.getByRole('button', { name: 'The logbook' });
+    const renamed = screen.getByRole('button', { name: /^The logbook/ });
     await waitFor(() => expect(renamed).toHaveFocus());
   });
 
@@ -162,7 +162,7 @@ describe('CardEditorDialog — saving', () => {
     renderBoard();
 
     await user.click(
-      await screen.findByRole('button', { name: "The keeper's logbook" })
+      await screen.findByRole('button', { name: /^The keeper's logbook/ })
     );
     const title = screen.getByRole('textbox', { name: 'Title' });
     await user.clear(title);
@@ -185,7 +185,7 @@ describe('CardEditorDialog — closing', () => {
     const user = userEvent.setup();
     renderBoard();
     const card = await screen.findByRole('button', {
-      name: "The keeper's logbook",
+      name: /^The keeper's logbook/,
     });
 
     await user.click(card);
@@ -211,7 +211,7 @@ describe('CardEditorDialog — closing', () => {
     renderBoard();
 
     const card = await screen.findByRole('button', {
-      name: "The keeper's logbook",
+      name: /^The keeper's logbook/,
     });
     await user.click(card);
     const title = screen.getByRole('textbox', { name: 'Title' });
@@ -240,7 +240,7 @@ describe('CardEditorDialog — view-only', () => {
     renderBoard();
 
     await user.click(
-      await screen.findByRole('button', { name: "The keeper's logbook" })
+      await screen.findByRole('button', { name: /^The keeper's logbook/ })
     );
 
     const dialog = await screen.findByRole('dialog', { name: 'Edit card' });
@@ -271,7 +271,7 @@ describe('CardEditorDialog — delete', () => {
     renderBoard();
 
     await user.click(
-      await screen.findByRole('button', { name: "The keeper's logbook" })
+      await screen.findByRole('button', { name: /^The keeper's logbook/ })
     );
     await user.click(screen.getByRole('button', { name: 'Delete' }));
 
@@ -322,7 +322,7 @@ describe('CardEditorDialog — delete', () => {
     renderBoard();
 
     await user.click(
-      await screen.findByRole('button', { name: "The keeper's logbook" })
+      await screen.findByRole('button', { name: /^The keeper's logbook/ })
     );
     await user.click(screen.getByRole('button', { name: 'Delete' }));
     await user.click(screen.getByRole('button', { name: 'Delete card' }));
@@ -341,7 +341,7 @@ describe('CardEditorDialog — delete', () => {
     renderBoard();
 
     await user.click(
-      await screen.findByRole('button', { name: "The keeper's logbook" })
+      await screen.findByRole('button', { name: /^The keeper's logbook/ })
     );
     expect(
       within(editor()).queryByRole('button', { name: 'Delete' })

@@ -29,7 +29,7 @@ function expectCards(cell: HTMLElement, titles: string[]) {
     .queryAllByRole('button')
     .filter((button) => button.textContent !== 'Add card');
   expect(cards).toHaveLength(titles.length);
-  cards.forEach((card, i) => expect(card).toHaveAccessibleName(titles[i]));
+  cards.forEach((card, i) => expect(card).toHaveTextContent(titles[i]));
 }
 
 describe('PlotCell', () => {
@@ -79,24 +79,24 @@ describe('PlotCell', () => {
 });
 
 describe('PlotCard', () => {
-  it('is named by its title and described by its description', async () => {
+  it('is named by its title and description', async () => {
     renderBoard();
 
     expect(
       await screen.findByRole('button', {
-        name: "The keeper's logbook",
-        description: `Ada finds the last entry torn out. ${PLOT_DRAG_INSTRUCTIONS}`,
+        name: "The keeper's logbook Ada finds the last entry torn out.",
+        description: PLOT_DRAG_INSTRUCTIONS,
       })
     ).toBeVisible();
   });
 
-  it('names an untitled card "Untitled card"', async () => {
+  it('names an untitled card "Untitled card" and its description', async () => {
     renderBoard();
 
     expect(
       await screen.findByRole('button', {
-        name: 'Untitled card',
-        description: `Mother already knew? Maybe before the inquiry. ${PLOT_DRAG_INSTRUCTIONS}`,
+        name: 'Untitled card Mother already knew? Maybe before the inquiry.',
+        description: PLOT_DRAG_INSTRUCTIONS,
       })
     ).toBeVisible();
   });

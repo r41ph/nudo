@@ -23,9 +23,10 @@ function PlotPageContent() {
 
   if (isPending) {
     return (
-      <div aria-label="Loading plot" className="flex-1 space-y-4 px-10 py-8">
+      <div role="status" className="flex-1 space-y-4 px-10 py-8">
         <Skeleton className="h-8 w-24" />
         <Skeleton className="h-64 w-full" />
+        <span className="sr-only">Loading plot</span>
       </div>
     );
   }

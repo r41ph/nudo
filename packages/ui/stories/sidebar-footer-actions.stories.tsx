@@ -7,7 +7,7 @@ import { userAtom } from '@web/features/auth/state/auth.store';
 import { themeAtom, type Theme } from '@web/shared/state/theme.atom';
 import { SidebarFooterActions } from '@web/features/sidebar/components/sidebar-footer-actions';
 import { PROJECTS_QUERY_KEY } from '@web/shared/api/project.api';
-import { knownViolations } from './helpers/known-violations';
+import { openMenuException } from './helpers/menu';
 
 function createStoryStore(theme: Theme = 'light') {
   const store = createStore();
@@ -77,13 +77,13 @@ export const Default: Story = {
 };
 
 export const AccountMenuOpen: Story = {
-  parameters: knownViolations('aria-hidden-focus'),
+  parameters: openMenuException,
   decorators: [withTheme('light')],
   play: openMenu,
 };
 
 export const AccountMenuOpenDark: Story = {
-  parameters: knownViolations('aria-hidden-focus'),
+  parameters: openMenuException,
   decorators: [
     withTheme('dark'),
     (Story) => (

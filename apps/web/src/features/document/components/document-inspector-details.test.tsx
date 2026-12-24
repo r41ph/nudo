@@ -215,7 +215,7 @@ describe('DocumentInspector — editing', () => {
     const patches = captureSaves();
     const { user } = setup({ details: { ...DOC, status: null } });
 
-    await user.click(screen.getByRole('button', { name: 'Set status' }));
+    await user.click(screen.getByRole('button', { name: 'Status: No status' }));
     await user.click(await screen.findByRole('menuitem', { name: 'Drafting' }));
 
     await waitFor(() => expect(patches).toEqual([{ status: 'drafting' }]));

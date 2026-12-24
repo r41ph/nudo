@@ -27,14 +27,14 @@ measurement; re-check them against the seeded baseline.
 ### Task 2: ARIA misuse
 
 **Acceptance criteria:**
-- [ ] `aria-hidden-focus`: no focusable element left inside an `aria-hidden` sibling while a menu or dialog is open. If the cause is Radix itself, it becomes an exception with a reason instead (ask first).
-- [ ] `aria-valid-attr-value` and `aria-prohibited-attr` fixed at the call sites.
-- [ ] The status dropdown's accessible name contains its visible text.
-- [ ] Their story overrides are removed.
+- [x] `aria-hidden-focus`: no focusable element left inside an `aria-hidden` sibling while a menu or dialog is open. If the cause is Radix itself, it becomes an exception with a reason instead (ask first). (Radix itself: recorded as an exception for open-menu stories.)
+- [x] `aria-valid-attr-value` and `aria-prohibited-attr` fixed at the call sites.
+- [x] The status dropdown's accessible name contains its visible text.
+- [x] Their story overrides are removed.
 
 **Verification:**
-- [ ] `pnpm test:storybook` for the affected stories.
-- [ ] Web tests that query these elements by role or name still pass (`pnpm test:web` filtered to the changed components).
+- [x] `pnpm test:storybook` for the affected stories.
+- [x] Web tests that query these elements by role or name still pass (`pnpm test:web` filtered to the changed components).
 
 **Files:** from the seeded baseline
 **Scope:** S

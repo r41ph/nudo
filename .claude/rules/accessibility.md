@@ -76,7 +76,14 @@ runs, so a closing Radix menu never unmounts and axe scans the wrong state.
 
 ## Exceptions and baseline
 
-Accepted exceptions, each with its reason and follow-up: none.
+Accepted exceptions, each with its reason and follow-up:
+
+- **axe `aria-hidden-focus`, only in stories that leave a Radix dropdown menu
+  open** (`openMenuException` in `packages/ui/stories/helpers/menu.ts`). Radix
+  marks the rest of the page `aria-hidden` while its buttons stay focusable, but
+  it traps focus inside the menu, so users can't reach them. axe allows this for
+  dialogs and doesn't recognise menus. The rule skips everything Radix hid, so the
+  same component also needs a story with the menu closed. Follow-up: retry without it when Radix or axe-core is upgraded.
 
 The baseline lists the violations that existed when the gates landed. It is
 temporary: `docs/specs/accessibility-remediation.md` empties and deletes it.
