@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { BeatHeader } from '@web/features/plot/components/board/beat-header';
 import { PLOT_BEAT_COLUMN_WIDTH } from '@web/features/plot/constants/plot.constants';
-import { knownViolations } from './helpers/known-violations';
 import { pickMenuItem, openMenuException } from './helpers/menu';
 
 const noop = () => {};
@@ -18,8 +17,15 @@ const meta = {
   parameters: { layout: 'padded' },
   decorators: [
     (Story) => (
-      <div className="bg-background" style={{ width: PLOT_BEAT_COLUMN_WIDTH }}>
-        <Story />
+      <div
+        role="table"
+        aria-label="Plot board"
+        className="bg-background"
+        style={{ width: PLOT_BEAT_COLUMN_WIDTH }}
+      >
+        <div role="row">
+          <Story />
+        </div>
       </div>
     ),
   ],
@@ -43,18 +49,14 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  parameters: knownViolations('aria-required-parent'),
-};
+export const Default: Story = {};
 
 export const DropTarget: Story = {
   args: { isDropTarget: true },
-  parameters: knownViolations('aria-required-parent'),
 };
 
 export const ViewOnly: Story = {
   args: { editable: false },
-  parameters: knownViolations('aria-required-parent'),
 };
 
 export const MenuOpen: Story = {
@@ -70,7 +72,6 @@ export const MenuOpenWithCards: Story = {
 };
 
 export const Renaming: Story = {
-  parameters: knownViolations('aria-required-parent'),
   play: async (context) => {
     await openMenu(context);
     await pickMenuItem(context.userEvent, 'Rename');

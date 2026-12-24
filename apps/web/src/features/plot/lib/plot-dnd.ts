@@ -1,10 +1,13 @@
-import { arrayMove } from '@dnd-kit/sortable';
+import { arrayMove, sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 import {
   closestCorners,
   pointerWithin,
   type Active,
   type Announcements,
+  type ClientRect,
   type CollisionDetection,
+  type DroppableContainer,
+  type KeyboardCoordinateGetter,
   type Over,
   type UniqueIdentifier,
 } from '@dnd-kit/core';
@@ -81,9 +84,12 @@ export function cardDrop(
 }
 
 // Under a pointer both a card and its cell contain it; the card is the more
-// precise target. The keyboard has no pointer, and moves the dragged rect onto
-// its target, so the closest corners find it exactly.
+// precise target.
 export const plotCollision: CollisionDetection = (args) => {
+  if (!args.pointerCoordinates && dragTypeOf(args.active) === 'card') {
+    const target = cardTargetAt(args);
+    if (target) return [{ id: target.id }];
+  }
   const hits = pointerWithin(args);
   if (hits.length === 0) return closestCorners(args);
   const cards = hits.filter(
@@ -92,6 +98,115 @@ export const plotCollision: CollisionDetection = (args) => {
         ?.type === 'card'
   );
   return cards.length > 0 ? cards : hits;
+};
+
+// Keeps the point clear of the edge a target shares with its neighbour.
+const PROBE_INSET = 4;
+
+// The keyboard puts the dragged card's top edge on its target. Corner
+// distance would favour small cards in nearby rows over a tall empty cell.
+function cardTargetAt({
+  collisionRect,
+  droppableContainers,
+  droppableRects,
+}: Parameters<CollisionDetection>[0]): DroppableContainer | undefined {
+  const x = collisionRect.left + collisionRect.width / 2;
+  const y = collisionRect.top + PROBE_INSET;
+  const hits = droppableContainers.filter((container) => {
+    const rect = droppableRects.get(container.id);
+    return (
+      rect &&
+      x >= rect.left &&
+      x < rect.right &&
+      y >= rect.top &&
+      y < rect.bottom
+    );
+  });
+  return hits.find((c) => c.data.current?.type === 'card') ?? hits[0];
+}
+
+const ARROWS: Record<string, { axis: 'left' | 'top'; step: 1 | -1 }> = {
+  ArrowLeft: { axis: 'left', step: -1 },
+  ArrowRight: { axis: 'left', step: 1 },
+  ArrowUp: { axis: 'top', step: -1 },
+  ArrowDown: { axis: 'top', step: 1 },
+};
+
+// Left and Right stay in the plotline; Up and Down step through a cell's
+// slots, then on to the next plotline in the same beat. dnd-kit's own getter
+// only compares distances, so it jumps rows when their heights differ.
+export const plotKeyboardCoordinates: KeyboardCoordinateGetter = (
+  event,
+  args
+) => {
+  const { active, over, collisionRect, droppableContainers, droppableRects } =
+    args.context;
+  if (!active || dragTypeOf(active) !== 'card')
+    return sortableKeyboardCoordinates(event, args);
+  const arrow = ARROWS[event.code];
+  if (!arrow) return undefined;
+  event.preventDefault();
+
+  const home = (active.data.current as CellDragData).cell;
+  const current = dropTargetOf(over) ?? { id: active.id, data: { cell: home } };
+  const from = current.data.cell;
+  const targets = droppableContainers.getEnabled().flatMap((container) => {
+    const data = container.data.current as PlotDragData | undefined;
+    const rect = droppableRects.get(container.id);
+    return data && 'cell' in data && rect
+      ? [{ id: container.id, type: data.type, cell: data.cell, rect }]
+      : [];
+  });
+
+  const slotsOf = (cell: PlotCell, rect: ClientRect) => {
+    const cards = targets
+      .filter((t) => t.type === 'card' && cellKey(t.cell) === cellKey(cell))
+      .sort((a, b) => a.rect.top - b.rect.top)
+      .map(({ id, rect: { left, top, bottom } }) => ({
+        id,
+        left,
+        top,
+        bottom,
+      }));
+    // In its own cell the last card's slot already is the end.
+    if (cellKey(cell) === cellKey(home)) return cards;
+    const top = cards.at(-1)?.bottom ?? rect.top;
+    return [
+      ...cards,
+      { id: cellDroppableId(cell), left: rect.left, top, bottom: rect.bottom },
+    ];
+  };
+
+  const { axis, step } = arrow;
+  const fromRect = droppableRects.get(cellDroppableId(from));
+  if (!fromRect) return undefined;
+
+  if (axis === 'top') {
+    const slots = slotsOf(from, fromRect);
+    const next = slots[slots.findIndex((s) => s.id === current.id) + step];
+    if (next) return { x: next.left, y: next.top };
+  }
+
+  const lane = axis === 'left' ? 'plotlineId' : 'beatId';
+  const [neighbour] = targets
+    .filter(
+      (t) =>
+        t.type === 'cell' &&
+        t.cell[lane] === from[lane] &&
+        (t.rect[axis] - fromRect[axis]) * step > 0
+    )
+    .sort((a, b) => (a.rect[axis] - b.rect[axis]) * step);
+  if (!neighbour) return undefined;
+
+  const slots = slotsOf(neighbour.cell, neighbour.rect);
+  const top = collisionRect?.top ?? 0;
+  const slot =
+    axis === 'top'
+      ? slots.at(step === 1 ? 0 : -1)
+      : slots.reduce((best, s) =>
+          Math.abs(s.top - top) < Math.abs(best.top - top) ? s : best
+        );
+  return slot && { x: slot.left, y: slot.top };
 };
 
 export function dropTargetOf(over: Over | null): DropTarget | null {

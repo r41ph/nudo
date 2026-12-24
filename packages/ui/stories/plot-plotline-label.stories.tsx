@@ -27,11 +27,21 @@ const meta = {
   parameters: { layout: 'padded' },
   decorators: [
     (Story) => (
-      <div className="bg-background" style={{ width: PLOT_LABEL_COLUMN_WIDTH }}>
+      <div
+        role="table"
+        aria-label="Plot board"
+        className="bg-background"
+        style={{ width: PLOT_LABEL_COLUMN_WIDTH }}
+      >
         <Story />
       </div>
     ),
   ],
+  render: (args) => (
+    <div role="row">
+      <PlotlineLabel {...args} />
+    </div>
+  ),
   args: {
     plotline: { id: 'p1', name: 'The heist', color: 'color6', position: 0 },
     cardCount: 0,
@@ -53,32 +63,29 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  parameters: knownViolations('aria-required-parent'),
-};
+export const Default: Story = {};
 
 export const EachColour: Story = {
-  parameters: knownViolations('aria-required-parent'),
   render: (args) => (
     <>
       {PLOTLINE_COLORS.map((color, index) => (
-        <PlotlineLabel
-          key={color}
-          {...args}
-          plotline={{
-            id: color,
-            name: PLOTLINE_COLOR_LABELS[color],
-            color,
-            position: index,
-          }}
-        />
+        <div key={color} role="row">
+          <PlotlineLabel
+            {...args}
+            plotline={{
+              id: color,
+              name: PLOTLINE_COLOR_LABELS[color],
+              color,
+              position: index,
+            }}
+          />
+        </div>
       ))}
     </>
   ),
 };
 
 export const LongName: Story = {
-  parameters: knownViolations('aria-required-parent'),
   args: {
     plotline: {
       id: 'p1',
@@ -91,12 +98,10 @@ export const LongName: Story = {
 
 export const DropTarget: Story = {
   args: { isDropTarget: true },
-  parameters: knownViolations('aria-required-parent'),
 };
 
 export const ViewOnly: Story = {
   args: { editable: false },
-  parameters: knownViolations('aria-required-parent'),
 };
 
 export const MenuOpen: Story = {
@@ -132,7 +137,6 @@ export const ColourMenuOpen: Story = {
 };
 
 export const Renaming: Story = {
-  parameters: knownViolations('aria-required-parent'),
   play: async (context) => {
     await openMenu(context);
     await pickMenuItem(context.userEvent, 'Rename');

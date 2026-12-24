@@ -56,6 +56,21 @@ describe('PlotBoard', () => {
     });
   });
 
+  it('gives every row the same number of cells, so headers match their columns', async () => {
+    renderBoard();
+
+    const grid = await screen.findByRole('table', { name: 'Plot board' });
+    const counts = within(grid)
+      .getAllByRole('row')
+      .map(
+        (row) =>
+          row.querySelectorAll(
+            '[role="cell"], [role="columnheader"], [role="rowheader"]'
+          ).length
+      );
+    expect(counts).toEqual(counts.map(() => MOCK_PLOT_BEATS.length + 1));
+  });
+
   it('adds an "Untitled plotline" row with the next colour from + Plotline', async () => {
     const { variables, release } = holdMutation('CreatePlotline');
     renderBoard();
