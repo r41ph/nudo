@@ -60,6 +60,7 @@ describe('HomePage', () => {
 
     const alert = await screen.findByRole('alert');
     expect(alert).toHaveTextContent(/couldn't load your documents/i);
+    expect(alert).not.toHaveTextContent(/boom/);
     expect(screen.getByRole('button', { name: /retry/i })).toBeInTheDocument();
     expect(screen.queryByText(/no documents yet/i)).not.toBeInTheDocument();
   });

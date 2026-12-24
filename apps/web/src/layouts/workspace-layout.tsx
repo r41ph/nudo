@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { useAtomValue, useSetAtom } from 'jotai';
+import { useTranslation } from 'react-i18next';
 import { AppSidebar } from '@web/features/sidebar/components/app-sidebar';
 import { SIDEBAR_WIDTH } from '@web/features/sidebar/sidebar.constants';
 import { OUTLINE_PANEL_ID } from '@web/shared/constants/panels.constants';
@@ -9,6 +10,7 @@ import { isFocusModeAtom } from '@web/shared/state/focus-mode.atom';
 import { setOutlineOpenAtom } from '@web/shared/state/panels.atom';
 
 export function WorkspaceLayout({ children }: { children: ReactNode }) {
+  const { t } = useTranslation();
   const isFocusMode = useAtomValue(isFocusModeAtom);
   const { isDesktop, outlineExpanded } = usePanels();
   const setOutlineOpen = useSetAtom(setOutlineOpenAtom);
@@ -31,7 +33,7 @@ export function WorkspaceLayout({ children }: { children: ReactNode }) {
             id={OUTLINE_PANEL_ID}
             side="left"
             width={SIDEBAR_WIDTH}
-            label="Outline"
+            label={t('outline.label')}
             collapsed={!outlineExpanded}
             onCollapse={() => setOutlineOpen(false)}
           >

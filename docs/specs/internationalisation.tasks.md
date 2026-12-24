@@ -66,14 +66,14 @@ Rules for every strings task (4–7):
 ### Task 4: Strings — shell, projects, home
 
 **Acceptance criteria:**
-- [ ] No hard-coded text in `app/`, `layouts/`, `shared/`, `features/sidebar`, `features/project` or `features/home`.
-- [ ] `home-page.tsx` shows a translated message instead of the raw client error, with a test.
-- [ ] The document count in the delete-project dialog uses plurals.
-- [ ] The notification region's label is translated.
+- [x] No hard-coded text in `app/`, `layouts/`, `shared/`, `features/sidebar`, `features/project` or `features/home`.
+- [x] `home-page.tsx` shows a translated message instead of the raw client error, with a test.
+- [x] The document count in the delete-project dialog uses plurals.
+- [x] The notification region's label is translated.
 
 **Verification:**
-- [ ] `pnpm test:web shared sidebar project home app`
-- [ ] `pnpm test:storybook project sidebar view-switcher save-bar`
+- [x] `pnpm test:web shared sidebar project home app`
+- [x] `pnpm test:storybook project sidebar view-switcher save-bar`
 
 **Files:** the components in those folders, `status-menu.tsx`, `sidebar.constants.ts`, `en-GB.json`
 **Scope:** M

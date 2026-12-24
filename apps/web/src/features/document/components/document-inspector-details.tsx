@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Icon } from '@ui/components/icon/icon';
 import { Button } from '@ui/components/ui/button';
 import {
@@ -18,7 +19,7 @@ import type { DocumentDetailsSave } from '@web/features/document/hooks/use-docum
 import { usePovSuggestions } from '@web/features/document/hooks/use-pov-suggestions';
 import {
   EmptyStatusDot,
-  STATUS_LABELS,
+  STATUS_LABEL_KEYS,
   StatusDot,
   StatusMenuItems,
 } from '@web/shared/components/status-menu';
@@ -36,7 +37,10 @@ export function DocumentInspectorDetails({
   save: DocumentDetailsSave;
 }) {
   const suggestions = usePovSuggestions();
-  const statusLabel = save.status ? STATUS_LABELS[save.status] : 'No status';
+  const { t } = useTranslation();
+  const statusLabel = save.status
+    ? t(STATUS_LABEL_KEYS[save.status])
+    : t('status.none');
   const id = useId();
   const ids = {
     title: `${id}-title`,
@@ -68,13 +72,13 @@ export function DocumentInspectorDetails({
         {/* A menu trigger can't be the target of <label for>, so the name
             comes from aria-label and this text is only visual. */}
         <span className={LABEL} aria-hidden>
-          Status
+          {t('status.label')}
         </span>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button
               variant="outline"
-              aria-label={`Status: ${statusLabel}`}
+              aria-label={t('status.current', { status: statusLabel })}
               className={`h-9 w-full justify-start gap-2.5 px-3 font-normal hover:cursor-pointer ${CONTROL}`}
             >
               {save.status ? (

@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link, Navigate } from 'react-router-dom';
 import { useAtomValue } from 'jotai';
 import { isAuthenticatedAtom } from '@web/features/auth/state/auth.store';
@@ -14,6 +15,7 @@ export function ProjectLayout({ children }: { children: ReactNode }) {
 // Loading and load errors render the workspace, whose header shows them; only
 // a confirmed miss replaces it.
 function ProjectGate({ children }: { children: ReactNode }) {
+  const { t } = useTranslation();
   const { data, project } = useActiveProject();
 
   useEffect(() => {
@@ -25,9 +27,9 @@ function ProjectGate({ children }: { children: ReactNode }) {
     // reveals that someone else's project exists.
     return (
       <div className="flex h-64 flex-col items-center justify-center gap-4">
-        <p className="text-muted-foreground">Project not found</p>
+        <p className="text-muted-foreground">{t('project.notFound')}</p>
         <Link to="/" className="text-sm underline underline-offset-4">
-          Go to your projects
+          {t('project.goToProjects')}
         </Link>
       </div>
     );

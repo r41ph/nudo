@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Link, useLocation, useMatch } from 'react-router-dom';
 import { Icon } from '@ui/components/icon/icon';
 import { Button } from '@ui/components/ui/button';
@@ -25,14 +26,16 @@ export function ViewSwitcher() {
   const projectId = useProjectId();
   const location = useLocation();
   const current = useMatch(PLOT_ROUTE) ? 'plot' : 'story';
+  const { t } = useTranslation();
   const currentTool = SIDEBAR_TOOLS.find(({ tool }) => tool === current)!;
+  const currentLabel = t(currentTool.labelKey);
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button
           variant="ghost"
-          aria-label={`View: ${currentTool.label}`}
+          aria-label={t('views.current', { view: currentLabel })}
           className="mt-5.5 h-11 w-full justify-start gap-2.5 rounded-[10px] bg-sidebar-accent px-3 hover:cursor-pointer hover:bg-sidebar-accent data-[state=open]:bg-sidebar-accent has-[>svg]:px-3"
         >
           <Icon
@@ -41,7 +44,7 @@ export function ViewSwitcher() {
             className="size-4 text-foreground"
           />
           <span className="text-[14px] font-medium text-foreground">
-            {currentTool.label}
+            {currentLabel}
           </span>
           <Icon
             name="chevronsUpDown"
@@ -55,18 +58,18 @@ export function ViewSwitcher() {
         sideOffset={6}
         className={`w-[var(--radix-dropdown-menu-trigger-width)] ${SIDEBAR_MENU_SURFACE}`}
       >
-        {SIDEBAR_TOOLS.map(({ label, tool, icon }) => {
+        {SIDEBAR_TOOLS.map(({ labelKey, tool, icon }) => {
           if (!tool || !projectId) {
             return (
-              <DropdownMenuItem key={label} disabled className={ITEM_CLASS}>
+              <DropdownMenuItem key={labelKey} disabled className={ITEM_CLASS}>
                 <Icon name={icon} decorative />
-                {label}
+                {t(labelKey)}
               </DropdownMenuItem>
             );
           }
           const active = tool === current;
           return (
-            <DropdownMenuItem key={label} asChild className={ITEM_CLASS}>
+            <DropdownMenuItem key={labelKey} asChild className={ITEM_CLASS}>
               <Link
                 // Story's target is the project root, which would leave the
                 // open document. Linking to where we are makes the current
@@ -81,7 +84,7 @@ export function ViewSwitcher() {
                 aria-current={active ? 'page' : undefined}
               >
                 <Icon name={icon} decorative />
-                {label}
+                {t(labelKey)}
               </Link>
             </DropdownMenuItem>
           );

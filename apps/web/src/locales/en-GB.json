@@ -1,7 +1,12 @@
 {
   "common": {
+    "cancel": "Cancel",
     "close": "Close",
-    "loading": "Loading..."
+    "loading": "Loading...",
+    "notifications": "Notifications",
+    "retry": "Retry",
+    "save": "Save",
+    "saving": "Saving…"
   },
   "auth": {
     "createAccount": "Create Account",
@@ -20,5 +25,91 @@
     "missing_credentials": "Email and password are required",
     "network": "Couldn't reach nudo. Check your connection and try again.",
     "rate_limited": "Too many requests, please try again later"
+  },
+  "focusMode": {
+    "enter": "Enter focus mode",
+    "leave": "Leave focus mode"
+  },
+  "home": {
+    "createError": "Couldn't create the document. Please try again.",
+    "createFirst": "Create Your First Document",
+    "empty": "No documents yet. Create one to get started.",
+    "loadError": "We couldn't load your documents. Please try again.",
+    "newDocumentTitle": "Untitled Document"
+  },
+  "outline": {
+    "addToDraft": "Add to Draft",
+    "createError": "Could not create — try again.",
+    "defaultTitle": {
+      "document": "Untitled",
+      "folder": "Untitled Folder",
+      "separator": "Part"
+    },
+    "deleteError": "Could not delete — try again.",
+    "draft": "Draft",
+    "label": "Outline",
+    "moveError": "Could not move — try again.",
+    "renameError": "Could not rename — try again.",
+    "statusError": "Could not update status — try again."
+  },
+  "project": {
+    "createError": "Could not create the project — try again.",
+    "createFirst": "Create a project",
+    "delete": "Delete project",
+    "deleteDescription_one": "This removes its {{count}} document and can't be undone.",
+    "deleteDescription_other": "This removes its {{count}} documents and can't be undone.",
+    "deleteError": "Could not delete the project — try again.",
+    "deleteHeading": "Delete “{{title}}”?",
+    "deleting": "Deleting…",
+    "empty": "You have no projects yet.",
+    "goToProjects": "Go to your projects",
+    "listError": "Couldn't load projects",
+    "loadError": "Couldn't load your projects.",
+    "loadingOne": "Loading project",
+    "loadingList": "Loading projects…",
+    "manuscript": "Manuscript",
+    "menuDelete": "Delete “{{title}}”…",
+    "menuLabel": "Projects",
+    "menuNew": "New project…",
+    "menuRename": "Rename “{{title}}”…",
+    "newHeading": "New project",
+    "notFound": "Project not found",
+    "renameError": "Could not rename the project — try again.",
+    "renameHeading": "Rename project",
+    "title": "Title",
+    "titleRequired": "Enter a title.",
+    "titleSaveError": "Couldn't save the title — try again.",
+    "typeTitleToConfirm": "Type the title to confirm"
+  },
+  "saveBar": {
+    "error": "Save failed",
+    "lastSaved": "Last saved: {{time}}",
+    "saved": "Saved",
+    "saving": "Saving...",
+    "unsaved": "Unsaved changes"
+  },
+  "sidebar": {
+    "account": "Account:",
+    "darkMode": "Dark mode",
+    "help": "Help",
+    "keyboardShortcuts": "Keyboard shortcuts",
+    "settings": "Settings",
+    "signOut": "Sign out",
+    "trash": "Trash"
+  },
+  "status": {
+    "current": "Status: {{status}}",
+    "done": "Done",
+    "drafting": "Drafting",
+    "label": "Status",
+    "none": "No status",
+    "planned": "Planned",
+    "set": "Set status"
+  },
+  "views": {
+    "characters": "Characters",
+    "current": "View: {{view}}",
+    "plot": "Plot",
+    "story": "Story"
   }
 }

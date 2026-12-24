@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { SidebarHeader } from '@ui/components/ui/sidebar';
 import { Button } from '@ui/components/ui/button';
 import { Skeleton } from '@ui/components/ui/skeleton';
@@ -31,6 +32,8 @@ export function ProjectHeaderView({
   isError = false,
   onRetry,
 }: ProjectHeaderViewProps) {
+  const { t } = useTranslation();
+
   return (
     <SidebarHeader className="gap-0 p-0">
       <div className="flex items-center px-2.5">
@@ -43,21 +46,21 @@ export function ProjectHeaderView({
       </div>
       <div className="mt-8 px-2.5">
         <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-          Manuscript
+          {t('project.manuscript')}
         </p>
         {isError ? (
           <div role="alert" className="mt-1 flex items-center gap-2">
             <span className="text-sm text-destructive">
-              Couldn&apos;t load projects
+              {t('project.listError')}
             </span>
             <Button variant="outline" size="sm" onClick={onRetry}>
-              Retry
+              {t('common.retry')}
             </Button>
           </div>
         ) : isLoading ? (
           <div role="status">
             <Skeleton className="mt-1 h-6 w-40" />
-            <span className="sr-only">Loading project</span>
+            <span className="sr-only">{t('project.loadingOne')}</span>
           </div>
         ) : (
           <h2 className="mt-1 font-newsreader text-xl font-semibold leading-tight text-foreground">

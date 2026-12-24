@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useAtomValue } from 'jotai';
+import { useTranslation } from 'react-i18next';
 import { Icon } from '@ui/components/icon/icon';
 import { useFormatters } from '@ui/hooks/use-formatters';
 import {
@@ -8,15 +9,16 @@ import {
 } from '@web/shared/state/save-status.atom';
 
 const STATUS_CONFIG = {
-  unsaved: { text: 'Unsaved changes', color: 'text-accent-foreground' },
-  saving: { text: 'Saving...', color: 'text-muted-foreground' },
-  saved: { text: 'Saved', color: 'text-status-done' },
-  error: { text: 'Save failed', color: 'text-destructive' },
+  unsaved: { textKey: 'saveBar.unsaved', color: 'text-accent-foreground' },
+  saving: { textKey: 'saveBar.saving', color: 'text-muted-foreground' },
+  saved: { textKey: 'saveBar.saved', color: 'text-status-done' },
+  error: { textKey: 'saveBar.error', color: 'text-destructive' },
 } as const;
 
 // `showTimestamp={false}` keeps the state (including failures) without the
 // "Last saved" line, for focus mode.
 export function SaveBar({ showTimestamp = true }: { showTimestamp?: boolean }) {
+  const { t } = useTranslation();
   const saveStatus = useAtomValue(saveStatusAtom);
   const lastSaved = useAtomValue(lastSavedAtom);
   const format = useFormatters();
@@ -46,12 +48,12 @@ export function SaveBar({ showTimestamp = true }: { showTimestamp?: boolean }) {
       {isStatusVisible && status && (
         <div className={`flex items-center gap-1.5 ${status.color}`}>
           <Icon name="cloud" className="h-3.5 w-3.5" />
-          <span>{status.text}</span>
+          <span>{t(status.textKey)}</span>
         </div>
       )}
       {showTimestamp && lastSaved && (
         <span className="text-sm text-muted-foreground">
-          Last saved: {format.time(lastSaved)}
+          {t('saveBar.lastSaved', { time: format.time(lastSaved) })}
         </span>
       )}
     </div>

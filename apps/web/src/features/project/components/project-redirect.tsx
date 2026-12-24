@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Navigate } from 'react-router-dom';
 import { useAtomValue } from 'jotai';
 import { Button } from '@ui/components/ui/button';
@@ -16,12 +17,13 @@ export function ProjectRedirect() {
 }
 
 function ResolveProject() {
+  const { t } = useTranslation();
   const { data: projects, isLoading, isError, refetch } = useProjects();
 
   if (isLoading) {
     return (
       <div className="flex h-64 items-center justify-center text-muted-foreground">
-        Loading…
+        {t('common.loading')}
       </div>
     );
   }
@@ -32,9 +34,9 @@ function ResolveProject() {
         role="alert"
         className="flex h-64 flex-col items-center justify-center gap-4"
       >
-        <p className="text-destructive">Couldn&apos;t load your projects.</p>
+        <p className="text-destructive">{t('project.loadError')}</p>
         <Button variant="outline" onClick={() => refetch()}>
-          Retry
+          {t('common.retry')}
         </Button>
       </div>
     );
@@ -52,15 +54,16 @@ function ResolveProject() {
 }
 
 export function NoProjects() {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const { createProject } = useProjectMutations();
 
   return (
     <div className="flex h-64 flex-col items-center justify-center gap-4">
-      <p className="text-muted-foreground">You have no projects yet.</p>
+      <p className="text-muted-foreground">{t('project.empty')}</p>
       <Button ref={buttonRef} onClick={() => setOpen(true)}>
-        Create a project
+        {t('project.createFirst')}
       </Button>
       <ProjectTitleDialog
         open={open}
@@ -70,7 +73,7 @@ export function NoProjects() {
           event.preventDefault();
           buttonRef.current?.focus();
         }}
-        heading="New project"
+        heading={t('project.newHeading')}
         onSave={(title) => createProject.mutateAsync(title)}
       />
     </div>

@@ -1,4 +1,5 @@
 import { useId, useState, type FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@ui/components/ui/button';
 import {
   Dialog,
@@ -60,8 +61,11 @@ function TitleForm({
   onSave: (title: string) => Promise<unknown>;
   onSaved: () => void;
 }) {
+  const { t } = useTranslation();
   const [title, setTitle] = useState(defaultTitle);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<
+    'project.titleRequired' | 'project.titleSaveError' | null
+  >(null);
   const [pending, setPending] = useState(false);
   const inputId = useId();
   const errorId = useId();
@@ -70,7 +74,7 @@ function TitleForm({
     event.preventDefault();
     const trimmed = title.trim();
     if (!trimmed) {
-      setError('Enter a title.');
+      setError('project.titleRequired');
       return;
     }
     setError(null);
@@ -80,7 +84,7 @@ function TitleForm({
       onSaved();
     } catch {
       // The mutation's onError already toasts; this keeps the reason in view.
-      setError("Couldn't save the title — try again.");
+      setError('project.titleSaveError');
       setPending(false);
     }
   };
@@ -88,7 +92,7 @@ function TitleForm({
   return (
     <form onSubmit={handleSubmit} noValidate className="grid gap-4">
       <div className="grid gap-2">
-        <Label htmlFor={inputId}>Title</Label>
+        <Label htmlFor={inputId}>{t('project.title')}</Label>
         <Input
           id={inputId}
           value={title}
@@ -100,18 +104,18 @@ function TitleForm({
         />
         {error && (
           <p id={errorId} role="alert" className="text-sm text-destructive">
-            {error}
+            {t(error)}
           </p>
         )}
       </div>
       <DialogFooter>
         <DialogClose asChild>
           <Button type="button" variant="outline">
-            Cancel
+            {t('common.cancel')}
           </Button>
         </DialogClose>
         <Button type="submit" disabled={pending}>
-          {pending ? 'Saving…' : 'Save'}
+          {pending ? t('common.saving') : t('common.save')}
         </Button>
       </DialogFooter>
     </form>
