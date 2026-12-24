@@ -1,6 +1,7 @@
 import { KEYS, type Value } from 'platejs';
 import { Plate, usePlateEditor } from 'platejs/react';
 import { type ReactNode, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { AlignKit } from '@ui/components/editor/plugins/align-kit';
 import type { DiscussionData } from '@ui/components/editor/plugins/discussion-kit.types';
@@ -61,6 +62,7 @@ export function PlateEditor({
   onWordCountChange?: (count: number) => void;
   children?: ReactNode;
 }) {
+  const { t } = useTranslation();
   const editor = usePlateEditor({
     plugins: [
       ...BasicNodesKit,
@@ -160,30 +162,41 @@ export function PlateEditor({
             <BlockToolbarButton
               nodeType={KEYS.p}
               onTransform={() => setBlockType(editor, KEYS.p)}
-              tooltip="Text (⌘+Alt+0)"
+              tooltip={t('editor.tooltip.paragraph', { shortcut: '⌘+Alt+0' })}
             >
               <PilcrowIcon />
             </BlockToolbarButton>
           )}
           {isEnabled('bold') && (
-            <MarkToolbarButton nodeType="bold" tooltip="Bold (⌘+B)">
+            <MarkToolbarButton
+              nodeType="bold"
+              tooltip={t('editor.tooltip.bold', { shortcut: '⌘+B' })}
+            >
               <BoldIcon />
             </MarkToolbarButton>
           )}
           {isEnabled('italic') && (
-            <MarkToolbarButton nodeType="italic" tooltip="Italic (⌘+I)">
+            <MarkToolbarButton
+              nodeType="italic"
+              tooltip={t('editor.tooltip.italic', { shortcut: '⌘+I' })}
+            >
               <ItalicIcon />
             </MarkToolbarButton>
           )}
           {isEnabled('underline') && (
-            <MarkToolbarButton nodeType="underline" tooltip="Underline (⌘+U)">
+            <MarkToolbarButton
+              nodeType="underline"
+              tooltip={t('editor.tooltip.underline', { shortcut: '⌘+U' })}
+            >
               <UnderlineIcon />
             </MarkToolbarButton>
           )}
           {isEnabled('strikethrough') && (
             <MarkToolbarButton
               nodeType="strikethrough"
-              tooltip="Strikethrough (⌘+Shift+X)"
+              tooltip={t('editor.tooltip.strikethrough', {
+                shortcut: '⌘+Shift+X',
+              })}
             >
               <StrikethroughIcon />
             </MarkToolbarButton>
@@ -192,20 +205,27 @@ export function PlateEditor({
             <BlockToolbarButton
               nodeType={KEYS.blockquote}
               onTransform={() => toggleBlockquote(editor)}
-              tooltip="Blockquote (⌘+Shift+>)"
+              tooltip={t('editor.tooltip.blockquote', {
+                shortcut: '⌘+Shift+>',
+              })}
             >
               <Quote />
             </BlockToolbarButton>
           )}
           {isEnabled('inlineCode') && (
-            <MarkToolbarButton nodeType={KEYS.code} tooltip="Inline code (⌘+E)">
+            <MarkToolbarButton
+              nodeType={KEYS.code}
+              tooltip={t('editor.tooltip.inlineCode', { shortcut: '⌘+E' })}
+            >
               <CodeIcon />
             </MarkToolbarButton>
           )}
           {isEnabled('highlightColor') && (
             <MarkToolbarButton
               nodeType={KEYS.highlight}
-              tooltip="Highlight (⌘+Shift+H)"
+              tooltip={t('editor.tooltip.highlight', {
+                shortcut: '⌘+Shift+H',
+              })}
             >
               <HighlighterIcon />
             </MarkToolbarButton>
@@ -213,7 +233,10 @@ export function PlateEditor({
           {isEnabled('headings') && <TurnIntoToolbarButton />}
           {isEnabled('textAlignment') && <AlignToolbarButton />}
           {isEnabled('fontColor') && (
-            <FontColorToolbarButton nodeType="color" tooltip="Font Color">
+            <FontColorToolbarButton
+              nodeType="color"
+              tooltip={t('editor.tooltip.fontColor')}
+            >
               <BaselineIcon />
             </FontColorToolbarButton>
           )}
@@ -223,7 +246,7 @@ export function PlateEditor({
         <ToolbarGroup>
           <ToolbarCustomButton
             icon={Settings2Icon}
-            tooltip="Edit Toolbar"
+            tooltip={t('editor.tooltip.customise')}
             onClick={handleEditToolbarDialog}
           />
         </ToolbarGroup>
@@ -231,10 +254,10 @@ export function PlateEditor({
 
       <EditorContainer variant="default" className="leaf-prose">
         <Editor
-          aria-label="Document content"
+          aria-label={t('editor.label')}
           variant="none"
           className="pb-72"
-          placeholder="Type..."
+          placeholder={t('editor.placeholder')}
         />
       </EditorContainer>
       {children}

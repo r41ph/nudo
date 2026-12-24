@@ -111,13 +111,13 @@ Rules for every strings task (4–7):
 ### Task 7: Strings — packages/ui
 
 **Acceptance criteria:**
-- [ ] No hard-coded text in `packages/ui/src/components/editor` or `packages/ui/src/components/ui`, including the comment `alert()` text and the names in `block-suggestion.tsx`.
-- [ ] Toolbar tooltips keep their shortcuts, passed as a placeholder.
-- [ ] The "do not modify" lines are removed from `CLAUDE.md` and `README.md`. Linting the folder stays in card 215.
+- [x] No hard-coded text in `packages/ui/src/components/editor` or `packages/ui/src/components/ui`, including the comment `alert()` text and the names in `block-suggestion.tsx`.
+- [x] Toolbar tooltips keep their shortcuts, passed as a placeholder.
+- [x] The "do not modify" lines are removed from `CLAUDE.md` and `README.md`. Linting the folder stays in card 215.
 
 **Verification:**
-- [ ] `pnpm typecheck`, `pnpm test:web toolbar i18n`
-- [ ] `pnpm test:storybook main-editor`
+- [x] `pnpm typecheck`, `pnpm test:web toolbar i18n`
+- [x] `pnpm test:storybook main-editor`
 
 **Files:** `plate-editor.tsx`, `font-color-toolbar-button.tsx`, `comment.tsx`, `block-suggestion.tsx`, `sidebar.tsx`, `sheet.tsx`, `turn-into-toolbar-button.tsx`, `align-toolbar-button.tsx`, `comment-toolbar-button.tsx`, `suggestion-toolbar-button.tsx`, `CLAUDE.md`, `README.md`, `en-GB.json`
 **Scope:** M

@@ -21,11 +21,16 @@
   },
   "discussion": {
     "createError": "Failed to create discussion.",
+    "deleteComment": "Delete comment",
     "deleteCommentError": "Failed to delete comment.",
     "deleteError": "Failed to delete discussion.",
+    "editComment": "Edit comment",
     "editCommentError": "Failed to edit comment.",
+    "edited": "(edited)",
     "replyError": "Failed to add reply.",
-    "resolveError": "Failed to resolve discussion."
+    "replyPlaceholder": "Reply...",
+    "resolveError": "Failed to resolve discussion.",
+    "tooQuick": "You are operating too quickly, please try again later."
   },
   "document": {
     "createError": "Couldn't create the document. Please try again.",
@@ -34,6 +39,65 @@
     "new": "New Document",
     "newTitle": "Untitled Document",
     "notFound": "Document not found"
+  },
+  "editor": {
+    "block": {
+      "audio": "Audio",
+      "blockquote": "Blockquote",
+      "callout": "Callout",
+      "codeBlock": "Code Block",
+      "column": "Column",
+      "equation": "Equation",
+      "file": "File",
+      "h1": "Heading 1",
+      "h2": "Heading 2",
+      "h3": "Heading 3",
+      "h4": "Heading 4",
+      "h5": "Heading 5",
+      "h6": "Heading 6",
+      "horizontalRule": "Horizontal Rule",
+      "image": "Image",
+      "list": "List",
+      "media": "Media",
+      "orderedList": "Ordered List",
+      "paragraph": "Paragraph",
+      "table": "Table",
+      "tableOfContents": "Table of Contents",
+      "todoList": "Todo List",
+      "toggle": "Toggle",
+      "video": "Video"
+    },
+    "color": {
+      "black": "Black",
+      "blue": "Blue",
+      "clear": "Clear",
+      "darkGray": "Dark Gray",
+      "green": "Green",
+      "lightGray": "Light Gray",
+      "orange": "Orange",
+      "purple": "Purple",
+      "red": "Red",
+      "yellow": "Yellow"
+    },
+    "label": "Document content",
+    "placeholder": "Type...",
+    "tooltip": {
+      "align": "Align",
+      "blockquote": "Blockquote ({{shortcut}})",
+      "bold": "Bold ({{shortcut}})",
+      "comment": "Comment",
+      "customise": "Edit Toolbar",
+      "fontColor": "Font Color",
+      "highlight": "Highlight ({{shortcut}})",
+      "inlineCode": "Inline code ({{shortcut}})",
+      "italic": "Italic ({{shortcut}})",
+      "paragraph": "Text ({{shortcut}})",
+      "strikethrough": "Strikethrough ({{shortcut}})",
+      "suggestionsOff": "Turn off suggesting",
+      "suggestionsOn": "Suggestion edits",
+      "turnInto": "Turn into",
+      "underline": "Underline ({{shortcut}})"
+    }
   },
   "errors": {
     "email_taken": "Email already registered",
@@ -271,8 +335,11 @@
     "darkMode": "Dark mode",
     "help": "Help",
     "keyboardShortcuts": "Keyboard shortcuts",
+    "mobileDescription": "Displays the mobile sidebar.",
+    "mobileTitle": "Sidebar",
     "settings": "Settings",
     "signOut": "Sign out",
+    "toggle": "Toggle Sidebar",
     "trash": "Trash"
   },
   "status": {
@@ -283,6 +350,40 @@
     "none": "No status",
     "planned": "Planned",
     "set": "Set status"
+  },
+  "suggestion": {
+    "add": "Add:",
+    "added": {
+      "bold": "Bold",
+      "code": "Code",
+      "color": "Color",
+      "fontSize": "Font size",
+      "highlight": "Highlight",
+      "italic": "Italic",
+      "kbd": "Keyboard key",
+      "strikethrough": "Strikethrough",
+      "subscript": "Subscript",
+      "superscript": "Superscript",
+      "underline": "Underline"
+    },
+    "delete": "Delete:",
+    "lineBreaks": "line breaks",
+    "removed": {
+      "bold": "Remove bold",
+      "code": "Remove code",
+      "color": "Remove color",
+      "fontSize": "Remove font size",
+      "highlight": "Remove highlight",
+      "italic": "Remove italic",
+      "kbd": "Remove keyboard key",
+      "other": "Remove {{mark}}",
+      "strikethrough": "Remove strikethrough",
+      "subscript": "Remove subscript",
+      "superscript": "Remove superscript",
+      "underline": "Remove underline"
+    },
+    "replace": "Replace:",
+    "with": "with:"
   },
   "toolbar": {
     "dialogDescription": "Select all the tools you want to use in the editor's toolbar.",

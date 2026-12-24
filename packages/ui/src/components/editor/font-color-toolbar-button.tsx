@@ -5,8 +5,10 @@ import React from 'react';
 
 import type { DropdownMenuProps } from '@radix-ui/react-dropdown-menu';
 
+import type { ParseKeys } from 'i18next';
 import { EraserIcon } from 'lucide-react';
 import { useEditorRef, useEditorSelector } from 'platejs/react';
+import { useTranslation } from 'react-i18next';
 
 import {
   DropdownMenu,
@@ -147,6 +149,8 @@ function PureColorPicker({
   updateCustomColor: (color: string) => void;
   color?: string;
 }) {
+  const { t } = useTranslation();
+
   return (
     <div className={cn('flex flex-col', className)} {...props}>
       {/* <ToolbarMenuGroup label="Custom Colors">
@@ -171,7 +175,7 @@ function PureColorPicker({
         <ToolbarMenuGroup>
           <DropdownMenuItem className="p-2" onClick={clearColor}>
             <EraserIcon />
-            <span>Clear</span>
+            <span>{t('editor.color.clear')}</span>
           </DropdownMenuItem>
         </ToolbarMenuGroup>
       )}
@@ -183,7 +187,7 @@ const ColorPicker = React.memo(PureColorPicker);
 
 type TColor = {
   isBrightColor: boolean;
-  name: string;
+  name: Extract<ParseKeys, `editor.color.${string}`>;
   value: string;
 };
 
@@ -220,7 +224,7 @@ const ColorDropdownMenuItem = React.memo(function ColorDropdownMenuItem({
   return name ? (
     <Tooltip>
       <TooltipTrigger asChild>{content}</TooltipTrigger>
-      <TooltipContent className="capitalize">{name}</TooltipContent>
+      <TooltipContent>{name}</TooltipContent>
     </Tooltip>
   ) : (
     content
@@ -238,6 +242,7 @@ export function ColorDropdownMenuItems({
   updateColor: (color: string) => void;
   color?: string;
 } & React.ComponentProps<'div'>) {
+  const { t } = useTranslation();
   // Read through a ref so `handleSelect` stays stable for the memoised children.
   const updateColorRef = React.useRef(updateColor);
   updateColorRef.current = updateColor;
@@ -257,8 +262,8 @@ export function ColorDropdownMenuItems({
       >
         {colors.map(({ isBrightColor, name, value }) => (
           <ColorDropdownMenuItem
-            name={name}
-            key={name ?? value}
+            name={t(name)}
+            key={value}
             value={value}
             isBrightColor={isBrightColor}
             isSelected={color === value}
@@ -271,50 +276,50 @@ export function ColorDropdownMenuItems({
   );
 }
 
-export const DEFAULT_COLORS = [
+export const DEFAULT_COLORS: TColor[] = [
   {
     isBrightColor: false,
-    name: 'black',
+    name: 'editor.color.black',
     value: '#000000',
   },
   {
     isBrightColor: false,
-    name: 'dark gray',
+    name: 'editor.color.darkGray',
     value: '#333333',
   },
   {
     isBrightColor: false,
-    name: 'light gray',
+    name: 'editor.color.lightGray',
     value: '#888888',
   },
   {
     isBrightColor: false,
-    name: 'red',
+    name: 'editor.color.red',
     value: '#D32F2F',
   },
   {
     isBrightColor: false,
-    name: 'orange',
+    name: 'editor.color.orange',
     value: '#F57C00',
   },
   {
     isBrightColor: true,
-    name: 'yellow',
+    name: 'editor.color.yellow',
     value: '#FBC02D',
   },
   {
     isBrightColor: false,
-    name: 'green',
+    name: 'editor.color.green',
     value: '#388E3C',
   },
   {
     isBrightColor: false,
-    name: 'blue',
+    name: 'editor.color.blue',
     value: '#1976D2',
   },
   {
     isBrightColor: false,
-    name: 'purple',
+    name: 'editor.color.purple',
     value: '#7B1FA2',
   },
 ];

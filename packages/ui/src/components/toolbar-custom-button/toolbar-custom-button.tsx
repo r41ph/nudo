@@ -17,7 +17,7 @@ type ToolbarCustomButtonProps =
 export function ToolbarCustomButton({
   icon: Icon,
   text,
-  tooltip = 'Settings',
+  tooltip,
   onClick,
 }: ToolbarCustomButtonProps) {
   return (

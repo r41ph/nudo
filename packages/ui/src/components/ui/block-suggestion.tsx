@@ -23,6 +23,7 @@ import {
   TextApi,
 } from 'platejs';
 import { useEditorPlugin, usePluginOption } from 'platejs/react';
+import { useTranslation } from 'react-i18next';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@ui/components/ui/avatar';
 import { Button } from '@ui/components/ui/button';
@@ -33,6 +34,7 @@ import {
 import { suggestionPlugin } from '@ui/components/editor/plugins/suggestion-kit';
 
 import { useFormatters } from '@ui/hooks/use-formatters';
+import { blockLabel, markChangeLabel } from '@ui/lib/suggestion-labels';
 
 import { type TComment, Comment, CommentCreateForm } from './comment';
 
@@ -41,36 +43,6 @@ export interface ResolvedSuggestion extends TResolvedSuggestion {
 }
 
 const BLOCK_SUGGESTION = '__block__';
-
-const TYPE_TEXT_MAP: Record<string, (node?: TElement) => string> = {
-  [KEYS.audio]: () => 'Audio',
-  [KEYS.blockquote]: () => 'Blockquote',
-  [KEYS.callout]: () => 'Callout',
-  [KEYS.codeBlock]: () => 'Code Block',
-  [KEYS.column]: () => 'Column',
-  [KEYS.equation]: () => 'Equation',
-  [KEYS.file]: () => 'File',
-  [KEYS.h1]: () => 'Heading 1',
-  [KEYS.h2]: () => 'Heading 2',
-  [KEYS.h3]: () => 'Heading 3',
-  [KEYS.h4]: () => 'Heading 4',
-  [KEYS.h5]: () => 'Heading 5',
-  [KEYS.h6]: () => 'Heading 6',
-  [KEYS.hr]: () => 'Horizontal Rule',
-  [KEYS.img]: () => 'Image',
-  [KEYS.mediaEmbed]: () => 'Media',
-  [KEYS.p]: (node) => {
-    if (node?.[KEYS.listType] === KEYS.listTodo) return 'Todo List';
-    if (node?.[KEYS.listType] === KEYS.ol) return 'Ordered List';
-    if (node?.[KEYS.listType] === KEYS.ul) return 'List';
-
-    return 'Paragraph';
-  },
-  [KEYS.table]: () => 'Table',
-  [KEYS.toc]: () => 'Table of Contents',
-  [KEYS.toggle]: () => 'Toggle',
-  [KEYS.video]: () => 'Video',
-};
 
 export function BlockSuggestionCard({
   idx,
@@ -82,6 +54,7 @@ export function BlockSuggestionCard({
   suggestion: ResolvedSuggestion;
 }) {
   const { api, editor } = useEditorPlugin(SuggestionPlugin);
+  const { t } = useTranslation();
   const format = useFormatters();
 
   const userInfo = usePluginOption(discussionPlugin, 'user', suggestion.userId);
@@ -101,7 +74,7 @@ export function BlockSuggestionCard({
   const [hovering, setHovering] = React.useState(false);
 
   const suggestionText2Array = (text: string) => {
-    if (text === BLOCK_SUGGESTION) return ['line breaks'];
+    if (text === BLOCK_SUGGESTION) return [t('suggestion.lineBreaks')];
 
     return text.split(BLOCK_SUGGESTION).filter(Boolean);
   };
@@ -137,7 +110,7 @@ export function BlockSuggestionCard({
             {suggestion.type === 'remove' &&
               suggestionText2Array(suggestion.text!).map((text, index) => (
                 <div key={index} className="flex items-center gap-2">
-                  <span className="text-muted-foreground text-sm">Delete:</span>
+                  <span className="text-muted-foreground text-sm">{t('suggestion.delete')}</span>
 
                   <span key={index} className="text-sm">
                     {text}
@@ -148,10 +121,10 @@ export function BlockSuggestionCard({
             {suggestion.type === 'insert' &&
               suggestionText2Array(suggestion.newText!).map((text, index) => (
                 <div key={index} className="flex items-center gap-2">
-                  <span className="text-muted-foreground text-sm">Add:</span>
+                  <span className="text-muted-foreground text-sm">{t('suggestion.add')}</span>
 
                   <span key={index} className="text-sm">
-                    {text || 'line breaks'}
+                    {text || t('suggestion.lineBreaks')}
                   </span>
                 </div>
               ))}
@@ -165,8 +138,8 @@ export function BlockSuggestionCard({
                         key={index}
                         className="flex items-start gap-2 text-brand/80"
                       >
-                        <span className="text-sm">with:</span>
-                        <span className="text-sm">{text || 'line breaks'}</span>
+                        <span className="text-sm">{t('suggestion.with')}</span>
+                        <span className="text-sm">{text || t('suggestion.lineBreaks')}</span>
                       </div>
                     </React.Fragment>
                   )
@@ -176,9 +149,11 @@ export function BlockSuggestionCard({
                   <React.Fragment key={index}>
                     <div key={index} className="flex items-start gap-2">
                       <span className="text-muted-foreground text-sm">
-                        {index === 0 ? 'Replace:' : 'Delete:'}
+                        {index === 0
+                          ? t('suggestion.replace')
+                          : t('suggestion.delete')}
                       </span>
-                      <span className="text-sm">{text || 'line breaks'}</span>
+                      <span className="text-sm">{text || t('suggestion.lineBreaks')}</span>
                     </div>
                   </React.Fragment>
                 ))}
@@ -189,13 +164,11 @@ export function BlockSuggestionCard({
               <div className="flex items-center gap-2">
                 <span className="text-muted-foreground text-sm">
                   {Object.keys(suggestion.properties).map((key) => (
-                    <span key={key}>Un{key}</span>
+                    <span key={key}>{markChangeLabel(t, 'removed', key)}</span>
                   ))}
 
                   {Object.keys(suggestion.newProperties).map((key) => (
-                    <span key={key}>
-                      {key.charAt(0).toUpperCase() + key.slice(1)}
-                    </span>
+                    <span key={key}>{markChangeLabel(t, 'added', key)}</span>
                   ))}
                 </span>
                 <span className="text-sm">{suggestion.newText}</span>
@@ -248,6 +221,7 @@ export const useResolveSuggestion = (
   suggestionNodes: NodeEntry<TElement | TSuggestionText>[],
   blockPath: Path
 ) => {
+  const { t } = useTranslation();
   const discussions = usePluginOption(discussionPlugin, 'discussions');
 
   const { api, editor, getOption, setOption } =
@@ -386,11 +360,11 @@ export const useResolveSuggestion = (
             if (lineBreakData.type === 'insert') {
               newText += lineBreakData.isLineBreak
                 ? BLOCK_SUGGESTION
-                : BLOCK_SUGGESTION + TYPE_TEXT_MAP[node.type](node);
+                : BLOCK_SUGGESTION + blockLabel(t, node);
             } else if (lineBreakData.type === 'remove') {
               text += lineBreakData.isLineBreak
                 ? BLOCK_SUGGESTION
-                : BLOCK_SUGGESTION + TYPE_TEXT_MAP[node.type](node);
+                : BLOCK_SUGGESTION + blockLabel(t, node);
             }
           }
         }
@@ -463,6 +437,7 @@ export const useResolveSuggestion = (
     editor.api,
     getOption,
     suggestionNodes,
+    t,
   ]);
 
   return resolvedSuggestion;
