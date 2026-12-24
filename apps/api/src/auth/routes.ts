@@ -8,6 +8,7 @@ import {
   signToken,
   verifyToken,
 } from './utils.js';
+import { API_ERROR } from '../constants/errors.constants.js';
 import {
   WELCOME_DOCUMENT,
   WELCOME_WORD_COUNT,
@@ -19,7 +20,7 @@ authRouter.post('/register', async (req: Request, res: Response) => {
   const { email, password, displayName } = req.body;
 
   if (!email || !password) {
-    res.status(400).json({ error: 'Email and password are required' });
+    res.status(400).json({ error: API_ERROR.MISSING_CREDENTIALS });
     return;
   }
 
@@ -28,7 +29,7 @@ authRouter.post('/register', async (req: Request, res: Response) => {
       email,
     ]);
     if (existing.rows.length > 0) {
-      res.status(409).json({ error: 'Email already registered' });
+      res.status(409).json({ error: API_ERROR.EMAIL_TAKEN });
       return;
     }
 
@@ -87,7 +88,7 @@ authRouter.post('/register', async (req: Request, res: Response) => {
     });
   } catch (err) {
     console.error('Register error:', err);
-    res.status(500).json({ error: 'Registration failed' });
+    res.status(500).json({ error: API_ERROR.INTERNAL_ERROR });
   }
 });
 
@@ -95,7 +96,7 @@ authRouter.post('/login', async (req: Request, res: Response) => {
   const { email, password } = req.body;
 
   if (!email || !password) {
-    res.status(400).json({ error: 'Email and password are required' });
+    res.status(400).json({ error: API_ERROR.MISSING_CREDENTIALS });
     return;
   }
 
@@ -105,14 +106,14 @@ authRouter.post('/login', async (req: Request, res: Response) => {
       [email]
     );
     if (result.rows.length === 0) {
-      res.status(401).json({ error: 'Invalid credentials' });
+      res.status(401).json({ error: API_ERROR.INVALID_CREDENTIALS });
       return;
     }
 
     const user = result.rows[0];
     const valid = await comparePassword(password, user.password_hash);
     if (!valid) {
-      res.status(401).json({ error: 'Invalid credentials' });
+      res.status(401).json({ error: API_ERROR.INVALID_CREDENTIALS });
       return;
     }
 
@@ -128,7 +129,7 @@ authRouter.post('/login', async (req: Request, res: Response) => {
     });
   } catch (err) {
     console.error('Login error:', err);
-    res.status(500).json({ error: 'Login failed' });
+    res.status(500).json({ error: API_ERROR.INTERNAL_ERROR });
   }
 });
 
@@ -140,13 +141,13 @@ authRouter.post('/logout', (_req: Request, res: Response) => {
 authRouter.post('/refresh', async (req: Request, res: Response) => {
   const authHeader = req.headers.authorization;
   if (!authHeader?.startsWith('Bearer ')) {
-    res.status(401).json({ error: 'No token provided' });
+    res.status(401).json({ error: API_ERROR.MISSING_TOKEN });
     return;
   }
 
   const decoded = verifyToken(authHeader.slice(7));
   if (!decoded || decoded.authTime === undefined) {
-    res.status(401).json({ error: 'Invalid or expired token' });
+    res.status(401).json({ error: API_ERROR.INVALID_TOKEN });
     return;
   }
 

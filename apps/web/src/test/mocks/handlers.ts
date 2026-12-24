@@ -297,7 +297,7 @@ export const handlers = [
     if (body.email === 'test@example.com' && body.password === 'password123') {
       return HttpResponse.json({ token: MOCK_TOKEN, user: MOCK_USER });
     }
-    return HttpResponse.json({ error: 'Invalid credentials' }, { status: 401 });
+    return HttpResponse.json({ error: 'invalid_credentials' }, { status: 401 });
   }),
 
   http.post('*/auth/register', async ({ request }) => {

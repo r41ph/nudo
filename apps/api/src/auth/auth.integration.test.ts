@@ -1,6 +1,7 @@
 import jwt from 'jsonwebtoken';
 import request from 'supertest';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { pool } from '#api/config/db.js';
 import { JWT_SECRET } from '#api/constants/auth.constants.js';
 import { createApp } from '../app.js';
 import { createUser } from '../test/seed.js';
@@ -28,6 +29,7 @@ describe('POST /auth/register', () => {
       .send({ email: 'no-password@test.local' });
 
     expect(res.status).toBe(400);
+    expect(res.body).toEqual({ error: 'missing_credentials' });
   });
 
   it('rejects a duplicate email with 409', async () => {
@@ -38,7 +40,31 @@ describe('POST /auth/register', () => {
       .send({ email: user.email, password: 'password123' });
 
     expect(res.status).toBe(409);
+    expect(res.body).toEqual({ error: 'email_taken' });
   });
+});
+
+describe('unexpected failures', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it.each(['/auth/register', '/auth/login'])(
+    'returns 500 from %s without leaking the cause',
+    async (path) => {
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+      vi.spyOn(pool, 'query').mockImplementation(() => {
+        throw new Error('connection refused');
+      });
+
+      const res = await request(app)
+        .post(path)
+        .send({ email: 'a@test.local', password: 'password123' });
+
+      expect(res.status).toBe(500);
+      expect(res.body).toEqual({ error: 'internal_error' });
+    }
+  );
 });
 
 describe('POST /auth/login', () => {
@@ -62,6 +88,7 @@ describe('POST /auth/login', () => {
       .send({ email: user.email, password: 'wrong-password' });
 
     expect(res.status).toBe(401);
+    expect(res.body).toEqual({ error: 'invalid_credentials' });
   });
 
   it('rejects an unknown email with 401', async () => {
@@ -70,12 +97,14 @@ describe('POST /auth/login', () => {
       .send({ email: 'nobody@test.local', password: 'whatever' });
 
     expect(res.status).toBe(401);
+    expect(res.body).toEqual({ error: 'invalid_credentials' });
   });
 
   it('rejects missing credentials with 400', async () => {
     const res = await request(app).post('/auth/login').send({});
 
     expect(res.status).toBe(400);
+    expect(res.body).toEqual({ error: 'missing_credentials' });
   });
 });
 
@@ -99,6 +128,7 @@ describe('POST /auth/refresh', () => {
     const res = await request(app).post('/auth/refresh');
 
     expect(res.status).toBe(401);
+    expect(res.body).toEqual({ error: 'missing_token' });
   });
 
   it('rejects an expired token with 401', async () => {
@@ -119,6 +149,7 @@ describe('POST /auth/refresh', () => {
       .set('Authorization', `Bearer ${expired}`);
 
     expect(res.status).toBe(401);
+    expect(res.body).toEqual({ error: 'invalid_token' });
   });
 });
 

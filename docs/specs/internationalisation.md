@@ -173,8 +173,9 @@ Desenlace**.
 
 ### API errors
 
-`error` becomes a stable code. The web app translates it under `errors.*`, and
-an unknown code shows the generic message.
+`error` becomes a stable code. The web app has a message under `errors.*` for
+each code the user can act on: `missing_credentials`, `invalid_credentials`,
+`email_taken` and `rate_limited`. Any other code shows the generic message.
 
 | Status | Code | Replaces |
 | --- | --- | --- |

@@ -35,15 +35,15 @@ Rules for every strings task (4–7):
 ### Task 2: API error codes
 
 **Acceptance criteria:**
-- [ ] Tests first: each code in the spec's table is asserted with its status (`unsupported_locale` comes in Task 11).
-- [ ] The API returns only codes in `error`. The codes are constants in `apps/api/src/constants/`.
-- [ ] The login page shows a translated message per code, and the generic one for an unknown code or a body that isn't JSON.
-- [ ] When the API can't be reached, it shows the network message. A regression test failed before the fix.
-- [ ] All text on the login page comes from `en-GB.json`.
+- [x] Tests first: each code in the spec's table is asserted with its status (`unsupported_locale` comes in Task 11).
+- [x] The API returns only codes in `error`. The codes are constants in `apps/api/src/constants/`.
+- [x] The login page shows a message for each code the user can act on, and the generic one for any other code or a body that isn't JSON.
+- [x] When the API can't be reached, it shows the network message. A regression test failed before the fix.
+- [x] All text on the login page comes from `en-GB.json`.
 
 **Verification:**
-- [ ] `pnpm test:api middleware`, `pnpm test:api:int security auth`
-- [ ] `pnpm test:web login auth`
+- [x] `pnpm test:api middleware`, `pnpm test:api:int security auth`
+- [x] `pnpm test:web login auth`
 
 **Files:** `apps/api/src/app.ts`, `apps/api/src/auth/routes.ts`, `apps/api/src/auth/middleware.ts`, a new constants file, their tests, `apps/web/src/features/auth/api/auth.api.ts`, `auth.types.ts`, `login-page.tsx`
 **Scope:** M

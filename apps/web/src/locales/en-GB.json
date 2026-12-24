@@ -1,5 +1,24 @@
 {
   "common": {
-    "close": "Close"
+    "close": "Close",
+    "loading": "Loading..."
+  },
+  "auth": {
+    "createAccount": "Create Account",
+    "displayName": "Display Name (optional)",
+    "email": "Email",
+    "hasAccount": "Already have an account?",
+    "noAccount": "Don't have an account?",
+    "password": "Password",
+    "register": "Register",
+    "signIn": "Sign In"
+  },
+  "errors": {
+    "email_taken": "Email already registered",
+    "generic": "Something went wrong",
+    "invalid_credentials": "Invalid credentials",
+    "missing_credentials": "Email and password are required",
+    "network": "Couldn't reach nudo. Check your connection and try again.",
+    "rate_limited": "Too many requests, please try again later"
   }
 }
