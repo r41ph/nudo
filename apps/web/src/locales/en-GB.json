@@ -6,7 +6,8 @@
     "notifications": "Notifications",
     "retry": "Retry",
     "save": "Save",
-    "saving": "Saving…"
+    "saving": "Saving…",
+    "undo": "Undo"
   },
   "auth": {
     "createAccount": "Create Account",
@@ -17,6 +18,22 @@
     "password": "Password",
     "register": "Register",
     "signIn": "Sign In"
+  },
+  "discussion": {
+    "createError": "Failed to create discussion.",
+    "deleteCommentError": "Failed to delete comment.",
+    "deleteError": "Failed to delete discussion.",
+    "editCommentError": "Failed to edit comment.",
+    "replyError": "Failed to add reply.",
+    "resolveError": "Failed to resolve discussion."
+  },
+  "document": {
+    "createError": "Couldn't create the document. Please try again.",
+    "loadError": "Failed to load document",
+    "loading": "Loading document...",
+    "new": "New Document",
+    "newTitle": "Untitled Document",
+    "notFound": "Document not found"
   },
   "errors": {
     "email_taken": "Email already registered",
@@ -31,26 +48,68 @@
     "leave": "Leave focus mode"
   },
   "home": {
-    "createError": "Couldn't create the document. Please try again.",
     "createFirst": "Create Your First Document",
     "empty": "No documents yet. Create one to get started.",
-    "loadError": "We couldn't load your documents. Please try again.",
-    "newDocumentTitle": "Untitled Document"
+    "loadError": "We couldn't load your documents. Please try again."
+  },
+  "inspector": {
+    "close": "Close details",
+    "created": "Created",
+    "detailsTab": "Details",
+    "hide": "Hide details",
+    "label": "Document details",
+    "notes": "Notes",
+    "notesPlaceholder": "Research, reminders, loose ends…",
+    "pov": "POV",
+    "povPlaceholder": "Whose eyes?",
+    "saveError": "Couldn't save",
+    "saveErrorToast": "Could not save details — try again.",
+    "separatorEmpty": "Separators don't have details.",
+    "show": "Show details",
+    "summary": "Summary",
+    "summaryPlaceholder": "What's this about?",
+    "title": "Title",
+    "updated": "Updated"
   },
   "outline": {
+    "actionsFor": "Actions for {{title}}",
     "addToDraft": "Add to Draft",
+    "collapse": "Collapse",
     "createError": "Could not create — try again.",
     "defaultTitle": {
       "document": "Untitled",
       "folder": "Untitled Folder",
       "separator": "Part"
     },
+    "delete": "Delete",
+    "deleteDescription": "This can't be undone.",
+    "deleteDescriptionWithInside_one": "This also deletes {{count}} document inside it. This can't be undone.",
+    "deleteDescriptionWithInside_other": "This also deletes {{count}} documents inside it. This can't be undone.",
     "deleteError": "Could not delete — try again.",
+    "deleteHeading": "Delete “{{title}}”?",
+    "deleteNamed": "Delete {{title}}",
     "draft": "Draft",
+    "expand": "Expand",
+    "fold": "Fold",
+    "hide": "Hide outline",
+    "kind": {
+      "document": "Document",
+      "folder": "Folder",
+      "separator": "Separator"
+    },
     "label": "Outline",
+    "menuDelete": "Delete…",
+    "menuDetails": "Details",
+    "menuNewInside": "New inside",
+    "menuRename": "Rename",
     "moveError": "Could not move — try again.",
     "renameError": "Could not rename — try again.",
-    "statusError": "Could not update status — try again."
+    "renameNamed": "Rename {{title}}",
+    "renamed": "Renamed to “{{title}}”",
+    "show": "Show outline",
+    "statusError": "Could not update status — try again.",
+    "title": "Title",
+    "unfold": "Unfold"
   },
   "project": {
     "createError": "Could not create the project — try again.",
@@ -106,10 +165,35 @@
     "planned": "Planned",
     "set": "Set status"
   },
+  "toolbar": {
+    "dialogDescription": "Select all the tools you want to use in the editor's toolbar.",
+    "dialogHeading": "Select Editor tools",
+    "tools": {
+      "blockquote": "Blockquote",
+      "bold": "Bold",
+      "comments": "Comments",
+      "fontColor": "Font Color",
+      "fontSize": "Font Size",
+      "headings": "Headings",
+      "highlightColor": "Highlight Color",
+      "inlineCode": "Inline Code",
+      "italic": "Italic",
+      "paragraph": "Paragraph",
+      "strikethrough": "Strike through",
+      "suggestions": "Suggestions",
+      "textAlignment": "Text Alignment",
+      "underline": "Underline"
+    }
+  },
   "views": {
     "characters": "Characters",
     "current": "View: {{view}}",
     "plot": "Plot",
     "story": "Story"
+  },
+  "wordCount": {
+    "document": "document",
+    "today": "today",
+    "total": "total"
   }
 }

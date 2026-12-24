@@ -1,4 +1,5 @@
 import { useAtomValue } from 'jotai';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@ui/components/ui/button';
 import { Icon } from '@ui/components/icon/icon';
 import { FocusModeButton } from '@web/shared/components/focus-mode-button';
@@ -15,6 +16,7 @@ const ICON_BUTTON_CLASS =
 const ICON_CLASS = 'size-[17px] [stroke-width:1.7]';
 
 export function EditorTopBar() {
+  const { t } = useTranslation();
   const isFocusMode = useAtomValue(isFocusModeAtom);
   const {
     outlineExpanded,
@@ -32,7 +34,7 @@ export function EditorTopBar() {
         <Button
           variant="ghost"
           size="icon"
-          aria-label={outlineExpanded ? 'Hide outline' : 'Show outline'}
+          aria-label={outlineExpanded ? t('outline.hide') : t('outline.show')}
           aria-expanded={outlineExpanded}
           aria-controls={OUTLINE_PANEL_ID}
           onClick={toggleOutline}
@@ -46,7 +48,9 @@ export function EditorTopBar() {
         <Button
           variant="ghost"
           size="icon"
-          aria-label={inspectorExpanded ? 'Hide details' : 'Show details'}
+          aria-label={
+            inspectorExpanded ? t('inspector.hide') : t('inspector.show')
+          }
           aria-expanded={inspectorExpanded}
           aria-controls={INSPECTOR_PANEL_ID}
           onClick={toggleInspector}

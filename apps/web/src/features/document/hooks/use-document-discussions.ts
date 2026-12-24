@@ -25,6 +25,7 @@ import {
 } from '@web/features/document/api/discussion.api';
 import { userIdAtom } from '@web/features/auth/state/auth.store';
 import { graphqlClient } from '@web/shared/lib/graphql-client';
+import { i18n } from '@web/shared/lib/i18n';
 
 function toDiscussion(node: DbDiscussion): {
   discussion: TDiscussion;
@@ -146,6 +147,9 @@ export function useDocumentDiscussions(
     onSuccess: invalidate,
   });
 
+  // These callbacks use `i18n.t`, not `useTranslation`: a new identity on a
+  // language change would make the editor reload its discussions from the query
+  // and drop one still being saved.
   const onCreateDiscussion = useCallback(
     async (discussion: TDiscussion) => {
       if (!documentId) return;
@@ -166,7 +170,7 @@ export function useDocumentDiscussions(
           });
         }
       } catch {
-        toast.error('Failed to create discussion.', {
+        toast.error(i18n.t('discussion.createError'), {
           id: 'create-discussion-error',
         });
       }
@@ -184,7 +188,7 @@ export function useDocumentDiscussions(
           contentRich: comment.contentRich,
         });
       } catch {
-        toast.error('Failed to add reply.', { id: 'add-reply-error' });
+        toast.error(i18n.t('discussion.replyError'), { id: 'add-reply-error' });
       }
     },
     [createCommentMutation]
@@ -195,7 +199,9 @@ export function useDocumentDiscussions(
       try {
         await updateCommentMutation({ id: commentId, contentRich });
       } catch (err) {
-        toast.error('Failed to edit comment.', { id: 'edit-comment-error' });
+        toast.error(i18n.t('discussion.editCommentError'), {
+          id: 'edit-comment-error',
+        });
         throw err;
       }
     },
@@ -207,7 +213,7 @@ export function useDocumentDiscussions(
       try {
         await deleteCommentMutation({ id: commentId });
       } catch (err) {
-        toast.error('Failed to delete comment.', {
+        toast.error(i18n.t('discussion.deleteCommentError'), {
           id: 'delete-comment-error',
         });
         throw err;
@@ -221,7 +227,7 @@ export function useDocumentDiscussions(
       try {
         await deleteDiscussionMutation({ id: discussionId });
       } catch (err) {
-        toast.error('Failed to delete discussion.', {
+        toast.error(i18n.t('discussion.deleteError'), {
           id: 'delete-discussion-error',
         });
         throw err;
@@ -235,7 +241,7 @@ export function useDocumentDiscussions(
       try {
         await deleteDiscussionMutation({ id: discussionId });
       } catch (err) {
-        toast.error('Failed to resolve discussion.', {
+        toast.error(i18n.t('discussion.resolveError'), {
           id: 'resolve-discussion-error',
         });
         throw err;

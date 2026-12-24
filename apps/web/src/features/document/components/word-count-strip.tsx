@@ -1,4 +1,5 @@
 import { useAtomValue } from 'jotai';
+import { useTranslation } from 'react-i18next';
 import { useFormatters } from '@ui/hooks/use-formatters';
 import { useWordCount } from '@web/features/document/hooks/document.hooks';
 import { useDailyWordDelta } from '@web/features/document/hooks/use-daily-word-delta';
@@ -19,6 +20,7 @@ function Count({ value, label }: { value: number; label: string }) {
 }
 
 export function WordCountStrip() {
+  const { t } = useTranslation();
   const currentDocument = useAtomValue(currentDocumentAtom);
   const liveWordCount = useAtomValue(liveWordCountAtom);
   const total = useWordCount();
@@ -37,9 +39,9 @@ export function WordCountStrip() {
       aria-live="off"
       className="sticky bottom-0 flex justify-end gap-[18px] bg-background pr-[26px] pb-[18px] text-[11.5px] leading-5 text-muted-foreground tabular-nums"
     >
-      <Count value={docCount} label="document" />
-      <Count value={today} label="today" />
-      <Count value={total} label="total" />
+      <Count value={docCount} label={t('wordCount.document')} />
+      <Count value={today} label={t('wordCount.today')} />
+      <Count value={total} label={t('wordCount.total')} />
     </p>
   );
 }

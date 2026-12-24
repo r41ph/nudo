@@ -59,7 +59,7 @@ export function HomePage() {
 
   const handleCreateDocument = useCallback(() => {
     createDocument({
-      title: t('home.newDocumentTitle'),
+      title: t('document.newTitle'),
       content: [{ type: 'p', children: [{ text: '' }] }],
     });
   }, [createDocument, t]);
@@ -103,7 +103,7 @@ export function HomePage() {
       </Button>
       {createFailed && (
         <p role="alert" className="text-sm text-destructive">
-          {t('home.createError')}
+          {t('document.createError')}
         </p>
       )}
     </div>

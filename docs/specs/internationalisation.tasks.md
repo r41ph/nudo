@@ -81,14 +81,14 @@ Rules for every strings task (4–7):
 ### Task 5: Strings — outline, document, toolbar
 
 **Acceptance criteria:**
-- [ ] No hard-coded text in `features/outline`, `features/document` or `features/toolbar`.
-- [ ] `document-page.tsx` shows a translated message instead of the raw client error, with a test.
-- [ ] The descendant count in the delete dialog uses plurals.
-- [ ] Default titles for new documents, folders and separators come from `en-GB.json`.
+- [x] No hard-coded text in `features/outline`, `features/document` or `features/toolbar`.
+- [x] `document-page.tsx` shows a translated message instead of the raw client error, with a test.
+- [x] The descendant count in the delete dialog uses plurals.
+- [x] Default titles for new documents, folders and separators come from `en-GB.json`.
 
 **Verification:**
-- [ ] `pnpm test:web outline document toolbar`
-- [ ] `pnpm test:storybook outline row-menu add-node document details-save word-count`
+- [x] `pnpm test:web outline document toolbar`
+- [x] `pnpm test:storybook outline row-menu add-node document details-save word-count`
 
 **Files:** the components and hooks in those folders, `en-GB.json`
 **Scope:** M

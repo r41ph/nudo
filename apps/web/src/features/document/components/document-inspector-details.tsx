@@ -53,7 +53,7 @@ export function DocumentInspectorDetails({
     <div className="flex flex-col gap-5">
       <div className={FIELD}>
         <Label htmlFor={ids.title} className={LABEL}>
-          Title
+          {t('inspector.title')}
         </Label>
         <Input
           id={ids.title}
@@ -107,12 +107,12 @@ export function DocumentInspectorDetails({
 
       <div className={FIELD}>
         <Label htmlFor={ids.summary} className={LABEL}>
-          Summary
+          {t('inspector.summary')}
         </Label>
         <Textarea
           id={ids.summary}
           value={save.summary}
-          placeholder="What's this about?"
+          placeholder={t('inspector.summaryPlaceholder')}
           onChange={(e) => save.setSummary(e.target.value)}
           className={`min-h-24 leading-5 ${CONTROL}`}
         />
@@ -121,14 +121,14 @@ export function DocumentInspectorDetails({
       {details.kind === 'document' && (
         <div className={FIELD}>
           <Label htmlFor={ids.pov} className={LABEL}>
-            POV
+            {t('inspector.pov')}
           </Label>
           <Input
             id={ids.pov}
             list={ids.povList}
             value={save.pov}
             maxLength={POV_MAX}
-            placeholder="Whose eyes?"
+            placeholder={t('inspector.povPlaceholder')}
             autoComplete="off"
             onChange={(e) => save.setPov(e.target.value)}
             className={CONTROL}

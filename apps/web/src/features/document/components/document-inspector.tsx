@@ -6,6 +6,7 @@ import {
   type ReactNode,
 } from 'react';
 import { useAtomValue, useSetAtom } from 'jotai';
+import { useTranslation } from 'react-i18next';
 import { Icon } from '@ui/components/icon/icon';
 import { Button } from '@ui/components/ui/button';
 import {
@@ -50,15 +51,16 @@ const CLOSE =
   'mb-2.5 size-7 rounded-lg text-faint hover:cursor-pointer hover:bg-row-hover hover:text-foreground';
 
 function Timestamps({ createdAt, updatedAt }: DocumentDetails) {
+  const { t } = useTranslation();
   const { dateTime } = useFormatters();
 
   return (
     <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 border-t border-border pt-4 text-[11.5px] text-muted-foreground">
-      <dt>Created</dt>
+      <dt>{t('inspector.created')}</dt>
       <dd className="text-right tabular-nums">
         <time dateTime={createdAt}>{dateTime(new Date(createdAt))}</time>
       </dd>
-      <dt>Updated</dt>
+      <dt>{t('inspector.updated')}</dt>
       <dd className="text-right tabular-nums">
         <time dateTime={updatedAt}>{dateTime(new Date(updatedAt))}</time>
       </dd>
@@ -72,6 +74,7 @@ function InspectorTabs({
   details,
   closeButton,
 }: DocumentInspectorProps & { closeButton: ReactNode }) {
+  const { t } = useTranslation();
   const save = useDocumentDetailsSave(details);
   const { inspectorExpanded } = usePanels();
   const { tab } = useAtomValue(inspectorAtom);
@@ -93,10 +96,10 @@ function InspectorTabs({
       <div className={HEADER}>
         <TabsList variant="line" className="h-auto gap-5 p-0">
           <TabsTrigger value="details" className={TAB}>
-            Details
+            {t('inspector.detailsTab')}
           </TabsTrigger>
           <TabsTrigger value="notes" className={TAB}>
-            Notes
+            {t('inspector.notes')}
           </TabsTrigger>
         </TabsList>
         <div className="flex min-w-0 items-center gap-3">
@@ -127,6 +130,7 @@ function InspectorTabs({
 }
 
 export function DocumentInspector({ details }: DocumentInspectorProps) {
+  const { t } = useTranslation();
   const panelRef = useRef<HTMLDivElement>(null);
   // Recorded only on an explicit open. A document switch remounts the panel
   // without one, and closing then lands in the editor, where the writer is.
@@ -174,7 +178,7 @@ export function DocumentInspector({ details }: DocumentInspectorProps) {
     <Button
       variant="ghost"
       size="icon"
-      aria-label="Close details"
+      aria-label={t('inspector.close')}
       onClick={close}
       className={CLOSE}
     >
@@ -194,7 +198,7 @@ export function DocumentInspector({ details }: DocumentInspectorProps) {
           {closeButton}
         </div>
         <p className="px-6 pt-5 text-[12.5px] text-muted-foreground">
-          Separators don&apos;t have details.
+          {t('inspector.separatorEmpty')}
         </p>
       </div>
     );
