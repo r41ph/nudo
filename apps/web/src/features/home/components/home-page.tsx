@@ -45,7 +45,7 @@ export function HomePage() {
         createNode: { document: { id: string } };
       }>(CREATE_NODE, {
         projectId,
-        kind: 'section',
+        kind: 'document',
         parentId: null,
         title: variables.title,
         content: variables.content,

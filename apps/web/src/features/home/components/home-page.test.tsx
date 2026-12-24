@@ -49,6 +49,32 @@ describe('HomePage', () => {
     ).toBeInTheDocument();
   });
 
+  it('creates the first document and opens it', async () => {
+    const user = userEvent.setup();
+    let kind: unknown;
+    server.use(
+      graphql.query('GetDocuments', () =>
+        HttpResponse.json({ data: { allDocuments: { nodes: [] } } })
+      ),
+      graphql.mutation('CreateNode', ({ variables }) => {
+        kind = variables.kind;
+        return HttpResponse.json({
+          data: { createNode: { document: { id: 'new-document' } } },
+        });
+      })
+    );
+
+    renderHome();
+    await user.click(
+      await screen.findByRole('button', {
+        name: /create your first document/i,
+      })
+    );
+
+    expect(await screen.findByTestId('document-page')).toBeInTheDocument();
+    expect(kind).toBe('document');
+  });
+
   it('surfaces an error instead of the empty state when the query fails', async () => {
     server.use(
       graphql.query('GetDocuments', () =>
