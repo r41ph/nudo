@@ -125,16 +125,16 @@ Rules for every strings task (4–7):
 ### Task 8: Lint rule and finish PR 1
 
 **Acceptance criteria:**
-- [ ] `i18next/no-literal-string` is an error for `apps/web/src` outside tests, covering JSX text, template strings, and `aria-label`, `title`, `placeholder` and `alt`.
-- [ ] Shown to work: a literal added in each of those places fails `pnpm lint`. The brand name `nudo` is the only allowed word.
-- [ ] Nothing is added to `eslint-suppressions.json`.
-- [ ] `.claude/rules/frontend.md` has a short section on strings: where they live, whole sentences, plurals, keys in constants. Check the official Claude Code docs before editing it.
-- [ ] `/security-review` run, with findings fixed or recorded in the PR.
+- [x] `i18next/no-literal-string` is an error for `apps/web/src` outside tests, covering JSX text, template strings, and `aria-label`, `title`, `placeholder` and `alt`.
+- [x] Shown to work: a literal added in each of those places fails `pnpm lint`. The brand name `nudo` is the only allowed word.
+- [x] Nothing is added to `eslint-suppressions.json`.
+- [x] `.claude/rules/frontend.md` has a short section on strings: where they live, whole sentences, plurals, keys in constants. Check the official Claude Code docs before editing it.
+- [x] `/security-review` run, with findings fixed or recorded in the PR.
 - [ ] The spec's status line links the PR.
 
 **Verification:**
-- [ ] `pnpm lint`, full `pnpm test:web`, `pnpm test:storybook`
-- [ ] `pnpm test:e2e`, `pnpm test:lighthouse`
+- [x] `pnpm lint`, full `pnpm test:web`, `pnpm test:storybook`
+- [x] `pnpm test:e2e` (in two runs: the full suite needs more sign-ups than the rate limit allows), `pnpm test:lighthouse`
 
 **Files:** `package.json`, `eslint.config.mts`, `.claude/rules/frontend.md`, the spec
 **Scope:** S

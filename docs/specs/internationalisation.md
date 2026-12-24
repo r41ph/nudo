@@ -232,8 +232,9 @@ Terms to use throughout:
   ignoring plural suffixes, and the same placeholders per key. No value is empty.
 - **Lint:** `eslint-plugin-i18next` reports literal text in JSX and in
   `aria-label`, `title`, `placeholder` and `alt`, for `apps/web`. It is a new
-  dev dependency. It doesn't see toasts or other strings outside JSX, so those
-  still rely on review.
+  dev dependency. It doesn't see toasts or other strings outside JSX, JSX
+  passed as a prop, or attributes on `<a>` and `<svg>`, so those still rely on
+  review.
 - `packages/ui/src/components/ui/` stays outside lint until card 215 brings it
   in.
 
