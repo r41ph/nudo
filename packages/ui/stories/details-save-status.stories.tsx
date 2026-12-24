@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { DetailsSaveStatus } from '@web/features/document/components/details-save-status';
-import { knownViolations } from './helpers/known-violations';
 
 const meta = {
   title: 'Document/DetailsSaveStatus',
@@ -16,9 +15,6 @@ export const Idle: Story = {};
 
 export const Saving: Story = { args: { state: 'saving' } };
 
-export const Saved: Story = {
-  args: { state: 'saved' },
-  parameters: knownViolations('color-contrast'),
-};
+export const Saved: Story = { args: { state: 'saved' } };
 
 export const Failed: Story = { args: { state: 'error' } };

@@ -3,7 +3,7 @@ import { DndContext } from '@dnd-kit/core';
 import { SortableContext } from '@dnd-kit/sortable';
 import { PlotCard } from '@web/features/plot/components/board/plot-card';
 import { PLOT_BEAT_COLUMN_WIDTH } from '@web/features/plot/constants/plot.constants';
-import { knownViolations } from './helpers/known-violations';
+import { dragGhostException } from './helpers/drag';
 
 const CELL = { plotlineId: 'p1', beatId: 'b1' };
 
@@ -91,7 +91,7 @@ export const Long: Story = {
 
 // The faded ghost left in the cell while the card is picked up.
 export const Dragging: Story = {
-  parameters: knownViolations('color-contrast'),
+  parameters: dragGhostException,
   play: async ({ canvas, userEvent }) => {
     canvas.getByRole('button', { name: /^Mara cases the vault/ }).focus();
     await userEvent.keyboard('[Space]');

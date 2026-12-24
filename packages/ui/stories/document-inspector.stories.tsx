@@ -7,7 +7,6 @@ import {
   inspectorFocusRequestedAtom,
   openInspectorAtom,
 } from '@web/shared/state/panels.atom';
-import { knownViolations } from './helpers/known-violations';
 import { pickMenuItem } from './helpers/menu';
 
 const DOC: DocumentDetails = {
@@ -123,7 +122,6 @@ export const Saving: Story = {
 };
 
 export const Saved: Story = {
-  parameters: knownViolations('color-contrast'),
   beforeEach: answerSaves('success'),
   play: pickStatus,
 };

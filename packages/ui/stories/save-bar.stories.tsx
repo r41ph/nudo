@@ -6,7 +6,6 @@ import {
   lastSavedAtom,
   type SaveStatus,
 } from '@web/shared/state/save-status.atom';
-import { knownViolations } from './helpers/known-violations';
 
 function storeFor(status: SaveStatus, lastSaved: Date | null = null) {
   const store = createStore();
@@ -36,22 +35,12 @@ function withStatus(status: SaveStatus, lastSaved: Date | null = null): Story {
   };
 }
 
-export const Unsaved: Story = {
-  ...withStatus('unsaved'),
-  parameters: knownViolations('color-contrast'),
-};
+export const Unsaved: Story = withStatus('unsaved');
 export const Saving: Story = withStatus('saving');
-export const Saved: Story = {
-  ...withStatus('saved'),
-  parameters: knownViolations('color-contrast'),
-};
+export const Saved: Story = withStatus('saved');
 export const Failed: Story = withStatus('error');
-export const WithTimestamp: Story = {
-  ...withStatus('saved', new Date()),
-  parameters: knownViolations('color-contrast'),
-};
+export const WithTimestamp: Story = withStatus('saved', new Date());
 export const NoTimestamp: Story = {
   ...withStatus('saved', new Date()),
-  parameters: knownViolations('color-contrast'),
   args: { showTimestamp: false },
 };

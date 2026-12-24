@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { PlotBoard } from '@web/features/plot/components/board/plot-board';
 import { PLOTLINE_COLORS } from '@web/features/plot/constants/plot.constants';
 import type { Plot } from '@web/features/plot/plot.types';
-import { knownViolations } from './helpers/known-violations';
+import { dragGhostException } from './helpers/drag';
 
 const TITLES = [
   'The vault plans go missing',
@@ -47,7 +47,7 @@ function makePlot(plotlineCount: number, beatCount: number): Plot {
 }
 
 const dark: Decorator = (Story) => (
-  <div className="dark flex h-svh min-w-0 flex-1 bg-background">
+  <div className="dark flex h-svh min-w-0 flex-1 bg-background text-foreground">
     <Story />
   </div>
 );
@@ -75,7 +75,6 @@ type Story = StoryObj<typeof meta>;
 export const WideBoard: Story = { args: { plot: makePlot(3, 15) } };
 export const WideBoardDark: Story = {
   ...WideBoard,
-  parameters: knownViolations('color-contrast'),
   decorators: [dark],
 };
 
@@ -115,7 +114,7 @@ export const FrameFocusedDark: Story = {
 
 // A card picked up with the keyboard: the minimap fades and lets drops through.
 export const CardDragInProgress: Story = {
-  parameters: knownViolations('color-contrast'),
+  parameters: dragGhostException,
   args: { plot: makePlot(8, 15) },
   play: async ({ canvasElement, userEvent }) => {
     const card = canvasElement.querySelector<HTMLElement>('[data-card-id]')!;

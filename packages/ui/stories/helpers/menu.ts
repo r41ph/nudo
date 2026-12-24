@@ -18,7 +18,7 @@ export async function pickMenuItem(
 
 // Accepted exception, see .claude/rules/accessibility.md. Skips the page
 // Radix hides, contents included, so cover those in a story with the menu closed.
-export const RADIX_HIDDEN_PAGE_RULE = {
+const RADIX_HIDDEN_PAGE_RULE = {
   id: 'aria-hidden-focus',
   selector: '[aria-hidden="true"]:not([data-aria-hidden])',
 };

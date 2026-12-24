@@ -84,14 +84,19 @@ Accepted exceptions, each with its reason and follow-up:
   it traps focus inside the menu, so users can't reach them. axe allows this for
   dialogs and doesn't recognise menus. The rule skips everything Radix hid, so the
   same component also needs a story with the menu closed. Follow-up: retry without it when Radix or axe-core is upgraded.
+- **axe `color-contrast`, only on the faded item left behind during a drag**
+  (`dragGhostException` in `packages/ui/stories/helpers/drag.ts`). The ghost is a
+  temporary placeholder, and the drag overlay shows the same text at full
+  contrast. Passing AA would take over 90% opacity, which no longer reads as
+  faded. The rule skips only the ghost. Follow-up: drop it if the ghost is
+  redesigned without text.
 
 The baseline lists the violations that existed when the gates landed. It is
 temporary: `docs/specs/accessibility-remediation.md` empties and deletes it.
 Don't fix baselined violations on the side of unrelated work.
 
-| Gate       | Baseline                                                                                     | A fixed entry left in the list                                           |
-| ---------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| jsx-a11y   | `eslint-suppressions.json`                                                                   | Fails lint and pre-commit; run `pnpm exec eslint . --prune-suppressions` |
-| Storybook  | `knownViolations(...)` in each story, from `packages/ui/stories/helpers/known-violations.ts` | Not detected: re-run the story with the entry removed                    |
-| E2E axe    | `KNOWN_VIOLATIONS` in `e2e/tests/a11y.spec.ts`                                               | Fails the test                                                           |
-| Lighthouse | `KNOWN_VIOLATIONS` in `lighthouserc.cjs`                                                     | Not detected: re-run with the entry removed                              |
+| Gate       | Baseline                                       | A fixed entry left in the list                                           |
+| ---------- | ---------------------------------------------- | ------------------------------------------------------------------------ |
+| jsx-a11y   | `eslint-suppressions.json`                     | Fails lint and pre-commit; run `pnpm exec eslint . --prune-suppressions` |
+| E2E axe    | `KNOWN_VIOLATIONS` in `e2e/tests/a11y.spec.ts` | Fails the test                                                           |
+| Lighthouse | `KNOWN_VIOLATIONS` in `lighthouserc.cjs`       | Not detected: re-run with the entry removed                              |
