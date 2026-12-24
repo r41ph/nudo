@@ -14,6 +14,7 @@ import {
   TabsList,
   TabsTrigger,
 } from '@ui/components/ui/tabs';
+import { useFormatters } from '@ui/hooks/use-formatters';
 import { DetailsSaveStatus } from '@web/features/document/components/details-save-status';
 import { DocumentInspectorDetails } from '@web/features/document/components/document-inspector-details';
 import { DocumentInspectorNotes } from '@web/features/document/components/document-inspector-notes';
@@ -48,22 +49,18 @@ const TAB =
 const CLOSE =
   'mb-2.5 size-7 rounded-lg text-faint hover:cursor-pointer hover:bg-row-hover hover:text-foreground';
 
-const formatTimestamp = (iso: string) =>
-  new Date(iso).toLocaleString(undefined, {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-  });
-
 function Timestamps({ createdAt, updatedAt }: DocumentDetails) {
+  const { dateTime } = useFormatters();
+
   return (
     <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 border-t border-border pt-4 text-[11.5px] text-muted-foreground">
       <dt>Created</dt>
       <dd className="text-right tabular-nums">
-        <time dateTime={createdAt}>{formatTimestamp(createdAt)}</time>
+        <time dateTime={createdAt}>{dateTime(new Date(createdAt))}</time>
       </dd>
       <dt>Updated</dt>
       <dd className="text-right tabular-nums">
-        <time dateTime={updatedAt}>{formatTimestamp(updatedAt)}</time>
+        <time dateTime={updatedAt}>{dateTime(new Date(updatedAt))}</time>
       </dd>
     </dl>
   );

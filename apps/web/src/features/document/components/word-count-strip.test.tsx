@@ -1,5 +1,6 @@
 import { describe, it, expect, afterEach } from 'vitest';
-import { screen } from '@testing-library/react';
+import { act, screen } from '@testing-library/react';
+import { i18n } from '@web/shared/lib/i18n';
 import { WordCountStrip } from '@web/features/document/components/word-count-strip';
 import {
   currentDocumentAtom,
@@ -34,6 +35,18 @@ describe('WordCountStrip', () => {
     expect(await screen.findByText('total')).toHaveTextContent('0 total');
     expect(screen.getByText('document')).toHaveTextContent('0 document');
     expect(screen.getByText('today')).toHaveTextContent('0 today');
+  });
+
+  it('follows the interface language, not the browser, for numbers', async () => {
+    renderWithProviders(<WordCountStrip />, {
+      store: storeWithOpenDocument(12345),
+    });
+    const count = await screen.findByText('document');
+    expect(count).toHaveTextContent('12,345');
+
+    await act(() => i18n.changeLanguage('es-ES'));
+
+    expect(count).toHaveTextContent('12.345');
   });
 
   it('counts the open document live', async () => {

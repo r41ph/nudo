@@ -32,12 +32,9 @@ import {
 } from '@ui/components/editor/plugins/discussion-kit';
 import { suggestionPlugin } from '@ui/components/editor/plugins/suggestion-kit';
 
-import {
-  type TComment,
-  Comment,
-  CommentCreateForm,
-  formatCommentDate,
-} from './comment';
+import { useFormatters } from '@ui/hooks/use-formatters';
+
+import { type TComment, Comment, CommentCreateForm } from './comment';
 
 export interface ResolvedSuggestion extends TResolvedSuggestion {
   comments: TComment[];
@@ -85,6 +82,7 @@ export function BlockSuggestionCard({
   suggestion: ResolvedSuggestion;
 }) {
   const { api, editor } = useEditorPlugin(SuggestionPlugin);
+  const format = useFormatters();
 
   const userInfo = usePluginOption(discussionPlugin, 'user', suggestion.userId);
 
@@ -129,7 +127,7 @@ export function BlockSuggestionCard({
           </h4>
           <div className="text-muted-foreground/80 text-xs leading-none">
             <span className="mr-1">
-              {formatCommentDate(new Date(suggestion.createdAt))}
+              {format.age(new Date(suggestion.createdAt))}
             </span>
           </div>
         </div>

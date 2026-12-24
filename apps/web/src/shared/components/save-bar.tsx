@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useAtomValue } from 'jotai';
 import { Icon } from '@ui/components/icon/icon';
+import { useFormatters } from '@ui/hooks/use-formatters';
 import {
   saveStatusAtom,
   lastSavedAtom,
@@ -18,6 +19,7 @@ const STATUS_CONFIG = {
 export function SaveBar({ showTimestamp = true }: { showTimestamp?: boolean }) {
   const saveStatus = useAtomValue(saveStatusAtom);
   const lastSaved = useAtomValue(lastSavedAtom);
+  const format = useFormatters();
 
   const [autoHidden, setAutoHidden] = useState(false);
   const [prevStatus, setPrevStatus] = useState(saveStatus);
@@ -49,7 +51,7 @@ export function SaveBar({ showTimestamp = true }: { showTimestamp?: boolean }) {
       )}
       {showTimestamp && lastSaved && (
         <span className="text-sm text-muted-foreground">
-          Last saved: {lastSaved.toLocaleTimeString()}
+          Last saved: {format.time(lastSaved)}
         </span>
       )}
     </div>

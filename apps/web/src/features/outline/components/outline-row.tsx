@@ -3,6 +3,7 @@ import { toast } from 'sonner';
 import { Icon } from '@ui/components/icon/icon';
 import { Button } from '@ui/components/ui/button';
 import { Input } from '@ui/components/ui/input';
+import { useFormatters } from '@ui/hooks/use-formatters';
 import { cn } from '@ui/lib/utils';
 import { NodeStatusControl } from '@web/features/outline/components/status-control';
 import { DeleteNodeDialog } from '@web/features/outline/components/delete-node-dialog';
@@ -108,6 +109,7 @@ export const OutlineRow = memo(function OutlineRow({
   onToggle,
 }: OutlineRowProps) {
   const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const format = useFormatters();
 
   const rename = useInlineRename(title, (value, { viaBlur }) => {
     onRename(id, value);
@@ -256,7 +258,7 @@ export const OutlineRow = memo(function OutlineRow({
 
       <div className={cn('shrink-0 items-center gap-1.5', REVEAL)}>
         <span className="text-[11.5px] tabular-nums text-muted-foreground">
-          {wordCount.toLocaleString()}
+          {format.number(wordCount)}
         </span>
         {/* On every row, not just folders as the handoff has it — a document's
             own status is what a writer tracks most. */}

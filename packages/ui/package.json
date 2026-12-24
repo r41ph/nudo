@@ -63,7 +63,6 @@
     "@udecode/cn": "^52.3.4",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
-    "date-fns": "^4.4.0",
     "i18next": "^27.2.16",
     "jotai": "^2.16.2",
     "lodash.debounce": "^4.0.8",

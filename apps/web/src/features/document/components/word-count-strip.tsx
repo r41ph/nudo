@@ -1,4 +1,5 @@
 import { useAtomValue } from 'jotai';
+import { useFormatters } from '@ui/hooks/use-formatters';
 import { useWordCount } from '@web/features/document/hooks/document.hooks';
 import { useDailyWordDelta } from '@web/features/document/hooks/use-daily-word-delta';
 import {
@@ -7,9 +8,11 @@ import {
 } from '@web/features/document/state/document.store';
 
 function Count({ value, label }: { value: number; label: string }) {
+  const format = useFormatters();
+
   return (
     <span className="whitespace-nowrap">
-      <span className="font-semibold text-prose">{value.toLocaleString()}</span>{' '}
+      <span className="font-semibold text-prose">{format.number(value)}</span>{' '}
       {label}
     </span>
   );

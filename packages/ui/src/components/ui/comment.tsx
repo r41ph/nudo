@@ -7,12 +7,6 @@ import type { CreatePlateEditorOptions } from 'platejs/react';
 import { getCommentKey, getDraftCommentKey } from '@platejs/comment';
 import { CommentPlugin, useCommentId } from '@platejs/comment/react';
 import {
-  differenceInDays,
-  differenceInHours,
-  differenceInMinutes,
-  format,
-} from 'date-fns';
-import {
   ArrowUpIcon,
   CheckIcon,
   MoreHorizontalIcon,
@@ -38,6 +32,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@ui/components/ui/dropdown-menu';
+import { useFormatters } from '@ui/hooks/use-formatters';
 import { cn } from '@ui/lib/utils';
 import { BasicMarksKit } from '@ui/components/editor/plugins/basic-marks-kit';
 import {
@@ -78,6 +73,7 @@ export function Comment(props: {
   } = props;
 
   const editor = useEditorRef();
+  const format = useFormatters();
   const userInfo = usePluginOption(discussionPlugin, 'user', comment.userId);
   const currentUserId = usePluginOption(discussionPlugin, 'currentUserId');
 
@@ -203,7 +199,7 @@ export function Comment(props: {
 
         <div className="text-muted-foreground/80 text-xs leading-none">
           <span className="mr-1">
-            {formatCommentDate(new Date(comment.createdAt))}
+            {format.age(new Date(comment.createdAt))}
           </span>
           {comment.isEdited && <span>(edited)</span>}
         </div>
@@ -625,22 +621,3 @@ export function CommentCreateForm({
     </div>
   );
 }
-
-export const formatCommentDate = (date: Date) => {
-  const now = new Date();
-  const diffMinutes = differenceInMinutes(now, date);
-  const diffHours = differenceInHours(now, date);
-  const diffDays = differenceInDays(now, date);
-
-  if (diffMinutes < 60) {
-    return `${diffMinutes}m`;
-  }
-  if (diffHours < 24) {
-    return `${diffHours}h`;
-  }
-  if (diffDays < 2) {
-    return `${diffDays}d`;
-  }
-
-  return format(date, 'MM/dd/yyyy');
-};

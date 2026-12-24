@@ -51,16 +51,16 @@ Rules for every strings task (4–7):
 ### Task 3: Dates and numbers
 
 **Acceptance criteria:**
-- [ ] Unit tests first, covering: an `en-US` browser with `en-GB` keeps US dates; an `es-MX` browser with `es-ES` uses Mexican formats; a `fr` browser with `en-GB` uses British ones; `1234` and `12345` in `es-ES`.
-- [ ] Helpers for number, time, date-time and short relative time, all on `Intl`.
-- [ ] They replace the `toLocale*String()` calls in `word-count-strip`, `outline-row`, `save-bar` and `document-inspector`.
-- [ ] `formatCommentDate` keeps its cut-offs (60 minutes, 24 hours, 2 days) and uses the helpers.
-- [ ] `date-fns` is removed from `packages/ui` if nothing else uses it.
+- [x] Unit tests first, covering: an `en-US` browser with `en-GB` keeps US dates; an `es-MX` browser with `es-ES` uses Mexican formats; a `fr` browser with `en-GB` uses British ones, and so does a bare `en`, which names no region; `1234` and `12345` in `es-ES`.
+- [x] Helpers for number, time, date-time and short relative time, all on `Intl`.
+- [x] They replace the `toLocale*String()` calls in `word-count-strip`, `outline-row`, `save-bar` and `document-inspector`.
+- [x] Comment and suggestion dates keep their cut-offs (60 minutes, 24 hours, 2 days) and use the helpers, which replace `formatCommentDate`.
+- [x] `date-fns` is removed from `packages/ui`.
 
 **Verification:**
-- [ ] `pnpm test:web format word-count outline-row save-bar document-inspector`
+- [x] `pnpm test:web format word-count outline-row save-bar document-inspector`
 
-**Files:** a new `packages/ui/src/lib/format.ts` (used by both packages), its test in `apps/web`, the four components, `packages/ui/src/components/ui/comment.tsx`, `packages/ui/package.json`
+**Files:** new `packages/ui/src/lib/format.ts` and `packages/ui/src/hooks/use-formatters.ts` (used by both packages), a test in `apps/web`, the four components, `comment.tsx`, `block-suggestion.tsx`, `packages/ui/package.json`
 **Scope:** M
 
 ### Task 4: Strings — shell, projects, home
