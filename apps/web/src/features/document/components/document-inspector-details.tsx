@@ -36,6 +36,7 @@ export function DocumentInspectorDetails({
   save: DocumentDetailsSave;
 }) {
   const suggestions = usePovSuggestions();
+  const statusLabel = save.status ? STATUS_LABELS[save.status] : 'No status';
   const id = useId();
   const ids = {
     title: `${id}-title`,
@@ -73,11 +74,7 @@ export function DocumentInspectorDetails({
           <DropdownMenuTrigger asChild>
             <Button
               variant="outline"
-              aria-label={
-                save.status
-                  ? `Status: ${STATUS_LABELS[save.status]}`
-                  : 'Set status'
-              }
+              aria-label={`Status: ${statusLabel}`}
               className={`h-9 w-full justify-start gap-2.5 px-3 font-normal hover:cursor-pointer ${CONTROL}`}
             >
               {save.status ? (
@@ -86,7 +83,7 @@ export function DocumentInspectorDetails({
                 <EmptyStatusDot />
               )}
               <span className={save.status ? '' : 'text-muted-foreground'}>
-                {save.status ? STATUS_LABELS[save.status] : 'No status'}
+                {statusLabel}
               </span>
               <Icon
                 name="chevronDown"

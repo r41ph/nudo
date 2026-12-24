@@ -55,7 +55,10 @@ export function ProjectHeaderView({
             </Button>
           </div>
         ) : isLoading ? (
-          <Skeleton aria-label="Loading project" className="mt-1 h-6 w-40" />
+          <div role="status">
+            <Skeleton className="mt-1 h-6 w-40" />
+            <span className="sr-only">Loading project</span>
+          </div>
         ) : (
           <h2 className="mt-1 font-newsreader text-xl font-semibold leading-tight text-foreground">
             {title}

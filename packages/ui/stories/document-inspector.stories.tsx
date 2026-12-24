@@ -107,7 +107,6 @@ export const Document: Story = {};
 
 export const EmptyFields: Story = {
   args: { details: { ...DOC, status: null, summary: '', pov: '' } },
-  parameters: knownViolations('label-content-name-mismatch'),
 };
 
 export const Folder: Story = {

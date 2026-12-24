@@ -115,12 +115,13 @@ function cardNames(cell: HTMLElement) {
   return within(cell)
     .queryAllByRole('button')
     .filter((b) => b.getAttribute('aria-roledescription') === 'sortable')
-    .map((b) => b.getAttribute('aria-labelledby'))
-    .map((id) => document.getElementById(id!)?.textContent);
+    .map((b) => b.firstElementChild?.textContent);
 }
 
 async function pickUp(user: ReturnType<typeof userEvent.setup>, name: string) {
-  const card = await screen.findByRole('button', { name });
+  const card = await screen.findByRole('button', {
+    name: new RegExp(`^${name}`),
+  });
   card.focus();
   await user.keyboard('[Space]');
   return card;
@@ -169,7 +170,7 @@ describe('PlotBoard — dragging cards with the keyboard', () => {
     await waitFor(() =>
       expect(
         within(cellOf('Main plot', 1)).getByRole('button', {
-          name: "The keeper's logbook",
+          name: /^The keeper's logbook/,
         })
       ).toHaveFocus()
     );
@@ -249,7 +250,7 @@ describe('PlotBoard — dragging cards with the keyboard', () => {
     renderBoard();
 
     (
-      await screen.findByRole('button', { name: "The keeper's logbook" })
+      await screen.findByRole('button', { name: /^The keeper's logbook/ })
     ).focus();
     await user.keyboard('{Enter}');
 
@@ -431,7 +432,7 @@ describe('PlotBoard — view-only', () => {
     renderBoard();
 
     const card = await screen.findByRole('button', {
-      name: "The keeper's logbook",
+      name: /^The keeper's logbook/,
     });
     expect(card).not.toHaveAttribute('aria-roledescription');
     expect(screen.queryByRole('button', { name: /^Drag / })).toBeNull();

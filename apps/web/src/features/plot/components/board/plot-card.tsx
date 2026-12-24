@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { Button } from '@ui/components/ui/button';
@@ -26,8 +26,6 @@ interface PlotCardProps {
   focusNonce?: number;
 }
 
-// Named and described by id: a heading inside a button is invalid, and
-// button content is flattened into one long name otherwise.
 export function PlotCard({
   card,
   cell,
@@ -38,8 +36,6 @@ export function PlotCard({
   focusNonce,
 }: PlotCardProps) {
   const ref = useRef<HTMLButtonElement | null>(null);
-  const titleId = useId();
-  const descriptionId = useId();
   const data: PlotDragData = { type: 'card', cell };
   const folding = useIsFolding();
   const {
@@ -57,12 +53,6 @@ export function PlotCard({
       droppable: !editable || folding || !acceptsDrop(dragType, 'card'),
     },
   });
-  const describedBy = [
-    card.description && descriptionId,
-    editable && attributes['aria-describedby'],
-  ]
-    .filter(Boolean)
-    .join(' ');
 
   // Also runs on mount, so a card that moved cells takes focus in its new one.
   useEffect(() => {
@@ -78,8 +68,6 @@ export function PlotCard({
       variant="outline"
       data-card-id={card.id}
       {...(editable ? { ...attributes, ...listeners } : {})}
-      aria-labelledby={titleId}
-      aria-describedby={describedBy || undefined}
       onClick={onOpen}
       // Space picks the card up; without this its keyup would also click it.
       onKeyUp={(event) => {
@@ -91,12 +79,7 @@ export function PlotCard({
         isDragging && 'opacity-40'
       )}
     >
-      <PlotCardFace
-        card={card}
-        color={color}
-        titleId={titleId}
-        descriptionId={descriptionId}
-      />
+      <PlotCardFace card={card} color={color} />
     </Button>
   );
 }
@@ -104,18 +87,13 @@ export function PlotCard({
 export function PlotCardFace({
   card,
   color,
-  titleId,
-  descriptionId,
 }: {
   card: PlotCardData;
   color: PlotlineColor;
-  titleId?: string;
-  descriptionId?: string;
 }) {
   return (
     <>
       <span
-        id={titleId}
         className={cn(
           'font-newsreader text-[15px] leading-snug font-medium text-foreground',
           !card.title && 'text-muted-foreground italic'
@@ -123,6 +101,7 @@ export function PlotCardFace({
       >
         {card.title || 'Untitled card'}
       </span>
+      {/* Not rendered, but keeps the words apart in the button's name. */}{' '}
       <span
         aria-hidden
         className={cn(
@@ -131,10 +110,7 @@ export function PlotCardFace({
         )}
       />
       {card.description && (
-        <span
-          id={descriptionId}
-          className="mt-2 line-clamp-3 text-xs leading-relaxed text-muted-foreground"
-        >
+        <span className="mt-2 line-clamp-3 text-xs leading-relaxed text-muted-foreground">
           {card.description}
         </span>
       )}

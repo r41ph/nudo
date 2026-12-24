@@ -69,13 +69,11 @@ export function PlotSidebarPanel() {
 
   if (isPending) {
     return (
-      <div
-        aria-label="Loading plotlines and beats"
-        className="flex flex-col gap-2 px-2.5"
-      >
+      <div role="status" className="flex flex-col gap-2 px-2.5">
         {Array.from({ length: 6 }, (_, i) => (
           <Skeleton key={i} className="h-6.5 w-full" />
         ))}
+        <span className="sr-only">Loading plotlines and beats</span>
       </div>
     );
   }

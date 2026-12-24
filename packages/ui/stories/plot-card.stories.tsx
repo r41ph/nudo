@@ -47,12 +47,9 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  parameters: knownViolations('label-content-name-mismatch'),
-};
+export const Default: Story = {};
 
 export const Untitled: Story = {
-  parameters: knownViolations('label-content-name-mismatch'),
   args: {
     card: {
       id: 'c2',
@@ -78,7 +75,6 @@ export const TitleOnly: Story = {
 };
 
 export const Long: Story = {
-  parameters: knownViolations('label-content-name-mismatch'),
   args: {
     card: {
       id: 'c4',
@@ -95,9 +91,9 @@ export const Long: Story = {
 
 // The faded ghost left in the cell while the card is picked up.
 export const Dragging: Story = {
-  parameters: knownViolations('color-contrast', 'label-content-name-mismatch'),
+  parameters: knownViolations('color-contrast'),
   play: async ({ canvas, userEvent }) => {
-    canvas.getByRole('button', { name: 'Mara cases the vault' }).focus();
+    canvas.getByRole('button', { name: /^Mara cases the vault/ }).focus();
     await userEvent.keyboard('[Space]');
   },
 };

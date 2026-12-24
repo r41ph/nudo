@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { BeatHeader } from '@web/features/plot/components/board/beat-header';
 import { PLOT_BEAT_COLUMN_WIDTH } from '@web/features/plot/constants/plot.constants';
 import { knownViolations } from './helpers/known-violations';
-import { pickMenuItem } from './helpers/menu';
+import { pickMenuItem, openMenuException } from './helpers/menu';
 
 const noop = () => {};
 
@@ -59,13 +59,13 @@ export const ViewOnly: Story = {
 
 export const MenuOpen: Story = {
   args: { isLast: true },
-  parameters: knownViolations('aria-hidden-focus'),
+  parameters: openMenuException,
   play: openMenu,
 };
 
 export const MenuOpenWithCards: Story = {
   args: { hasCards: true },
-  parameters: knownViolations('aria-hidden-focus'),
+  parameters: openMenuException,
   play: openMenu,
 };
 

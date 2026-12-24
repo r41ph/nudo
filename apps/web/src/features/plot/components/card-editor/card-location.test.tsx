@@ -20,7 +20,7 @@ const [LOGBOOK, , STORM] = MOCK_PLOT_CARDS;
 
 async function openLogbook(user: ReturnType<typeof userEvent.setup>) {
   const card = await screen.findByRole('button', {
-    name: "The keeper's logbook",
+    name: /^The keeper's logbook/,
   });
   await user.click(card);
   return screen.findByRole('dialog', { name: 'Edit card' });
@@ -92,7 +92,7 @@ describe('CardLocation', () => {
 
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     const moved = within(cellOf('Main plot', 1)).getByRole('button', {
-      name: "The keeper's logbook",
+      name: /^The keeper's logbook/,
     });
     await waitFor(() => expect(moved).toHaveFocus());
   });

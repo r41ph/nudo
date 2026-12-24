@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { RowMenu } from '@web/features/outline/components/row-menu';
-import { knownViolations } from './helpers/known-violations';
+import { openMenuException } from './helpers/menu';
 
 const noop = () => {};
 
@@ -47,7 +47,7 @@ export const WithStatusSet: Story = {
 };
 
 export const MenuOpen: Story = {
-  parameters: knownViolations('aria-hidden-focus'),
+  parameters: openMenuException,
   args: { title: 'Chapter One' },
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(

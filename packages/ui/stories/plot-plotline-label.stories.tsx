@@ -7,7 +7,11 @@ import {
   PLOT_LABEL_COLUMN_WIDTH,
 } from '@web/features/plot/constants/plot.constants';
 import { knownViolations } from './helpers/known-violations';
-import { pickMenuItem } from './helpers/menu';
+import {
+  pickMenuItem,
+  openMenuException,
+  RADIX_HIDDEN_PAGE_RULE,
+} from './helpers/menu';
 
 const noop = () => {};
 
@@ -97,18 +101,27 @@ export const ViewOnly: Story = {
 
 export const MenuOpen: Story = {
   args: { isFirst: true },
-  parameters: knownViolations('aria-hidden-focus'),
+  parameters: openMenuException,
   play: openMenu,
 };
 
 export const MenuOpenWithCards: Story = {
   args: { cardCount: 3 },
-  parameters: knownViolations('aria-hidden-focus'),
+  parameters: openMenuException,
   play: openMenu,
 };
 
 export const ColourMenuOpen: Story = {
-  parameters: knownViolations('aria-hidden-focus', 'color-contrast'),
+  parameters: {
+    a11y: {
+      config: {
+        rules: [
+          RADIX_HIDDEN_PAGE_RULE,
+          ...knownViolations('color-contrast').a11y.config.rules,
+        ],
+      },
+    },
+  },
   play: async (context) => {
     await openMenu(context);
     // The menu portals to <body>, outside the canvas.

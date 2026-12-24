@@ -1,6 +1,7 @@
 # Spec: Accessibility Remediation
 
-> Status: In progress (Task 1: PR #82 — https://github.com/r41ph/nudo/pull/82)
+> Status: In progress (Task 1: PR #82 — https://github.com/r41ph/nudo/pull/82;
+> Task 2: PR #83 — https://github.com/r41ph/nudo/pull/83)
 > Depends on: `docs/specs/quality-constraints-accessibility.md` (merged first)
 
 ## Objective
@@ -83,7 +84,8 @@ finding-by-finding contents, by gate, are in
 ## Success criteria
 
 - [ ] `eslint-suppressions.json` is gone and `pnpm lint` passes.
-- [ ] No story overrides `a11y.config.rules`, and `pnpm test:storybook`
+- [ ] No story overrides `a11y.config.rules` beyond the rule's recorded
+      exceptions, and `pnpm test:storybook`
       passes.
 - [ ] `KNOWN_VIOLATIONS` is gone; `pnpm test:e2e a11y` expects no
       violations and passes.
