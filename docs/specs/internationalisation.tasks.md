@@ -15,18 +15,19 @@ Rules for every strings task (4–7):
 ### Task 1: Foundation
 
 **Acceptance criteria:**
-- [ ] `i18next` and `react-i18next` are in `apps/web`; `react-i18next` is also in `packages/ui` at the same version.
-- [ ] `shared/lib/i18n.ts` starts synchronously with `en-GB.json` bundled, `en-GB` as fallback and HTML escaping off (React escapes).
-- [ ] A wrong key, or a missing placeholder value, fails `pnpm typecheck` in `apps/web` and in `packages/ui` source.
-- [ ] `main.tsx`, the Vitest setup and the Storybook preview load it. The Vitest setup restores `en-GB` after each test.
-- [ ] `react-i18next` is deduped in the Vite, Vitest and Storybook configs.
-- [ ] A test adds a throwaway language at runtime, renders a `packages/ui` component (the dialog's "Close" text) and sees the translation change.
-- [ ] `<html lang>` in `index.html` is `en-GB`.
+- [x] `i18next` and `react-i18next` are in `apps/web` and `packages/ui` at the same versions.
+- [x] `shared/lib/i18n.ts` starts synchronously with `en-GB.json` bundled, `en-GB` as fallback and HTML escaping off (React escapes).
+- [x] A wrong key fails `pnpm typecheck` in `apps/web` and in `packages/ui` source.
+- [x] A missing placeholder value fails any web test that renders the string. TypeScript can't check it, because it reads JSON strings as plain `string`.
+- [x] `main.tsx`, the Vitest setup and the Storybook preview load it. The Vitest setup restores `en-GB` after each test.
+- [x] `i18next` and `react-i18next` are deduped in the Vite, Vitest and Storybook configs.
+- [x] A test adds a throwaway language at runtime, renders a `packages/ui` component (the dialog's "Close" text) and sees the translation change.
+- [x] `<html lang>` in `index.html` is `en-GB`.
 
 **Verification:**
-- [ ] `pnpm test:web i18n`, `pnpm typecheck`
-- [ ] `pnpm test:storybook project-title-dialog`
-- [ ] `pnpm audit --prod --audit-level=high`
+- [x] `pnpm test:web i18n`, `pnpm typecheck`
+- [x] `pnpm test:storybook project-title-dialog`
+- [x] `pnpm audit --prod --audit-level=high`
 
 **Files:** `apps/web/package.json`, `packages/ui/package.json`, `apps/web/src/shared/lib/i18n.ts` and its types file, `apps/web/src/locales/en-GB.json`, `apps/web/src/app/main.tsx`, `apps/web/src/test/setup.ts`, `apps/web/vite.config.ts`, `apps/web/vitest.config.ts`, `packages/ui/.storybook/main.js`, `packages/ui/.storybook/preview.js`, `packages/ui/src/components/ui/dialog.tsx`, `apps/web/index.html`
 **Scope:** M

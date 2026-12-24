@@ -9,6 +9,7 @@ export default defineConfig({
       '@web': path.resolve(__dirname, './src'),
       '@ui': path.resolve(__dirname, '../../packages/ui/src'),
     },
+    dedupe: ['i18next', 'react-i18next'],
   },
   test: {
     environment: 'jsdom',
