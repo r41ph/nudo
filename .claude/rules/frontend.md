@@ -16,6 +16,24 @@ Features are self-contained. Never import from another feature's internals.
 UI meets WCAG 2.2 AA. The boundaries, gates and baseline are in
 [`accessibility.md`](accessibility.md).
 
+## Text and translations
+
+All interface text lives in `apps/web/src/locales/en-GB.json`, including the
+text of `packages/ui`. Lint reports literal text in JSX and in `aria-label`,
+`title`, `placeholder` and `alt`. It misses toasts, constants, other props, JSX
+passed as a prop, attributes on `<a>` and `<svg>`, and `packages/ui`, so check
+those yourself.
+
+- Components call `useTranslation()`. Pure functions take `t` as an argument.
+  Other code calls `i18n.t` when it runs, never at module level, or the text
+  stays in the first language.
+- One key per whole sentence, with placeholders. Never join translated pieces.
+  - Bad: `t('delete') + ' ' + name`
+  - Good: `t('document.deleteNamed', { name })`
+- Plurals go through `count` and `_one` / `_other` keys, not a ternary.
+- Constants hold the key, typed with `ParseKeys`, and the component translates it.
+- Dates and numbers go through `useFormatters()`.
+
 ## Library APIs
 
 Before writing or changing code that uses a third-party library's API, look it up in context7 for the version `apps/web/package.json` installs. APIs change between versions, and training data is often out of date or for another version.

@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import {
   applyCardMove,
   cellKey,
-  countLabel,
   groupCardsByCell,
   moveId,
   nextPlotlineColor,
@@ -16,6 +15,7 @@ import type {
   PlotCell,
   PlotView,
 } from '@web/features/plot/plot.types';
+import { i18n } from '@web/shared/lib/i18n';
 
 describe('nextPlotlineColor', () => {
   it('starts with the first key on an empty board', () => {
@@ -32,16 +32,6 @@ describe('nextPlotlineColor', () => {
 
   it('keeps cycling evenly past the first round', () => {
     expect(nextPlotlineColor([...PLOTLINE_COLORS, 'color1'])).toBe('color2');
-  });
-});
-
-describe('countLabel', () => {
-  it.each([
-    [0, '0 cards'],
-    [1, '1 card'],
-    [2, '2 cards'],
-  ])('labels %i as "%s"', (count, label) => {
-    expect(countLabel(count, 'card')).toBe(label);
   });
 });
 
@@ -243,19 +233,35 @@ describe('plotCounterLabel', () => {
 
   it('reads as plain totals when nothing is hidden', () => {
     expect(
-      plotCounterLabel(plot, { hiddenPlotlineIds: [], hiddenBeatIds: [] })
+      plotCounterLabel(i18n.t, plot, {
+        hiddenPlotlineIds: [],
+        hiddenBeatIds: [],
+      })
     ).toBe('2 plotlines · 1 beat · 2 cards');
+  });
+
+  it('uses the plural for zero', () => {
+    expect(
+      plotCounterLabel(
+        i18n.t,
+        { plotlines: [], beats: [], cards: [] },
+        { hiddenPlotlineIds: [], hiddenBeatIds: [] }
+      )
+    ).toBe('0 plotlines · 0 beats · 0 cards');
   });
 
   it('shows visible of total once something is hidden', () => {
     expect(
-      plotCounterLabel(plot, { hiddenPlotlineIds: ['p2'], hiddenBeatIds: [] })
+      plotCounterLabel(i18n.t, plot, {
+        hiddenPlotlineIds: ['p2'],
+        hiddenBeatIds: [],
+      })
     ).toBe('1 of 2 plotlines · 1 of 1 beat · 1 card');
   });
 
   it('counts only ids that are in the plot as hidden', () => {
     expect(
-      plotCounterLabel(plot, {
+      plotCounterLabel(i18n.t, plot, {
         hiddenPlotlineIds: ['gone'],
         hiddenBeatIds: [],
       })

@@ -184,7 +184,7 @@ Keep all code for a feature inside its own directory. If two features need to sh
 
 ### UI components
 
-`packages/ui/src/components/ui/` contains shadcn/ui components. **Do not edit these files** — they are managed by shadcn and will be overwritten on updates.
+`packages/ui/src/components/ui/` contains components based on shadcn/ui and Plate. They have local changes, such as translated text, so don't overwrite an existing file when adding a component.
 
 - Always prefer a component from `@ui/components/ui/` over a raw HTML element
 - Never use `<button>`, `<input>`, or `<label>` directly when a component exists

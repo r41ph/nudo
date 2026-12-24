@@ -84,7 +84,7 @@ describe('auth rate limits', () => {
       const res = await exhaust(lowLimitApp(), path);
 
       expect(res.status).toBe(429);
-      expect(res.body).toEqual({ error: expect.any(String) });
+      expect(res.body).toEqual({ error: 'rate_limited' });
     }
   );
 
@@ -126,7 +126,7 @@ describe('body limits and malformed input', () => {
       .send({ email: OVERSIZED, password: 'x' });
 
     expect(res.status).toBe(413);
-    expect(res.body).toEqual({ error: expect.any(String) });
+    expect(res.body).toEqual({ error: 'body_too_large' });
     expect(res.text).not.toMatch(STACK_FRAME);
   });
 
@@ -145,7 +145,7 @@ describe('body limits and malformed input', () => {
       .send('{"email":');
 
     expect(res.status).toBe(400);
-    expect(res.body).toEqual({ error: expect.any(String) });
+    expect(res.body).toEqual({ error: 'malformed_json' });
     expect(res.text).not.toMatch(STACK_FRAME);
   });
 });

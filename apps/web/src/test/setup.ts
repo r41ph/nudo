@@ -4,11 +4,19 @@ import { toast } from 'sonner';
 import { afterAll, afterEach, beforeAll, beforeEach, vi } from 'vitest';
 import { server } from '@web/test/mocks/server';
 import { installMatchMedia } from '@web/test/media';
+import { DEFAULT_LOCALE, i18n } from '@web/shared/lib/i18n';
+
+// Typed keys can't catch a missing value: TypeScript reads JSON strings as
+// plain `string`, so it never sees their placeholders.
+i18n.options.missingInterpolationHandler = (text: string, match: string[]) => {
+  throw new Error(`No value for ${match[0]} in "${text}"`);
+};
 
 beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
-afterEach(() => {
+afterEach(async () => {
   server.resetHandlers();
   cleanup();
+  await i18n.changeLanguage(DEFAULT_LOCALE);
   // sonner's toast store is module-global and (from 2.0.8) replays active
   // toasts to every newly mounted Toaster, so one test's toast would appear in
   // the next.

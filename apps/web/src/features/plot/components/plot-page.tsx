@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Button } from '@ui/components/ui/button';
 import { Skeleton } from '@ui/components/ui/skeleton';
 import { PlotBoard } from '@web/features/plot/components/board/plot-board';
@@ -16,6 +17,7 @@ export function PlotPage() {
 }
 
 function PlotPageContent() {
+  const { t } = useTranslation();
   const projectId = useProjectId()!;
   const { data: plot, isPending, isError, refetch } = usePlot(projectId);
   const { startPlot } = usePlotMutations(projectId);
@@ -26,7 +28,7 @@ function PlotPageContent() {
       <div role="status" className="flex-1 space-y-4 px-10 py-8">
         <Skeleton className="h-8 w-24" />
         <Skeleton className="h-64 w-full" />
-        <span className="sr-only">Loading plot</span>
+        <span className="sr-only">{t('plot.loading')}</span>
       </div>
     );
   }
@@ -40,9 +42,9 @@ function PlotPageContent() {
         role="alert"
         className="flex flex-1 flex-col items-center justify-center gap-4 py-16"
       >
-        <p className="text-destructive">Couldn&apos;t load your plot.</p>
+        <p className="text-destructive">{t('plot.loadError')}</p>
         <Button variant="outline" onClick={() => refetch()}>
-          Retry
+          {t('common.retry')}
         </Button>
       </div>
     );

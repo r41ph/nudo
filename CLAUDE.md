@@ -134,7 +134,6 @@ Before writing or changing code that uses a library's API, look it up in context
 
 - Use `@ui/components/ui/*` components first
 - To add a missing component: `npx shadcn@latest add <component>` (targets `packages/ui/components.json`)
-- **Do not modify** `packages/ui/src/components/ui/` — these are shadcn-managed
 - Never use raw `<button>`, `<input>`, or `<label>` when a UI component exists
 
 ## Testing

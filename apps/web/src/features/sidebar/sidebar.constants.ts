@@ -1,3 +1,4 @@
+import type { ParseKeys } from 'i18next';
 import type { IconName } from '@ui/components/icon/icon';
 
 export const SIDEBAR_WIDTH = '295px';
@@ -15,11 +16,11 @@ export const SIDEBAR_MENU_SURFACE =
 
 // Characters isn't wired yet; it's shown so the rail reads as complete.
 export const SIDEBAR_TOOLS = [
-  { label: 'Story', tool: 'story', icon: 'fileText' },
-  { label: 'Characters', tool: null, icon: 'users' },
-  { label: 'Plot', tool: 'plot', icon: 'squareChartGantt' },
+  { labelKey: 'views.story', tool: 'story', icon: 'fileText' },
+  { labelKey: 'views.characters', tool: null, icon: 'users' },
+  { labelKey: 'views.plot', tool: 'plot', icon: 'squareChartGantt' },
 ] as const satisfies ReadonlyArray<{
-  label: string;
+  labelKey: ParseKeys;
   tool: 'story' | 'plot' | null;
   icon: IconName;
 }>;

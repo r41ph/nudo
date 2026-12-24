@@ -6,6 +6,7 @@ import {
   PLOTLINE_COLOR_LABELS,
   PLOT_LABEL_COLUMN_WIDTH,
 } from '@web/features/plot/constants/plot.constants';
+import { i18n } from '@web/shared/lib/i18n';
 import { knownViolations } from './helpers/known-violations';
 import {
   pickMenuItem,
@@ -74,7 +75,7 @@ export const EachColour: Story = {
             {...args}
             plotline={{
               id: color,
-              name: PLOTLINE_COLOR_LABELS[color],
+              name: i18n.t(PLOTLINE_COLOR_LABELS[color]),
               color,
               position: index,
             }}

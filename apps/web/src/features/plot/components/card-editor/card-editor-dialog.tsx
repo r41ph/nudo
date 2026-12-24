@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@ui/components/ui/button';
 import {
   Dialog,
@@ -62,6 +63,7 @@ export function CardEditorDialog({
   onDelete,
   onCloseAutoFocus,
 }: CardEditorDialogProps) {
+  const { t } = useTranslation();
   const initialTitle = card?.title ?? '';
   const initialDescription = card?.description ?? '';
   const [title, setTitle] = useState(initialTitle);
@@ -126,7 +128,7 @@ export function CardEditorDialog({
     event.preventDefault();
     void run(
       () => onSave({ title: title.trim(), description }, placement),
-      "Couldn't save the card — try again."
+      t('plot.card.saveError')
     );
   };
 
@@ -140,7 +142,7 @@ export function CardEditorDialog({
         onCloseAutoFocus={onCloseAutoFocus}
       >
         <DialogHeader>
-          <DialogTitle>Edit card</DialogTitle>
+          <DialogTitle>{t('plot.card.heading')}</DialogTitle>
           <DialogDescription className="flex items-center gap-2">
             {plotline && (
               <span
@@ -156,7 +158,7 @@ export function CardEditorDialog({
         </DialogHeader>
         <form onSubmit={handleSubmit} noValidate className="grid gap-4">
           <div className="grid gap-2">
-            <Label htmlFor={titleId}>Title</Label>
+            <Label htmlFor={titleId}>{t('plot.card.title')}</Label>
             <Input
               ref={titleRef}
               id={titleId}
@@ -169,7 +171,7 @@ export function CardEditorDialog({
             />
           </div>
           <div className="grid gap-2">
-            <Label htmlFor={descriptionId}>Description (optional)</Label>
+            <Label htmlFor={descriptionId}>{t('plot.card.description')}</Label>
             <Textarea
               id={descriptionId}
               value={description}
@@ -193,23 +195,25 @@ export function CardEditorDialog({
           <DialogFooter>
             {mode === 'discard' && (
               <InlineConfirm
-                message="Discard changes?"
-                keepLabel="Keep editing"
-                confirmLabel="Discard"
+                message={t('plot.card.discardConfirm')}
+                keepLabel={t('plot.card.discardKeep')}
+                confirmLabel={t('plot.card.discard')}
                 onKeep={() => backToEdit('title')}
                 onConfirm={close}
               />
             )}
             {mode === 'delete' && (
               <InlineConfirm
-                message="Delete this card? This can't be undone."
-                keepLabel="Keep"
-                confirmLabel={pending ? 'Deleting…' : 'Delete card'}
+                message={t('plot.card.deleteConfirm')}
+                keepLabel={t('plot.card.deleteKeep')}
+                confirmLabel={
+                  pending
+                    ? t('plot.card.deleting')
+                    : t('plot.card.deleteConfirmButton')
+                }
                 pending={pending}
                 onKeep={() => backToEdit('delete')}
-                onConfirm={() =>
-                  void run(onDelete, "Couldn't delete the card — try again.")
-                }
+                onConfirm={() => void run(onDelete, t('plot.card.deleteError'))}
               />
             )}
             {mode === 'edit' && (
@@ -225,11 +229,11 @@ export function CardEditorDialog({
                       setMode('delete');
                     }}
                   >
-                    Delete
+                    {t('plot.card.delete')}
                   </Button>
                 )}
                 <Button type="button" variant="outline" onClick={requestClose}>
-                  {editable ? 'Cancel' : 'Close'}
+                  {editable ? t('common.cancel') : t('common.close')}
                 </Button>
                 {editable && (
                   <Button
@@ -237,7 +241,7 @@ export function CardEditorDialog({
                     disabled={pending}
                     aria-describedby={error ? errorId : undefined}
                   >
-                    {pending ? 'Saving…' : 'Save'}
+                    {pending ? t('common.saving') : t('common.save')}
                   </Button>
                 )}
               </>

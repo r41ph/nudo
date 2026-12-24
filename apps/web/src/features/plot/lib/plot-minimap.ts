@@ -1,3 +1,5 @@
+import type { TFunction } from 'i18next';
+
 // Board pixels. The region is the grid minus the sticky beat header row and
 // plotline label column: the part that actually scrolls under them.
 export interface MinimapLayout {
@@ -181,19 +183,25 @@ export function visibleRange(
   return first ? { first, last } : null;
 }
 
-function rangeLabel(noun: string, range: Range, total: number) {
+function rangeLabel(
+  t: TFunction,
+  type: 'beat' | 'plotline',
+  range: Range,
+  total: number
+) {
   return range.first === range.last
-    ? `${noun} ${range.first} of ${total}`
-    : `${noun}s ${range.first}–${range.last} of ${total}`;
+    ? t(`plot.minimap.${type}`, { first: range.first, total })
+    : t(`plot.minimap.${type}Range`, { ...range, total });
 }
 
 export function positionLabel(
+  t: TFunction,
   beats: Range,
   beatTotal: number,
   plotlines: Range,
   plotlineTotal: number
 ) {
-  return `${rangeLabel('Beat', beats, beatTotal)} · ${rangeLabel('Plotline', plotlines, plotlineTotal)}`;
+  return `${rangeLabel(t, 'beat', beats, beatTotal)} · ${rangeLabel(t, 'plotline', plotlines, plotlineTotal)}`;
 }
 
 export interface MinimapKey {

@@ -14,6 +14,7 @@ import {
   BODY_SIZE_LIMIT,
   type AuthRateLimit,
 } from './constants/auth.constants.js';
+import { API_ERROR } from './constants/errors.constants.js';
 import { TRUST_PROXY_HOPS } from './constants/server.constants.js';
 
 export interface CreateAppOptions {
@@ -27,7 +28,7 @@ function authLimiter(limit: number) {
     limit,
     standardHeaders: 'draft-8',
     legacyHeaders: false,
-    message: { error: 'Too many requests, please try again later' },
+    message: { error: API_ERROR.RATE_LIMITED },
   });
 }
 
@@ -39,15 +40,15 @@ const errorHandler: ErrorRequestHandler = (err, _req, res, next) => {
   }
   const type = (err as { type?: unknown }).type;
   if (type === 'entity.parse.failed') {
-    res.status(400).json({ error: 'Malformed JSON body' });
+    res.status(400).json({ error: API_ERROR.MALFORMED_JSON });
     return;
   }
   if (type === 'entity.too.large') {
-    res.status(413).json({ error: 'Request body too large' });
+    res.status(413).json({ error: API_ERROR.BODY_TOO_LARGE });
     return;
   }
   console.error('Unhandled error:', err);
-  res.status(500).json({ error: 'Internal server error' });
+  res.status(500).json({ error: API_ERROR.INTERNAL_ERROR });
 };
 
 // No port binding here so integration tests can mount it with supertest.

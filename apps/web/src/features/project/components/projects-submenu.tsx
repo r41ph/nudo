@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { Icon } from '@ui/components/icon/icon';
 import {
@@ -42,6 +43,7 @@ export function ProjectsSubmenuView({
   onAction,
   itemClassName = '',
 }: ProjectsSubmenuViewProps) {
+  const { t } = useTranslation();
   const active = projects?.find((p) => p.id === activeId);
 
   return (
@@ -50,17 +52,17 @@ export function ProjectsSubmenuView({
         className={`${itemClassName} hover:cursor-pointer data-[state=open]:bg-sidebar-accent data-[state=open]:text-foreground`}
       >
         <Icon name="bookOpen" decorative />
-        Projects
+        {t('project.menuLabel')}
       </DropdownMenuSubTrigger>
       <DropdownMenuSubContent className="w-[240px] rounded-xl border-border bg-popover p-1.5">
         {isLoading ? (
           <DropdownMenuItem disabled className={itemClassName}>
-            Loading projects…
+            {t('project.loadingList')}
           </DropdownMenuItem>
         ) : isError ? (
           <>
             <DropdownMenuItem disabled className={itemClassName}>
-              {"Couldn't load projects"}
+              {t('project.listError')}
             </DropdownMenuItem>
             <DropdownMenuItem
               // Keeps the menu open so the list appears in place.
@@ -70,7 +72,7 @@ export function ProjectsSubmenuView({
               }}
               className={`${itemClassName} hover:cursor-pointer`}
             >
-              Retry
+              {t('common.retry')}
             </DropdownMenuItem>
           </>
         ) : (
@@ -99,7 +101,7 @@ export function ProjectsSubmenuView({
               className={`${itemClassName} hover:cursor-pointer`}
             >
               <Icon name="plus" decorative />
-              New project…
+              {t('project.menuNew')}
             </DropdownMenuItem>
             {active && (
               <>
@@ -108,14 +110,18 @@ export function ProjectsSubmenuView({
                   className={`${itemClassName} hover:cursor-pointer`}
                 >
                   <Icon name="pencil" decorative />
-                  <span className="truncate">Rename “{active.title}”…</span>
+                  <span className="truncate">
+                    {t('project.menuRename', { title: active.title })}
+                  </span>
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onSelect={() => onAction('delete')}
                   className={`${itemClassName} hover:cursor-pointer`}
                 >
                   <Icon name="trash" decorative />
-                  <span className="truncate">Delete “{active.title}”…</span>
+                  <span className="truncate">
+                    {t('project.menuDelete', { title: active.title })}
+                  </span>
                 </DropdownMenuItem>
               </>
             )}
@@ -159,6 +165,7 @@ export function ProjectDialogs({
   onClose: () => void;
   onCloseAutoFocus: (event: Event) => void;
 }) {
+  const { t } = useTranslation();
   const { project } = useActiveProject();
   const { createProject, renameProject, deleteProject } = useProjectMutations();
   const { data: documentCount } = useQuery({
@@ -176,7 +183,7 @@ export function ProjectDialogs({
         open={dialog === 'create'}
         onOpenChange={onOpenChange}
         onCloseAutoFocus={onCloseAutoFocus}
-        heading="New project"
+        heading={t('project.newHeading')}
         onSave={(title) => createProject.mutateAsync(title)}
       />
       {project && (
@@ -184,7 +191,7 @@ export function ProjectDialogs({
           open={dialog === 'rename'}
           onOpenChange={onOpenChange}
           onCloseAutoFocus={onCloseAutoFocus}
-          heading="Rename project"
+          heading={t('project.renameHeading')}
           defaultTitle={project.title}
           onSave={(title) =>
             renameProject.mutateAsync({ id: project.id, title })

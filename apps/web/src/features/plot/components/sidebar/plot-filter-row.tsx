@@ -1,5 +1,6 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { PlusIcon } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@ui/components/ui/button';
 import { Checkbox } from '@ui/components/ui/checkbox';
 import { Label } from '@ui/components/ui/label';
@@ -54,6 +55,7 @@ export function PlotFilterRow({
   scrollIntoViewOnMount = false,
   reorder,
 }: PlotFilterRowProps) {
+  const { t } = useTranslation();
   const ref = useRef<HTMLLIElement | null>(null);
   const { isDragging, containerProps, handleProps } = useReorderSortable({
     id: reorder?.id ?? name,
@@ -107,7 +109,7 @@ export function PlotFilterRow({
         <Checkbox
           checked={visible}
           onCheckedChange={onToggle}
-          aria-label={`Show ${name}`}
+          aria-label={t('plot.show', { name })}
           className={CHECKBOX_CLASS}
         />
         <span

@@ -1,4 +1,5 @@
 import { useRef, type RefObject } from 'react';
+import { useTranslation } from 'react-i18next';
 import { cn } from '@ui/lib/utils';
 import {
   PLOTLINE_COLOR_VAR,
@@ -40,6 +41,7 @@ export function PlotMinimap({
   plot,
   dragging,
 }: PlotMinimapProps) {
+  const { t } = useTranslation();
   const editable = usePlotEditable();
   const snapshot = usePlotMinimap(
     containerRef,
@@ -121,8 +123,8 @@ export function PlotMinimap({
           data-testid="plot-minimap-frame"
           tabIndex={0}
           role="group"
-          aria-roledescription="minimap"
-          aria-label="Board position"
+          aria-roledescription={t('plot.minimap.role')}
+          aria-label={t('plot.minimap.label')}
           aria-controls={scrollContainerId}
           onKeyDown={keys.onKeyDown}
           className="absolute top-0 left-0 cursor-grab rounded-[3px] bg-foreground/8 outline-foreground/60 hover:outline-[1.5px] focus-visible:outline-[1.5px] data-dragging:cursor-grabbing data-dragging:outline-[1.5px] dark:bg-foreground/10"

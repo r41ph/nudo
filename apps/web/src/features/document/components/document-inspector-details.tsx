@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Icon } from '@ui/components/icon/icon';
 import { Button } from '@ui/components/ui/button';
 import {
@@ -18,7 +19,7 @@ import type { DocumentDetailsSave } from '@web/features/document/hooks/use-docum
 import { usePovSuggestions } from '@web/features/document/hooks/use-pov-suggestions';
 import {
   EmptyStatusDot,
-  STATUS_LABELS,
+  STATUS_LABEL_KEYS,
   StatusDot,
   StatusMenuItems,
 } from '@web/shared/components/status-menu';
@@ -36,7 +37,10 @@ export function DocumentInspectorDetails({
   save: DocumentDetailsSave;
 }) {
   const suggestions = usePovSuggestions();
-  const statusLabel = save.status ? STATUS_LABELS[save.status] : 'No status';
+  const { t } = useTranslation();
+  const statusLabel = save.status
+    ? t(STATUS_LABEL_KEYS[save.status])
+    : t('status.none');
   const id = useId();
   const ids = {
     title: `${id}-title`,
@@ -49,7 +53,7 @@ export function DocumentInspectorDetails({
     <div className="flex flex-col gap-5">
       <div className={FIELD}>
         <Label htmlFor={ids.title} className={LABEL}>
-          Title
+          {t('inspector.title')}
         </Label>
         <Input
           id={ids.title}
@@ -68,13 +72,13 @@ export function DocumentInspectorDetails({
         {/* A menu trigger can't be the target of <label for>, so the name
             comes from aria-label and this text is only visual. */}
         <span className={LABEL} aria-hidden>
-          Status
+          {t('status.label')}
         </span>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button
               variant="outline"
-              aria-label={`Status: ${statusLabel}`}
+              aria-label={t('status.current', { status: statusLabel })}
               className={`h-9 w-full justify-start gap-2.5 px-3 font-normal hover:cursor-pointer ${CONTROL}`}
             >
               {save.status ? (
@@ -103,12 +107,12 @@ export function DocumentInspectorDetails({
 
       <div className={FIELD}>
         <Label htmlFor={ids.summary} className={LABEL}>
-          Summary
+          {t('inspector.summary')}
         </Label>
         <Textarea
           id={ids.summary}
           value={save.summary}
-          placeholder="What's this about?"
+          placeholder={t('inspector.summaryPlaceholder')}
           onChange={(e) => save.setSummary(e.target.value)}
           className={`min-h-24 leading-5 ${CONTROL}`}
         />
@@ -117,14 +121,14 @@ export function DocumentInspectorDetails({
       {details.kind === 'document' && (
         <div className={FIELD}>
           <Label htmlFor={ids.pov} className={LABEL}>
-            POV
+            {t('inspector.pov')}
           </Label>
           <Input
             id={ids.pov}
             list={ids.povList}
             value={save.pov}
             maxLength={POV_MAX}
-            placeholder="Whose eyes?"
+            placeholder={t('inspector.povPlaceholder')}
             autoComplete="off"
             onChange={(e) => save.setPov(e.target.value)}
             className={CONTROL}

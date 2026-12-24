@@ -5,16 +5,16 @@ import {
   renderBoard,
   servePlot,
 } from '@web/features/plot/test/plot-board-harness';
-import {
-  PLOT_DRAG_INSTRUCTIONS,
-  PLOT_EDIT_MIN_WIDTH,
-} from '@web/features/plot/constants/plot.constants';
+import { PLOT_EDIT_MIN_WIDTH } from '@web/features/plot/constants/plot.constants';
 import { setViewportWidth } from '@web/test/media';
 import {
   MOCK_PLOTLINES,
   MOCK_PLOT_BEATS,
   MOCK_PLOT_CARDS,
 } from '@web/test/mocks/fixtures';
+
+const PLOT_DRAG_INSTRUCTIONS =
+  'To move it, press Space, use the arrow keys, then press Space to drop it or Escape to cancel.';
 
 async function cellsOf(plotline: string) {
   const label = await screen.findByRole('rowheader', {

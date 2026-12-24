@@ -48,26 +48,67 @@ describe('LoginPage', () => {
     });
   });
 
-  it('shows error message on login failure', async () => {
-    server.use(
-      http.post('*/auth/login', () => {
-        return HttpResponse.json(
-          { error: 'Invalid credentials' },
-          { status: 401 }
-        );
-      })
-    );
-
+  async function submit(button: 'Sign In' | 'Register') {
     const user = userEvent.setup();
     renderWithProviders(<LoginPage />);
-
+    if (button === 'Register') await user.click(screen.getByText('Register'));
     await user.type(screen.getByLabelText('Email'), 'wrong@example.com');
     await user.type(screen.getByLabelText('Password'), 'wrongpass');
-    await user.click(screen.getByRole('button', { name: 'Sign In' }));
+    await user.click(screen.getByRole('button', { name: button }));
+  }
 
-    await waitFor(() => {
-      expect(screen.getByText('Invalid credentials')).toBeInTheDocument();
-    });
+  it.each([
+    ['missing_credentials', 400, 'Email and password are required'],
+    ['invalid_credentials', 401, 'Invalid credentials'],
+    ['rate_limited', 429, 'Too many requests, please try again later'],
+    ['internal_error', 500, 'Something went wrong'],
+    ['a_code_from_the_future', 400, 'Something went wrong'],
+  ])('shows a message for the %s error', async (error, status, message) => {
+    server.use(
+      http.post('*/auth/login', () => HttpResponse.json({ error }, { status }))
+    );
+
+    await submit('Sign In');
+
+    expect(await screen.findByText(message)).toBeInTheDocument();
+  });
+
+  it('says so when the email is already registered', async () => {
+    server.use(
+      http.post('*/auth/register', () =>
+        HttpResponse.json({ error: 'email_taken' }, { status: 409 })
+      )
+    );
+
+    await submit('Register');
+
+    expect(
+      await screen.findByText('Email already registered')
+    ).toBeInTheDocument();
+  });
+
+  it('shows the generic message when the response is not JSON', async () => {
+    server.use(
+      http.post('*/auth/login', () =>
+        HttpResponse.html('<h1>Bad Gateway</h1>', { status: 502 })
+      )
+    );
+
+    await submit('Sign In');
+
+    expect(await screen.findByText('Something went wrong')).toBeInTheDocument();
+  });
+
+  it('shows our own message when the API cannot be reached', async () => {
+    server.use(http.post('*/auth/login', () => HttpResponse.error()));
+
+    await submit('Sign In');
+
+    expect(
+      await screen.findByText(
+        "Couldn't reach nudo. Check your connection and try again."
+      )
+    ).toBeInTheDocument();
   });
 
   it('shows loading state while submitting', async () => {

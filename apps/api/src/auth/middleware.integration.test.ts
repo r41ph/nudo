@@ -35,7 +35,7 @@ describe('authMiddleware on /graphql', () => {
       .send({ query: ALL_DOCUMENTS });
 
     expect(res.status).toBe(401);
-    expect(res.body.error).toBe('Invalid or expired token');
+    expect(res.body.error).toBe('invalid_token');
   });
 
   it('rejects an expired token with 401', async () => {

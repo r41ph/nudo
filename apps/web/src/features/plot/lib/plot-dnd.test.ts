@@ -10,6 +10,7 @@ import {
   plotCollision,
 } from '@web/features/plot/lib/plot-dnd';
 import type { Plot, PlotCard, PlotCell } from '@web/features/plot/plot.types';
+import { i18n } from '@web/shared/lib/i18n';
 
 const MAIN = 'main';
 const ADA = 'ada';
@@ -109,7 +110,7 @@ describe('cardDrop', () => {
 });
 
 describe('plotAnnouncements: cards', () => {
-  const announce = plotAnnouncements(PLOT);
+  const announce = plotAnnouncements(i18n.t, PLOT);
   const active = (id: string) =>
     ({ id, data: { current: { type: 'card' } } }) as unknown as Active;
   const over = (target: { id: string; data: unknown }) =>
@@ -158,7 +159,7 @@ describe('plotAnnouncements: cards', () => {
 });
 
 describe('plotAnnouncements: plotlines and beats', () => {
-  const announce = plotAnnouncements(PLOT);
+  const announce = plotAnnouncements(i18n.t, PLOT);
   const active = (id: string, type: 'plotline' | 'beat') =>
     ({ id, data: { current: { type } } }) as unknown as Active;
   const over = (id: string, type: 'plotline' | 'beat') =>
@@ -201,6 +202,15 @@ describe('plotAnnouncements: plotlines and beats', () => {
       announce.onDragEnd({ active: active(MIDDLE, 'beat'), over: null })
     ).toBe("Beat 'Middle' was dropped back at position 2 of 2.");
   });
+
+  it('says when there is nothing underneath', () => {
+    expect(
+      announce.onDragOver({ active: active(MAIN, 'plotline'), over: null })
+    ).toBe("Plotline 'Main plot' is not over a plotline.");
+    expect(
+      announce.onDragOver({ active: active(MIDDLE, 'beat'), over: null })
+    ).toBe("Beat 'Middle' is not over a beat.");
+  });
 });
 
 describe('reorderedIds', () => {
@@ -227,7 +237,7 @@ describe('reorderedIds', () => {
 });
 
 describe('orderAnnouncements', () => {
-  const announce = orderAnnouncements('beat', PLOT.beats);
+  const announce = orderAnnouncements(i18n.t, 'beat', PLOT.beats);
   const active = { id: START } as unknown as Active;
 
   it('names the item and its position in the given rows', () => {

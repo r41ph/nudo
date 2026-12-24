@@ -6,6 +6,7 @@ import {
   PLOTLINE_COLOR_LABELS,
   PLOTLINE_COLOR_VAR,
 } from '@web/features/plot/constants/plot.constants';
+import { i18n } from '@web/shared/lib/i18n';
 
 const meta = {
   title: 'Plot/PlotFilterRow',
@@ -70,7 +71,7 @@ export const EachColour: Story = {
           <PlotFilterRow
             key={`${color}-${visible}`}
             {...args}
-            name={PLOTLINE_COLOR_LABELS[color]}
+            name={i18n.t(PLOTLINE_COLOR_LABELS[color])}
             color={PLOTLINE_COLOR_VAR[color]}
             visible={visible}
           />

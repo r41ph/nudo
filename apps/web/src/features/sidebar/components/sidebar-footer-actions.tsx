@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react';
+import type { ParseKeys } from 'i18next';
 import { useAtomValue } from 'jotai';
+import { useTranslation } from 'react-i18next';
 import { Icon, type IconName } from '@ui/components/icon/icon';
 import { Avatar, AvatarFallback } from '@ui/components/ui/avatar';
 import {
@@ -34,14 +36,15 @@ function initialsFor(displayName: string | null, email: string): string {
 
 // Nothing behind these yet; shown so the menu reads as complete. They keep
 // full-contrast labels on purpose: dimmed, 13.5px text fails WCAG AA.
-const UNWIRED: ReadonlyArray<{ label: string; icon: IconName }> = [
-  { label: 'Settings', icon: 'settings' },
-  { label: 'Trash', icon: 'trash' },
-  { label: 'Help', icon: 'help' },
-  { label: 'Keyboard shortcuts', icon: 'keyboard' },
-];
+const UNWIRED = [
+  { labelKey: 'sidebar.settings', icon: 'settings' },
+  { labelKey: 'sidebar.trash', icon: 'trash' },
+  { labelKey: 'sidebar.help', icon: 'help' },
+  { labelKey: 'sidebar.keyboardShortcuts', icon: 'keyboard' },
+] as const satisfies ReadonlyArray<{ labelKey: ParseKeys; icon: IconName }>;
 
 function DarkModeItem() {
+  const { t } = useTranslation();
   const { isDark, setDark } = useDarkMode();
 
   return (
@@ -53,7 +56,7 @@ function DarkModeItem() {
       className={`${ACCOUNT_MENU_ITEM} hover:cursor-pointer [&>span:first-child]:hidden`}
     >
       <Icon name="moon" decorative />
-      Dark mode
+      {t('sidebar.darkMode')}
       <span
         aria-hidden
         data-state={isDark ? 'checked' : 'unchecked'}
@@ -69,6 +72,7 @@ function DarkModeItem() {
 }
 
 export function SidebarFooterActions() {
+  const { t } = useTranslation();
   const { logout } = useLogout();
   const user = useAtomValue(userAtom);
   // Opening a dialog while the menu is still closing loses focus to the
@@ -96,7 +100,8 @@ export function SidebarFooterActions() {
                 </AvatarFallback>
               </Avatar>
               <span className="min-w-0 flex-1 truncate text-left text-[13.5px] text-prose">
-                <span className="sr-only">Account:</span> {user.email}
+                <span className="sr-only">{t('sidebar.account')}</span>{' '}
+                {user.email}
               </span>
               <Icon
                 name="chevronDown"
@@ -121,14 +126,14 @@ export function SidebarFooterActions() {
               onAction={(dialog) => (pendingDialog.current = dialog)}
               itemClassName={ACCOUNT_MENU_ITEM}
             />
-            {UNWIRED.map(({ label, icon }) => (
+            {UNWIRED.map(({ labelKey, icon }) => (
               <DropdownMenuItem
-                key={label}
+                key={labelKey}
                 disabled
                 className={ACCOUNT_MENU_ITEM}
               >
                 <Icon name={icon} decorative />
-                {label}
+                {t(labelKey)}
               </DropdownMenuItem>
             ))}
             <DropdownMenuSeparator className="mx-1.5 my-[7px]" />
@@ -137,7 +142,7 @@ export function SidebarFooterActions() {
               className={`${ACCOUNT_MENU_ITEM} hover:cursor-pointer`}
             >
               <Icon name="logOut" decorative />
-              Sign out
+              {t('sidebar.signOut')}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

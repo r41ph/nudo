@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { useAtomValue, useSetAtom } from 'jotai';
@@ -57,6 +58,7 @@ type GetDocumentResponse = {
 };
 
 export function DocumentPage() {
+  const { t } = useTranslation();
   const { documentId: id } = useParams<{ documentId: string }>();
   const projectId = useProjectId();
   const navigate = useNavigate();
@@ -175,10 +177,10 @@ export function DocumentPage() {
 
   const handleCreateDocument = useCallback(() => {
     createDocument({
-      title: 'Untitled Document',
+      title: t('document.newTitle'),
       content: [{ type: 'p', children: [{ text: '' }] }],
     });
-  }, [createDocument]);
+  }, [createDocument, t]);
 
   const { isHydrated } = useUserPreferences();
   useToolbarSettingsSync(userId, enabledTools, isHydrated);
@@ -203,7 +205,7 @@ export function DocumentPage() {
   if (isLoading) {
     return (
       <div className="flex h-64 flex-1 items-center justify-center text-gray-500">
-        Loading document...
+        {t('document.loading')}
       </div>
     );
   }
@@ -211,7 +213,7 @@ export function DocumentPage() {
   if (error) {
     return (
       <div className="flex h-64 flex-1 items-center justify-center text-red-500">
-        {error instanceof Error ? error.message : 'Failed to load document'}
+        {t('document.loadError')}
       </div>
     );
   }
@@ -219,14 +221,14 @@ export function DocumentPage() {
   if (!doc) {
     return (
       <div className="flex h-64 flex-1 flex-col items-center justify-center gap-4">
-        <p className="text-gray-500">Document not found</p>
+        <p className="text-gray-500">{t('document.notFound')}</p>
         <Button onClick={handleCreateDocument} disabled={creating}>
           <PlusIcon className="h-4 w-4 mr-2" />
-          New Document
+          {t('document.new')}
         </Button>
         {createFailed && (
           <p role="alert" className="text-sm text-red-500">
-            Couldn&apos;t create the document. Please try again.
+            {t('document.createError')}
           </p>
         )}
       </div>

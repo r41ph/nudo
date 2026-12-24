@@ -1,4 +1,5 @@
 import { useId, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Icon } from '@ui/components/icon/icon';
 import { Button } from '@ui/components/ui/button';
 import {
@@ -21,7 +22,6 @@ import {
   useReorderSortable,
 } from '@web/features/plot/components/board/reorder-handle';
 import {
-  PLOT_DELETE_POPULATED_HINT,
   PLOTLINE_COLORS,
   PLOTLINE_COLOR_DOT_CLASS,
   PLOTLINE_COLOR_LABELS,
@@ -30,6 +30,7 @@ import type { Plotline, PlotlineColor } from '@web/features/plot/plot.types';
 
 interface PlotlineLabelProps {
   plotline: Plotline;
+  // Cards block the delete (ON DELETE RESTRICT) until they can be unassigned.
   cardCount: number;
   editable: boolean;
   isFirst: boolean;
@@ -63,6 +64,7 @@ export function PlotlineLabel({
   isDropTarget,
   className,
 }: PlotlineLabelProps) {
+  const { t } = useTranslation();
   const [isRenaming, setIsRenaming] = useState(false);
   // Rename waits for the menu to finish closing: its focus restore to the
   // trigger would otherwise blur the new input and commit at once.
@@ -106,7 +108,7 @@ export function PlotlineLabel({
       {isRenaming ? (
         <InlineNameInput
           name={plotline.name}
-          label="Plotline name"
+          label={t('plot.plotlineName')}
           onCommit={onRename}
           onDone={() => setIsRenaming(false)}
           className="-ml-1 flex-1"
@@ -122,7 +124,7 @@ export function PlotlineLabel({
             <Button
               variant="ghost"
               size="icon-sm"
-              aria-label={`Actions for ${plotline.name}`}
+              aria-label={t('plot.actionsFor', { name: plotline.name })}
               className={TRIGGER}
             >
               <Icon name="moreHorizontal" decorative />
@@ -144,12 +146,12 @@ export function PlotlineLabel({
               }}
             >
               <Icon name="pencil" decorative />
-              Rename
+              {t('plot.rename')}
             </DropdownMenuItem>
             <DropdownMenuSub>
               <DropdownMenuSubTrigger className="gap-2">
                 <Icon name="palette" decorative />
-                Colour
+                {t('plot.color.label')}
               </DropdownMenuSubTrigger>
               <DropdownMenuSubContent className="w-36">
                 <DropdownMenuRadioGroup
@@ -167,7 +169,7 @@ export function PlotlineLabel({
                           PLOTLINE_COLOR_DOT_CLASS[color]
                         )}
                       />
-                      {PLOTLINE_COLOR_LABELS[color]}
+                      {t(PLOTLINE_COLOR_LABELS[color])}
                     </DropdownMenuRadioItem>
                   ))}
                 </DropdownMenuRadioGroup>
@@ -175,11 +177,11 @@ export function PlotlineLabel({
             </DropdownMenuSub>
             <DropdownMenuItem disabled={isFirst} onSelect={() => onMove(-1)}>
               <Icon name="arrowUp" decorative />
-              Move up
+              {t('plot.moveUp')}
             </DropdownMenuItem>
             <DropdownMenuItem disabled={isLast} onSelect={() => onMove(1)}>
               <Icon name="arrowDown" decorative />
-              Move down
+              {t('plot.moveDown')}
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
@@ -189,14 +191,14 @@ export function PlotlineLabel({
               onSelect={onDelete}
             >
               <Icon name="trash" decorative />
-              Delete plotline
+              {t('plot.deletePlotline')}
             </DropdownMenuItem>
             {cardCount > 0 && (
               <p
                 id={deleteHintId}
                 className="px-2 pb-1.5 text-xs text-muted-foreground"
               >
-                {PLOT_DELETE_POPULATED_HINT}
+                {t('plot.deletePopulatedHint')}
               </p>
             )}
           </DropdownMenuContent>

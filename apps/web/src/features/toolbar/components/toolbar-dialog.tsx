@@ -12,11 +12,13 @@ import { enabledToolsAtom } from '@web/features/toolbar/state/toolbar.store';
 import { TOOLBAR_TOOLS } from '@web/features/toolbar/toolbar.constants';
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useEditorRef, useEditorSelector } from 'platejs/react';
+import { useTranslation } from 'react-i18next';
 import { ToolbarPreview } from '@web/features/toolbar/components/toolbar-preview';
 import { ToolbarToolsList } from '@web/features/toolbar/components/toolbar-tools-list';
 import type { ToolbarToolName } from '@web/features/toolbar/toolbar.types';
 
 export function EditorToolbarDialog() {
+  const { t } = useTranslation();
   const [dialogState, setDialogState] = useAtom(dialogAtom);
   const isOpen = dialogState.activeDialog === DIALOG.EDITOR_TOOLBAR;
   const [enabledTools, setEnabledTools] = useAtom(enabledToolsAtom);
@@ -35,17 +37,17 @@ export function EditorToolbarDialog() {
   }, [currentSelection]);
 
   const tools = useMemo(() => {
-    return Object.entries(TOOLBAR_TOOLS).map(([name, label]) => ({
+    return Object.entries(TOOLBAR_TOOLS).map(([name, labelKey]) => ({
       name: name as ToolbarToolName,
-      label,
+      label: t(labelKey),
       enabled: enabledTools.includes(name as ToolbarToolName),
     }));
-  }, [enabledTools]);
+  }, [enabledTools, t]);
 
   const toggleTool = useCallback(
     (toolName: ToolbarToolName, enabled: boolean) => {
       setEnabledTools((prev) =>
-        enabled ? [...prev, toolName] : prev.filter((t) => t !== toolName)
+        enabled ? [...prev, toolName] : prev.filter((name) => name !== toolName)
       );
     },
     [setEnabledTools]
@@ -82,9 +84,9 @@ export function EditorToolbarDialog() {
         }}
       >
         <DialogHeader className="shrink-0">
-          <DialogTitle>Select Editor tools</DialogTitle>
+          <DialogTitle>{t('toolbar.dialogHeading')}</DialogTitle>
           <DialogDescription>
-            Select all the tools you want to use in the editor&apos;s toolbar.
+            {t('toolbar.dialogDescription')}
           </DialogDescription>
         </DialogHeader>
         <ToolbarPreview enabledTools={enabledTools} />

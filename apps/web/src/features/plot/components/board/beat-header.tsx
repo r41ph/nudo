@@ -1,4 +1,5 @@
 import { useId, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Icon } from '@ui/components/icon/icon';
 import { Button } from '@ui/components/ui/button';
 import {
@@ -15,12 +16,12 @@ import {
   ReorderHandle,
   useReorderSortable,
 } from '@web/features/plot/components/board/reorder-handle';
-import { PLOT_DELETE_POPULATED_HINT } from '@web/features/plot/constants/plot.constants';
 import type { PlotBeat } from '@web/features/plot/plot.types';
 
 interface BeatHeaderProps {
   beat: PlotBeat;
   editable: boolean;
+  // Cards block the delete (ON DELETE RESTRICT) until they can be unassigned.
   hasCards: boolean;
   isFirst: boolean;
   isLast: boolean;
@@ -51,6 +52,7 @@ export function BeatHeader({
   isDropTarget,
   className,
 }: BeatHeaderProps) {
+  const { t } = useTranslation();
   const [isRenaming, setIsRenaming] = useState(false);
   // Rename waits for the menu to finish closing: its focus restore to the
   // trigger would otherwise blur the new input and commit at once.
@@ -78,7 +80,7 @@ export function BeatHeader({
       {isRenaming ? (
         <InlineNameInput
           name={beat.name}
-          label="Beat name"
+          label={t('plot.beatName')}
           onCommit={onRename}
           onDone={() => setIsRenaming(false)}
           className="-ml-1 flex-1"
@@ -97,7 +99,7 @@ export function BeatHeader({
             <Button
               variant="ghost"
               size="icon-sm"
-              aria-label={`Actions for ${beat.name}`}
+              aria-label={t('plot.actionsFor', { name: beat.name })}
               className={TRIGGER}
             >
               <Icon name="moreHorizontal" decorative />
@@ -119,15 +121,15 @@ export function BeatHeader({
               }}
             >
               <Icon name="pencil" decorative />
-              Rename
+              {t('plot.rename')}
             </DropdownMenuItem>
             <DropdownMenuItem disabled={isFirst} onSelect={() => onMove(-1)}>
               <Icon name="arrowLeft" decorative />
-              Move left
+              {t('plot.moveLeft')}
             </DropdownMenuItem>
             <DropdownMenuItem disabled={isLast} onSelect={() => onMove(1)}>
               <Icon name="arrowRight" decorative />
-              Move right
+              {t('plot.moveRight')}
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem
@@ -137,14 +139,14 @@ export function BeatHeader({
               onSelect={onDelete}
             >
               <Icon name="trash" decorative />
-              Delete beat
+              {t('plot.deleteBeat')}
             </DropdownMenuItem>
             {hasCards && (
               <p
                 id={deleteHintId}
                 className="px-2 pb-1.5 text-xs text-muted-foreground"
               >
-                {PLOT_DELETE_POPULATED_HINT}
+                {t('plot.deletePopulatedHint')}
               </p>
             )}
           </DropdownMenuContent>

@@ -30,6 +30,11 @@ const config = {
       '@ui': resolve(__dirname, '../src'),
       '@web': resolve(__dirname, '../../../apps/web/src'),
     };
+    config.resolve.dedupe = [
+      ...(config.resolve.dedupe ?? []),
+      'i18next',
+      'react-i18next',
+    ];
 
     // Stories have no API. A valid but unroutable URL lets the web client build
     // requests that a story can answer by stubbing fetch, and fail otherwise.

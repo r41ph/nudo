@@ -128,6 +128,24 @@ describe('DocumentPage', () => {
     });
   });
 
+  it('hides the raw error when the document fails to load', async () => {
+    server.use(
+      graphql.query('GetDocument', () =>
+        HttpResponse.json({ errors: [{ message: 'boom' }] }, { status: 500 })
+      )
+    );
+    const store = createStore();
+    store.set(tokenAtom, 'fake-token');
+    store.set(userAtom, MOCK_USER);
+
+    renderWithProviders(<DocumentPage />, { store });
+
+    expect(
+      await screen.findByText('Failed to load document')
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/boom/)).not.toBeInTheDocument();
+  });
+
   it('does not fetch when id is an invalid UUID', () => {
     mockParams = { projectId: MOCK_PROJECT.id, documentId: 'not-a-uuid' };
 

@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -27,23 +28,27 @@ export const DeleteNodeDialog = memo(function DeleteNodeDialog({
   descendantCount,
   onConfirm,
 }: DeleteNodeDialogProps) {
+  const { t } = useTranslation();
+
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete “{title}”?</AlertDialogTitle>
+          <AlertDialogTitle>
+            {t('outline.deleteHeading', { title })}
+          </AlertDialogTitle>
           <AlertDialogDescription>
             {descendantCount > 0
-              ? `This also deletes ${descendantCount} ${
-                  descendantCount === 1 ? 'document' : 'documents'
-                } inside it. This can't be undone.`
-              : "This can't be undone."}
+              ? t('outline.deleteDescriptionWithInside', {
+                  count: descendantCount,
+                })
+              : t('outline.deleteDescription')}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>{t('common.cancel')}</AlertDialogCancel>
           <AlertDialogAction variant="destructive" onClick={onConfirm}>
-            Delete
+            {t('outline.delete')}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

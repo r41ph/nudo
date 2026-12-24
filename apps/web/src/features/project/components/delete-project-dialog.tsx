@@ -1,4 +1,5 @@
 import { useId, useState, type FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -32,15 +33,17 @@ export function DeleteProjectDialog({
   onConfirm,
   onCloseAutoFocus,
 }: DeleteProjectDialogProps) {
+  const { t } = useTranslation();
+
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
       <AlertDialogContent onCloseAutoFocus={onCloseAutoFocus}>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete “{title}”?</AlertDialogTitle>
+          <AlertDialogTitle>
+            {t('project.deleteHeading', { title })}
+          </AlertDialogTitle>
           <AlertDialogDescription>
-            {`This removes its ${documentCount} ${
-              documentCount === 1 ? 'document' : 'documents'
-            } and can't be undone.`}
+            {t('project.deleteDescription', { count: documentCount })}
           </AlertDialogDescription>
         </AlertDialogHeader>
         {/* Mounted only while open, so the typed confirmation never carries over. */}
@@ -65,6 +68,7 @@ function ConfirmForm({
   onConfirm: () => Promise<unknown>;
   onDeleted: () => void;
 }) {
+  const { t } = useTranslation();
   const [typed, setTyped] = useState('');
   const [pending, setPending] = useState(false);
   const inputId = useId();
@@ -86,7 +90,7 @@ function ConfirmForm({
   return (
     <form onSubmit={handleSubmit} className="grid gap-4">
       <div className="grid gap-2">
-        <Label htmlFor={inputId}>Type the title to confirm</Label>
+        <Label htmlFor={inputId}>{t('project.typeTitleToConfirm')}</Label>
         <Input
           id={inputId}
           value={typed}
@@ -96,13 +100,15 @@ function ConfirmForm({
         />
       </div>
       <AlertDialogFooter>
-        <AlertDialogCancel type="button">Cancel</AlertDialogCancel>
+        <AlertDialogCancel type="button">
+          {t('common.cancel')}
+        </AlertDialogCancel>
         <Button
           type="submit"
           variant="destructive"
           disabled={!matches || pending}
         >
-          {pending ? 'Deleting…' : 'Delete project'}
+          {pending ? t('project.deleting') : t('project.delete')}
         </Button>
       </AlertDialogFooter>
     </form>
