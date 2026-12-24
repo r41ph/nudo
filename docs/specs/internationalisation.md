@@ -1,6 +1,6 @@
 # Spec: Internationalisation
 
-> Status: Draft — awaiting review
+> Status: In progress — moving the strings (PR #85 — https://github.com/r41ph/nudo/pull/85); Spanish follows in a second PR
 > Branch: `feat/i18n`
 > Source: Deck board 6, stack 23, card 128
 

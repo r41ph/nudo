@@ -130,7 +130,7 @@ Rules for every strings task (4–7):
 - [x] Nothing is added to `eslint-suppressions.json`.
 - [x] `.claude/rules/frontend.md` has a short section on strings: where they live, whole sentences, plurals, keys in constants. Check the official Claude Code docs before editing it.
 - [x] `/security-review` run, with findings fixed or recorded in the PR.
-- [ ] The spec's status line links the PR.
+- [x] The spec's status line links the PR.
 
 **Verification:**
 - [x] `pnpm lint`, full `pnpm test:web`, `pnpm test:storybook`
