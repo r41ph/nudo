@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@ui/components/ui/button';
 import { cn } from '@ui/lib/utils';
 import { useIsFolding } from '@web/features/plot/components/board/plot-fold';
@@ -91,6 +92,8 @@ export function PlotCardFace({
   card: PlotCardData;
   color: PlotlineColor;
 }) {
+  const { t } = useTranslation();
+
   return (
     <>
       <span
@@ -99,7 +102,7 @@ export function PlotCardFace({
           !card.title && 'text-muted-foreground italic'
         )}
       >
-        {card.title || 'Untitled card'}
+        {card.title || t('plot.card.untitled')}
       </span>
       {/* Not rendered, but keeps the words apart in the button's name. */}{' '}
       <span

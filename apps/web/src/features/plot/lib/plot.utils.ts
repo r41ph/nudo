@@ -1,3 +1,4 @@
+import type { TFunction } from 'i18next';
 import { PLOTLINE_COLORS } from '@web/features/plot/constants/plot.constants';
 import type {
   Plot,
@@ -25,10 +26,6 @@ export function nextPlotlineColor(
   return best;
 }
 
-export function countLabel(count: number, noun: string): string {
-  return `${count} ${noun}${count === 1 ? '' : 's'}`;
-}
-
 // Unassigned cards sit in no plotline × beat cell, so they are never counted
 // as visible.
 export function visiblePlot(plot: Plot, view: PlotView): Plot {
@@ -48,20 +45,29 @@ export function visiblePlot(plot: Plot, view: PlotView): Plot {
   return { plotlines, beats, cards };
 }
 
-export function plotCounterLabel(plot: Plot, view: PlotView): string {
+export function plotCounterLabel(
+  t: TFunction,
+  plot: Plot,
+  view: PlotView
+): string {
   const visible = visiblePlot(plot, view);
   const filtered =
     visible.plotlines.length < plot.plotlines.length ||
     visible.beats.length < plot.beats.length;
-  const part = (shown: number, total: number, noun: string) =>
-    filtered
-      ? `${shown} of ${countLabel(total, noun)}`
-      : countLabel(total, noun);
+  const part = (kind: 'plotlines' | 'beats') => {
+    const count = plot[kind].length;
+    return filtered
+      ? t(`plot.counter.${kind}Filtered`, {
+          shown: visible[kind].length,
+          count,
+        })
+      : t(`plot.counter.${kind}`, { count });
+  };
 
   return [
-    part(visible.plotlines.length, plot.plotlines.length, 'plotline'),
-    part(visible.beats.length, plot.beats.length, 'beat'),
-    countLabel(visible.cards.length, 'card'),
+    part('plotlines'),
+    part('beats'),
+    t('plot.counter.cards', { count: visible.cards.length }),
   ].join(' · ');
 }
 

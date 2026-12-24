@@ -13,6 +13,7 @@ const meta = {
   parameters: { layout: 'centered' },
   args: {
     label: 'Plotlines',
+    showAllLabel: 'Show all plotlines',
     canShowAll: false,
     onShowAll: fn(),
     children: null,

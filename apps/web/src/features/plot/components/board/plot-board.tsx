@@ -13,6 +13,7 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import { PlusIcon } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@ui/components/ui/button';
 import { cn } from '@ui/lib/utils';
 import { CardEditorDialog } from '@web/features/plot/components/card-editor/card-editor-dialog';
@@ -24,12 +25,10 @@ import { PlotFold } from '@web/features/plot/components/board/plot-fold';
 import { PlotMinimap } from '@web/features/plot/components/board/plot-minimap';
 import { PlotlineLabel } from '@web/features/plot/components/board/plotline-label';
 import {
-  PLOT_DRAG_INSTRUCTIONS,
   PLOT_DRAG_KEYS,
   PLOTLINE_COLOR_DOT_CLASS,
   PLOT_BEAT_COLUMN_WIDTH,
   PLOT_LABEL_COLUMN_WIDTH,
-  PLOT_VIEW_ONLY_MESSAGE,
 } from '@web/features/plot/constants/plot.constants';
 import { usePlotEditable } from '@web/features/plot/hooks/use-plot-editable';
 import { usePlotMutations } from '@web/features/plot/hooks/use-plot-mutations';
@@ -83,6 +82,7 @@ export function PlotBoard({
   refreshFailed = false,
   onRetry,
 }: PlotBoardProps) {
+  const { t } = useTranslation();
   const {
     addPlotline,
     updatePlotline,
@@ -187,7 +187,7 @@ export function PlotBoard({
     <div className="flex h-svh min-w-0 flex-1 flex-col">
       {/* The visible title and summary live in the sidebar now; the page
           still needs a heading to navigate by. */}
-      <h1 className="sr-only">Plot</h1>
+      <h1 className="sr-only">{t('plot.title')}</h1>
       {/* Matches the manuscript's top bar, so focus mode sits in one place. */}
       <header className="flex h-[62px] shrink-0 items-center justify-end px-[26px]">
         <FocusModeButton />
@@ -197,22 +197,24 @@ export function PlotBoard({
           role="alert"
           className="mx-10 mb-4 flex items-center justify-between gap-4 rounded-md border border-border bg-muted px-3 py-2 text-sm text-foreground"
         >
-          Couldn&apos;t refresh your plot.
+          {t('plot.refreshError')}
           <Button variant="outline" size="sm" onClick={onRetry}>
-            Retry
+            {t('common.retry')}
           </Button>
         </div>
       )}
       {!editable && (
         <p className="mx-10 mb-4 rounded-md border border-border bg-muted px-3 py-2 text-sm text-muted-foreground">
-          {PLOT_VIEW_ONLY_MESSAGE}
+          {t('plot.viewOnly')}
         </p>
       )}
       {everythingHidden ? (
         <div className="flex flex-1 flex-col items-center justify-center gap-4 px-10 py-16 text-center">
-          <p className="text-sm text-muted-foreground">Everything is hidden.</p>
+          <p className="text-sm text-muted-foreground">
+            {t('plot.everythingHidden')}
+          </p>
           <Button variant="outline" size="sm" onClick={() => showAll()}>
-            Show all
+            {t('plot.showAll')}
           </Button>
         </div>
       ) : (
@@ -226,9 +228,9 @@ export function PlotBoard({
               sensors={sensors}
               collisionDetection={plotCollision}
               accessibility={{
-                announcements: plotAnnouncements(plot),
+                announcements: plotAnnouncements(t, plot),
                 screenReaderInstructions: {
-                  draggable: PLOT_DRAG_INSTRUCTIONS,
+                  draggable: t('plot.drag.instructions'),
                 },
               }}
               onDragStart={({ active }) =>
@@ -268,7 +270,7 @@ export function PlotBoard({
               <div
                 ref={gridRef}
                 role="table"
-                aria-label="Plot board"
+                aria-label={t('plot.board')}
                 className="grid w-max"
                 style={{ gridTemplateColumns }}
               >
@@ -430,7 +432,7 @@ export function PlotBoard({
                 onClick={addPlotline}
               >
                 <PlusIcon aria-hidden />
-                Plotline
+                {t('plot.addPlotline')}
               </Button>
             )}
           </div>

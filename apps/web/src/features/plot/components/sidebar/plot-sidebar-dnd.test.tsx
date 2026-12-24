@@ -6,7 +6,6 @@ import { PlotBoard } from '@web/features/plot/components/board/plot-board';
 import { PlotSidebarPanel } from '@web/features/plot/components/sidebar/plot-sidebar-panel';
 import {
   PLOT_EDIT_MIN_WIDTH,
-  PLOT_SAVE_ERROR,
   PLOT_VIEW_STORAGE_PREFIX,
 } from '@web/features/plot/constants/plot.constants';
 import { usePlot } from '@web/features/plot/hooks/use-plot';
@@ -266,7 +265,9 @@ describe('PlotSidebarPanel — reordering', () => {
     await user.keyboard('{ArrowDown}');
     await user.keyboard('[Space]');
 
-    expect(await screen.findByText(PLOT_SAVE_ERROR)).toBeVisible();
+    expect(
+      await screen.findByText("Couldn't save your plot. Try again.")
+    ).toBeVisible();
     await waitFor(() =>
       expect(listNames('Plotlines')).toEqual(['Main plot', 'Ada'])
     );

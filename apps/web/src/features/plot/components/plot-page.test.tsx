@@ -6,7 +6,6 @@ import { toast } from 'sonner';
 import { PlotPage } from '@web/features/plot/components/plot-page';
 import {
   PLOT_EDIT_MIN_WIDTH,
-  PLOT_SAVE_ERROR,
   PLOT_SAVE_ERROR_ID,
 } from '@web/features/plot/constants/plot.constants';
 import { setViewportWidth } from '@web/test/media';
@@ -22,6 +21,7 @@ vi.mock('sonner', () => ({
   toast: Object.assign(vi.fn(), { error: vi.fn() }),
 }));
 
+const PLOT_SAVE_ERROR = "Couldn't save your plot. Try again.";
 const EMPTY_PROJECT_ID = '11111111-2222-4333-8444-555555555555';
 
 function renderPage(projectId: string = MOCK_PROJECT.id) {

@@ -8,6 +8,8 @@ import {
   type PointerEvent as ReactPointerEvent,
   type RefObject,
 } from 'react';
+import type { TFunction } from 'i18next';
+import { useTranslation } from 'react-i18next';
 import {
   PLOT_MINIMAP_ANNOUNCE_DELAY,
   PLOT_MINIMAP_MIN_FRAME,
@@ -352,6 +354,7 @@ export function usePlotMinimapWheel(
 // The snapshot only holds visible beats and plotlines, so hidden ones are
 // neither counted nor stepped through.
 export function positionText(
+  t: TFunction,
   snapshot: MinimapSnapshot,
   scrollLeft: number,
   scrollTop: number
@@ -366,6 +369,7 @@ export function positionText(
   // Unreachable while measuring requires a non-empty region.
   if (!beats || !plotlines) return '';
   return positionLabel(
+    t,
     beats,
     snapshot.columns.length,
     plotlines,
@@ -379,6 +383,7 @@ export function usePlotMinimapKeys(
   containerRef: RefObject<HTMLElement | null>,
   snapshot: MinimapSnapshot | null
 ) {
+  const { t } = useTranslation();
   const [announcement, setAnnouncement] = useState('');
   const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timerRef.current), []);
@@ -405,7 +410,7 @@ export function usePlotMinimapKeys(
     container.scrollTo({ ...target, behavior: jumpBehavior() });
     // Taken from the target: a smooth scroll may still be moving when the
     // announcement is made.
-    const text = positionText(snapshot, target.left, target.top);
+    const text = positionText(t, snapshot, target.left, target.top);
     clearTimeout(timerRef.current);
     timerRef.current = setTimeout(
       () => setAnnouncement(text),

@@ -5,6 +5,7 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import { PlusIcon } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@ui/components/ui/button';
 import { cn } from '@ui/lib/utils';
 import { PlotCard } from '@web/features/plot/components/board/plot-card';
@@ -52,6 +53,7 @@ export function PlotCell({
   onAddCard,
   onOpenCard,
 }: PlotCellProps) {
+  const { t } = useTranslation();
   const addRef = useRef<HTMLButtonElement>(null);
   const folding = useIsFolding();
   const data: PlotDragData = { type: 'cell', cell };
@@ -113,7 +115,7 @@ export function PlotCell({
           onClick={onAddCard}
         >
           <PlusIcon aria-hidden />
-          Add card
+          {t('plot.addCard')}
         </Button>
       )}
     </div>

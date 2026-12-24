@@ -1,3 +1,5 @@
+import type { ParseKeys } from 'i18next';
+
 // The database stores only these keys; the label and colour of each live here,
 // so the palette can change without a migration. Order matters: a new plotline
 // takes the first key not yet used.
@@ -13,15 +15,15 @@ export const PLOTLINE_COLORS = [
 ] as const;
 
 export const PLOTLINE_COLOR_LABELS = {
-  color1: 'Red',
-  color2: 'Orange',
-  color3: 'Brown',
-  color4: 'Green',
-  color5: 'Black',
-  color6: 'Blue',
-  color7: 'Violet',
-  color8: 'Pink',
-} as const satisfies Record<(typeof PLOTLINE_COLORS)[number], string>;
+  color1: 'plot.color.red',
+  color2: 'plot.color.orange',
+  color3: 'plot.color.brown',
+  color4: 'plot.color.green',
+  color5: 'plot.color.black',
+  color6: 'plot.color.blue',
+  color7: 'plot.color.violet',
+  color8: 'plot.color.pink',
+} as const satisfies Record<(typeof PLOTLINE_COLORS)[number], ParseKeys>;
 
 // Literal class names so Tailwind's scanner sees every one of them.
 export const PLOTLINE_COLOR_DOT_CLASS = {
@@ -67,8 +69,6 @@ export const PLOT_MINIMAP_WHEEL_LINE_HEIGHT = 16;
 // Below this the board is view-only; the sidebar has already collapsed at
 // 1280px, leaving room for the label column and about three beats.
 export const PLOT_EDIT_MIN_WIDTH = 1024;
-export const PLOT_VIEW_ONLY_MESSAGE =
-  'View only — open nudo on a larger screen to edit the plot.';
 
 // Matches the CHECK on plotlines.name and plot_beats.name.
 export const PLOT_NAME_MAX_LENGTH = 120;
@@ -76,15 +76,7 @@ export const PLOT_NAME_MAX_LENGTH = 120;
 // Matches the CHECK on plot_cards.title.
 export const PLOT_CARD_TITLE_MAX_LENGTH = 200;
 
-export const NEW_PLOTLINE_NAME = 'Untitled plotline';
-export const NEW_BEAT_NAME = 'Untitled beat';
-
-export const PLOT_SAVE_ERROR = "Couldn't save your plot. Try again.";
 export const PLOT_SAVE_ERROR_ID = 'plot-save-error';
-
-// Cards block the delete (ON DELETE RESTRICT) until the Unassigned choice
-// arrives in PR 3.
-export const PLOT_DELETE_POPULATED_HINT = 'Move or delete its cards first';
 
 // Enter is left out: on a card it opens the editor.
 export const PLOT_DRAG_KEYS = {
@@ -92,8 +84,5 @@ export const PLOT_DRAG_KEYS = {
   cancel: ['Escape'],
   end: ['Space'],
 };
-export const PLOT_DRAG_INSTRUCTIONS =
-  'To move it, press Space, use the arrow keys, then press Space to drop ' +
-  'it or Escape to cancel.';
 
 export const PLOT_VIEW_STORAGE_PREFIX = 'nudo:plot-view:';

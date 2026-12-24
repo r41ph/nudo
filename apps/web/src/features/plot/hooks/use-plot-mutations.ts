@@ -16,12 +16,7 @@ import {
   UPDATE_PLOT_CARD,
   plotQueryKey,
 } from '@web/features/plot/api/plot.api';
-import {
-  NEW_BEAT_NAME,
-  NEW_PLOTLINE_NAME,
-  PLOT_SAVE_ERROR,
-  PLOT_SAVE_ERROR_ID,
-} from '@web/features/plot/constants/plot.constants';
+import { PLOT_SAVE_ERROR_ID } from '@web/features/plot/constants/plot.constants';
 import {
   applyCardMove,
   cellKey,
@@ -36,6 +31,7 @@ import type {
   PlotlineColor,
 } from '@web/features/plot/plot.types';
 import { graphqlClient } from '@web/shared/lib/graphql-client';
+import { i18n } from '@web/shared/lib/i18n';
 
 type PlotlinePatch = Partial<{ name: string; color: PlotlineColor }>;
 type PlotBeatPatch = Partial<{ name: string }>;
@@ -66,7 +62,7 @@ function inOrder<T extends Positioned>(rows: readonly T[], ids: string[]): T[] {
 }
 
 function showSaveError() {
-  toast.error(PLOT_SAVE_ERROR, { id: PLOT_SAVE_ERROR_ID });
+  toast.error(i18n.t('plot.saveError'), { id: PLOT_SAVE_ERROR_ID });
 }
 
 function useOptimisticPlotMutation<TVars>(
@@ -170,7 +166,7 @@ export function usePlotMutations(projectId: string) {
       ...plot,
       plotlines: plot.plotlines.filter((p) => p.id !== plotline.id),
     }),
-    (plotline) => toast(`Deleted "${plotline.name}"`)
+    (plotline) => toast(i18n.t('plot.deleted', { name: plotline.name }))
   );
 
   const createBeat = useOptimisticPlotMutation(
@@ -205,7 +201,7 @@ export function usePlotMutations(projectId: string) {
       ...plot,
       beats: plot.beats.filter((b) => b.id !== beat.id),
     }),
-    (beat) => toast(`Deleted "${beat.name}"`)
+    (beat) => toast(i18n.t('plot.deleted', { name: beat.name }))
   );
 
   const createCard = useConfirmedPlotMutation(
@@ -264,7 +260,7 @@ export function usePlotMutations(projectId: string) {
       const id = crypto.randomUUID();
       createPlotline.mutate({
         id,
-        name: NEW_PLOTLINE_NAME,
+        name: i18n.t('plot.untitledPlotline'),
         color: nextPlotlineColor(plotlines.map((p) => p.color)),
         position: nextPosition(plotlines),
       });
@@ -279,7 +275,7 @@ export function usePlotMutations(projectId: string) {
       const id = crypto.randomUUID();
       createBeat.mutate({
         id,
-        name: NEW_BEAT_NAME,
+        name: i18n.t('plot.untitledBeat'),
         position: nextPosition(beats),
       });
       return id;

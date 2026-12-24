@@ -96,14 +96,14 @@ Rules for every strings task (4–7):
 ### Task 6: Strings — plot
 
 **Acceptance criteria:**
-- [ ] No hard-coded text in `features/plot`, including `plot.constants.ts`.
-- [ ] Drag announcements are whole sentences, with separate keys for cards, plotlines and beats. `plotAnnouncements` and `orderAnnouncements` take `t`.
-- [ ] `countLabel(count, noun)` is gone, replaced by plural keys.
-- [ ] "Show all plotlines" and "Show all beats" are two keys, with no `toLowerCase()`.
+- [x] No hard-coded text in `features/plot`, including `plot.constants.ts`.
+- [x] Drag announcements are whole sentences, with separate keys for cards, plotlines and beats. `plotAnnouncements` and `orderAnnouncements` take `t`.
+- [x] `countLabel(count, noun)` is gone, replaced by plural keys.
+- [x] "Show all plotlines" and "Show all beats" are two keys, with no `toLowerCase()`.
 
 **Verification:**
-- [ ] `pnpm test:web plot`
-- [ ] `pnpm test:storybook plot`
+- [x] `pnpm test:web plot`
+- [x] `pnpm test:storybook plot`
 
 **Files:** `plot-dnd.ts`, `plot.utils.ts`, `plot.constants.ts`, the plot components and hooks, `en-GB.json`
 **Scope:** M

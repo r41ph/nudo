@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import { ChevronDownIcon } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@ui/components/ui/button';
 import {
   DropdownMenu,
@@ -36,16 +37,17 @@ export function CardLocation({
   onChange,
   editable,
 }: CardLocationProps) {
+  const { t } = useTranslation();
   const headingId = useId();
 
   return (
     <div role="group" aria-labelledby={headingId} className="grid gap-2">
       <span id={headingId} className="text-sm leading-none font-medium">
-        Location
+        {t('plot.card.location')}
       </span>
       <div className="grid grid-cols-2 gap-3">
         <LocationPicker
-          label="Plotline"
+          label={t('plot.plotline')}
           options={plotlines.map((p) => ({
             id: p.id,
             name: p.name,
@@ -56,7 +58,7 @@ export function CardLocation({
           disabled={!editable}
         />
         <LocationPicker
-          label="Beat"
+          label={t('plot.beat')}
           options={beats.map((b) => ({ id: b.id, name: b.name }))}
           value={value.beatId}
           onChange={(beatId) => onChange({ ...value, beatId })}
@@ -99,6 +101,7 @@ function LocationPicker({
   onChange: (id: string) => void;
   disabled: boolean;
 }) {
+  const { t } = useTranslation();
   const current = options.find((o) => o.id === value);
 
   return (
@@ -107,7 +110,10 @@ function LocationPicker({
         <Button
           type="button"
           variant="outline"
-          aria-label={`${label}: ${current?.name ?? ''}`}
+          aria-label={t('plot.card.pickerLabel', {
+            label,
+            name: current?.name ?? '',
+          })}
           className="w-full min-w-0 justify-between font-normal"
         >
           <span className="flex min-w-0 items-center gap-2">
