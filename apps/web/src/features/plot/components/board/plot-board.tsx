@@ -271,7 +271,7 @@ export function PlotBoard({
               >
                 <div role="row" className="contents">
                   <div
-                    role="none"
+                    role="cell"
                     className={cn(
                       'sticky top-0 left-0 z-20 border-b border-border bg-background',
                       COVER_GUTTER

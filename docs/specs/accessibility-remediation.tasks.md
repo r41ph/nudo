@@ -42,13 +42,13 @@ measurement; re-check them against the seeded baseline.
 ### Task 3: Plot grid roles
 
 **Acceptance criteria:**
-- [ ] Every `role="rowheader"` / `gridcell` sits inside a `role="row"` inside the grid, or the grid roles are dropped for plain structure if the board isn't a real grid.
-- [ ] Keyboard behaviour of the plot board is unchanged.
-- [ ] The plot stories' overrides and the plot page's e2e entries are removed.
+- [x] Every `role="rowheader"` / `gridcell` sits inside a `role="row"` inside the grid, or the grid roles are dropped for plain structure if the board isn't a real grid. (The board already had them; only the isolated stories lacked a table. The empty corner became a cell, so headers match their columns.)
+- [x] Keyboard behaviour of the plot board is unchanged.
+- [x] The plot stories' overrides and the plot page's e2e entries are removed.
 
 **Verification:**
-- [ ] `pnpm test:storybook` for `plot-plotline-label` and `plot-page`; `pnpm test:e2e a11y`
-- [ ] `pnpm test:web plot`
+- [x] `pnpm test:storybook` for `plot-plotline-label` and `plot-page`; `pnpm test:e2e a11y`
+- [x] `pnpm test:web plot`
 - [ ] Manual: move a card on the plot board with the keyboard.
 
 **Files:** `apps/web/src/features/plot/components/board/plotline-label.tsx` and the board components that render the rows
