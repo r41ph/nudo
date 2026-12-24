@@ -281,10 +281,11 @@ describe('plotCollision', () => {
 
   function collide(
     pointerCoordinates: { x: number; y: number } | null,
-    collisionRect: ClientRect
+    collisionRect: ClientRect,
+    type = 'card'
   ) {
     return plotCollision({
-      active: { id: 'b' },
+      active: { id: 'b', data: { current: { type } } },
       collisionRect,
       droppableRects: rects,
       droppableContainers: containers,
@@ -302,7 +303,13 @@ describe('plotCollision', () => {
     ]);
   });
 
-  it('uses the closest corners without a pointer, as the keyboard does', () => {
-    expect(collide(null, rect(240, 0, 240, 200))[0]).toBe(middleCell);
+  it('takes the card, else the cell, at the top of a keyboard-dragged card', () => {
+    expect(collide(null, rect(8, 8, 224, 50))).toEqual(['a']);
+    expect(collide(null, rect(8, 58, 224, 50))).toEqual([startCell]);
+    expect(collide(null, rect(240, 0, 224, 50))).toEqual([middleCell]);
+  });
+
+  it('uses the closest corners for a keyboard-dragged row or column', () => {
+    expect(collide(null, rect(240, 0, 240, 200), 'beat')[0]).toBe(middleCell);
   });
 });

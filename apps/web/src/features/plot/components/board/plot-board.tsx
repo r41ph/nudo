@@ -10,7 +10,6 @@ import {
 import {
   SortableContext,
   horizontalListSortingStrategy,
-  sortableKeyboardCoordinates,
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable';
 import { PlusIcon } from 'lucide-react';
@@ -41,6 +40,7 @@ import {
   dropTargetOf,
   plotAnnouncements,
   plotCollision,
+  plotKeyboardCoordinates,
   reorderedIds,
   type PlotDragType,
 } from '@web/features/plot/lib/plot-dnd';
@@ -125,8 +125,11 @@ export function PlotBoard({
     // The distance keeps a click a click, so it still opens the editor.
     useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
     useSensor(KeyboardSensor, {
-      coordinateGetter: sortableKeyboardCoordinates,
+      coordinateGetter: plotKeyboardCoordinates,
       keyboardCodes: PLOT_DRAG_KEYS,
+      // During a smooth scroll the target is whatever passes under the card,
+      // so a key pressed then would act on the wrong cell.
+      scrollBehavior: 'auto',
     })
   );
   const dragType = dragging?.type ?? null;

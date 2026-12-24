@@ -7,6 +7,7 @@ import {
   holdPlotRefetch,
   renderBoard,
   view,
+  servePlot,
   ViewHandle,
 } from '@web/features/plot/test/plot-board-harness';
 import {
@@ -26,6 +27,14 @@ const [MAIN, ADA] = MOCK_PLOTLINES;
 const [BEGINNING, MIDDLE, END] = MOCK_PLOT_BEATS;
 const [LOGBOOK, UNTITLED, STORM] = MOCK_PLOT_CARDS;
 const CELL = { width: 240, height: 300 };
+// Rows are as tall as their fullest cell; a test that needs that sets them.
+let rowHeights: number[] = [];
+const rowHeight = (index: number) => rowHeights[index] ?? CELL.height;
+const rowTop = (index: number) =>
+  Array.from({ length: index }, (_, i) => rowHeight(i)).reduce(
+    (top, height) => top + height,
+    50
+  );
 
 function rect(left: number, top: number, width: number, height: number) {
   return {
@@ -72,16 +81,17 @@ function layout(el: Element): DOMRect {
   if (!cell) return rect(0, 0, 0, 0);
   const row = cell.closest('[role="row"]')!;
   const rows = [...document.querySelectorAll('[role="row"]')].filter((r) =>
-    r.querySelector('[role="cell"]')
+    r.querySelector('[role="rowheader"]')
   );
   const left =
     200 + [...row.querySelectorAll('[role="cell"]')].indexOf(cell) * CELL.width;
-  const top = 50 + rows.indexOf(row) * CELL.height;
-  if (el === cell) return rect(left, top, CELL.width, CELL.height);
+  const top = rowTop(rows.indexOf(row));
+  const height = rowHeight(rows.indexOf(row));
+  if (el === cell) return rect(left, top, CELL.width, height);
   const cards = [...cell.querySelectorAll('[aria-roledescription="sortable"]')];
   const index = cards.indexOf(el);
   return index === -1
-    ? rect(left + 8, top + CELL.height - 40, CELL.width - 16, 32)
+    ? rect(left + 8, top + height - 40, CELL.width - 16, 32)
     : rect(left + 8, top + 8 + index * 60, CELL.width - 16, 52);
 }
 
@@ -91,7 +101,7 @@ function headerRect(header: Element): DOMRect {
   const all = [...document.querySelectorAll(`[role="${role}"]`)];
   const index = all.indexOf(header);
   return role === 'rowheader'
-    ? rect(0, 50 + index * CELL.height, 200, CELL.height)
+    ? rect(0, rowTop(index), 200, rowHeight(index))
     : rect(200 + index * CELL.width, 0, CELL.width, 50);
 }
 
@@ -103,7 +113,10 @@ beforeEach(() => {
   );
 });
 
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  rowHeights = [];
+  vi.restoreAllMocks();
+});
 
 function cellOf(plotline: string, beatIndex: number) {
   const label = screen.getByRole('rowheader', { name: new RegExp(plotline) });
@@ -243,6 +256,57 @@ describe('PlotBoard — dragging cards with the keyboard', () => {
         'Untitled card',
       ])
     );
+  });
+
+  describe('with a short row above a tall one', () => {
+    const at = (
+      id: string,
+      plotline: { id: string },
+      beat: { id: string },
+      position = 0
+    ) => ({
+      id,
+      title: id,
+      description: '',
+      plotlineId: plotline.id,
+      beatId: beat.id,
+      position,
+    });
+
+    beforeEach(() => {
+      rowHeights = [110, 700];
+      servePlot(MOCK_PLOTLINES, MOCK_PLOT_BEATS, [
+        at('Above left', MAIN, BEGINNING),
+        at('Above', MAIN, MIDDLE),
+        at('Above right', MAIN, END),
+        at('Moving', ADA, MIDDLE),
+        at('Sibling', ADA, MIDDLE, 1),
+      ]);
+    });
+
+    it.each([
+      ['{ArrowRight}', 'Ada, End, position 1 of 1'],
+      ['{ArrowLeft}', 'Ada, Beginning, position 1 of 1'],
+      ['{ArrowDown}', 'Ada, Middle, position 2 of 2'],
+      ['{ArrowUp}', 'Main plot, Middle, position 2 of 2'],
+      ['{ArrowUp}{ArrowUp}', 'Main plot, Middle, position 1 of 2'],
+      ['{ArrowUp}{ArrowRight}', 'Main plot, End, position 2 of 2'],
+      ['{ArrowRight}{ArrowRight}', 'Ada, End, position 1 of 1'],
+      ['{ArrowRight}{ArrowUp}{ArrowDown}', 'Ada, End, position 1 of 1'],
+      ['{ArrowRight}{ArrowLeft}{ArrowLeft}', 'Ada, Beginning, position 1 of 1'],
+    ])('%s lands in %s', async (keys, landing) => {
+      const user = userEvent.setup();
+      holdMutation('MovePlotCard');
+      renderBoard();
+
+      await pickUp(user, 'Moving');
+      for (const key of keys.match(/{\w+}/g)!) await user.keyboard(key);
+      await user.keyboard('[Space]');
+
+      expect(
+        await screen.findByText(`Card 'Moving' was dropped in ${landing}.`)
+      ).toBeInTheDocument();
+    });
   });
 
   it('still opens the editor with Enter', async () => {
