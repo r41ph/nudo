@@ -1,4 +1,5 @@
 import { useAtomValue, useSetAtom } from 'jotai';
+import { useTranslation } from 'react-i18next';
 import { DocumentInspector } from '@web/features/document/components/document-inspector';
 import { INSPECTOR_WIDTH } from '@web/features/document/constants/inspector.constants';
 import type { DocumentDetails } from '@web/features/document/document.types';
@@ -11,9 +12,8 @@ import {
   setInspectorCollapsedAtom,
 } from '@web/shared/state/panels.atom';
 
-const LABEL = 'Document details';
-
 export function InspectorHost({ details }: { details: DocumentDetails }) {
+  const { t } = useTranslation();
   const { isOpen } = useAtomValue(inspectorAtom);
   const isFocusMode = useAtomValue(isFocusModeAtom);
   const { isDesktop, inspectorExpanded } = usePanels();
@@ -30,7 +30,7 @@ export function InspectorHost({ details }: { details: DocumentDetails }) {
         id={INSPECTOR_PANEL_ID}
         side="right"
         width={INSPECTOR_WIDTH}
-        label={LABEL}
+        label={t('inspector.label')}
         collapsed={!inspectorExpanded}
         onCollapse={() => setCollapsed(true)}
       >
@@ -44,7 +44,7 @@ export function InspectorHost({ details }: { details: DocumentDetails }) {
   return (
     <aside
       id={INSPECTOR_PANEL_ID}
-      aria-label={LABEL}
+      aria-label={t('inspector.label')}
       style={{ width: INSPECTOR_WIDTH }}
       className="sticky top-0 h-svh shrink-0 self-start border-l border-border bg-background"
     >

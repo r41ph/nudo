@@ -67,9 +67,7 @@ describe('authMiddleware', () => {
 
     expect(req.userId).toBeUndefined();
     expect(res.status).toHaveBeenCalledWith(401);
-    expect(res.json).toHaveBeenCalledWith({
-      error: 'Invalid or expired token',
-    });
+    expect(res.json).toHaveBeenCalledWith({ error: 'invalid_token' });
     expect(mockNext).not.toHaveBeenCalled();
   });
 });

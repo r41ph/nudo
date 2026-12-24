@@ -1,5 +1,6 @@
 import type { ComponentProps } from 'react';
 import { useSortable } from '@dnd-kit/sortable';
+import { useTranslation } from 'react-i18next';
 import { Icon } from '@ui/components/icon/icon';
 import { Button } from '@ui/components/ui/button';
 import { cn } from '@ui/lib/utils';
@@ -65,12 +66,14 @@ export function ReorderHandle({
   className,
   ...props
 }: { name: string } & ComponentProps<typeof Button>) {
+  const { t } = useTranslation();
+
   return (
     <Button
       type="button"
       variant="ghost"
       size="icon-sm"
-      aria-label={`Drag ${name}`}
+      aria-label={t('plot.drag.handle', { name })}
       className={cn('cursor-grab', className)}
       {...props}
     >

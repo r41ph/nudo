@@ -4,10 +4,7 @@ import { graphql, HttpResponse } from 'msw';
 import { toast } from 'sonner';
 import { usePlot } from '@web/features/plot/hooks/use-plot';
 import { usePlotMutations } from '@web/features/plot/hooks/use-plot-mutations';
-import {
-  PLOT_SAVE_ERROR,
-  PLOT_SAVE_ERROR_ID,
-} from '@web/features/plot/constants/plot.constants';
+import { PLOT_SAVE_ERROR_ID } from '@web/features/plot/constants/plot.constants';
 import { cellKey, groupCardsByCell } from '@web/features/plot/lib/plot.utils';
 import type { PlotCard } from '@web/features/plot/plot.types';
 import { server } from '@web/test/mocks/server';
@@ -23,6 +20,7 @@ vi.mock('sonner', () => ({
   toast: Object.assign(vi.fn(), { error: vi.fn() }),
 }));
 
+const PLOT_SAVE_ERROR = "Couldn't save your plot. Try again.";
 const [main, ada] = MOCK_PLOTLINES;
 const [beginning, middle, end] = MOCK_PLOT_BEATS;
 const [logbook, untitled, storm, ferry] = MOCK_PLOT_CARDS;

@@ -1,8 +1,11 @@
 import { useId, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@ui/components/ui/button';
 
 interface PlotFilterSectionProps {
   label: string;
+  // Says what it shows; the visible text is only "Show all".
+  showAllLabel: string;
   canShowAll: boolean;
   onShowAll: () => void;
   children: ReactNode;
@@ -13,10 +16,12 @@ interface PlotFilterSectionProps {
 // three rows visible when both sections have to shrink.
 export function PlotFilterSection({
   label,
+  showAllLabel,
   canShowAll,
   onShowAll,
   children,
 }: PlotFilterSectionProps) {
+  const { t } = useTranslation();
   const labelId = useId();
 
   return (
@@ -32,11 +37,11 @@ export function PlotFilterSection({
           variant="ghost"
           size="sm"
           className="text-xs font-normal text-muted-foreground"
-          aria-label={`Show all ${label.toLowerCase()}`}
+          aria-label={showAllLabel}
           disabled={!canShowAll}
           onClick={onShowAll}
         >
-          Show all
+          {t('plot.showAll')}
         </Button>
       </div>
       <ul aria-labelledby={labelId} className="min-h-0 overflow-y-auto">

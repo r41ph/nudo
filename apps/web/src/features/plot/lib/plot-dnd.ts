@@ -11,6 +11,7 @@ import {
   type Over,
   type UniqueIdentifier,
 } from '@dnd-kit/core';
+import type { TFunction } from 'i18next';
 import {
   applyCardMove,
   cellKey,
@@ -222,10 +223,10 @@ export function dragTypeOf(active: Active): PlotDragType | null {
     : null;
 }
 
-export function plotAnnouncements(plot: Plot): Announcements {
-  const cards = cardAnnouncements(plot);
-  const plotlines = orderAnnouncements('plotline', plot.plotlines);
-  const beats = orderAnnouncements('beat', plot.beats);
+export function plotAnnouncements(t: TFunction, plot: Plot): Announcements {
+  const cards = cardAnnouncements(t, plot);
+  const plotlines = orderAnnouncements(t, 'plotline', plot.plotlines);
+  const beats = orderAnnouncements(t, 'beat', plot.beats);
   const pick = (active: Active) => {
     const type = dragTypeOf(active);
     return type === 'plotline' ? plotlines : type === 'beat' ? beats : cards;
@@ -240,72 +241,76 @@ export function plotAnnouncements(plot: Plot): Announcements {
 }
 
 export function orderAnnouncements(
-  noun: 'plotline' | 'beat',
+  t: TFunction,
+  type: 'plotline' | 'beat',
   rows: readonly { id: string; name: string }[]
 ): Announcements {
-  const Noun = noun === 'plotline' ? 'Plotline' : 'Beat';
   const ids = rows.map((r) => r.id);
   const name = (active: Active) =>
-    `'${rows.find((r) => r.id === active.id)?.name}'`;
-  const at = (id: UniqueIdentifier) =>
-    `position ${ids.indexOf(String(id)) + 1} of ${ids.length}`;
+    rows.find((r) => r.id === active.id)?.name ?? '';
+  const at = (active: Active, id: UniqueIdentifier) => ({
+    name: name(active),
+    position: ids.indexOf(String(id)) + 1,
+    total: ids.length,
+  });
 
   return {
     onDragStart: ({ active }) =>
-      `Picked up ${noun} ${name(active)}, ${at(active.id)}.`,
+      t(`plot.drag.${type}.pickedUp`, at(active, active.id)),
     onDragOver: ({ active, over }) => {
       if (over?.id === active.id) return undefined;
       return over
-        ? `${Noun} ${name(active)} is over ${at(over.id)}.`
-        : `${Noun} ${name(active)} is not over a ${noun}.`;
+        ? t(`plot.drag.${type}.over`, at(active, over.id))
+        : t(`plot.drag.${type}.notOver`, { name: name(active) });
     },
     onDragEnd: ({ active, over }) =>
       over && over.id !== active.id
-        ? `${Noun} ${name(active)} was dropped at ${at(over.id)}.`
-        : `${Noun} ${name(active)} was dropped back at ${at(active.id)}.`,
+        ? t(`plot.drag.${type}.dropped`, at(active, over.id))
+        : t(`plot.drag.${type}.droppedBack`, at(active, active.id)),
     onDragCancel: ({ active }) =>
-      `Moving ${noun} ${name(active)} was cancelled. It stays at ${at(active.id)}.`,
+      t(`plot.drag.${type}.cancelled`, at(active, active.id)),
   };
 }
 
-function cardAnnouncements(plot: Plot): Announcements {
+function cardAnnouncements(t: TFunction, plot: Plot): Announcements {
   const find = (id: UniqueIdentifier) => plot.cards.find((c) => c.id === id);
   const name = (active: Active) =>
-    `'${find(active.id)?.title || 'Untitled card'}'`;
-  const where = (cell: PlotCell) => {
-    const plotline = plot.plotlines.find((p) => p.id === cell.plotlineId);
-    const beat = plot.beats.find((b) => b.id === cell.beatId);
-    return `${plotline?.name}, ${beat?.name}`;
-  };
+    find(active.id)?.title || t('plot.card.untitled');
+  const where = (cell: PlotCell | undefined) => ({
+    plotline: plot.plotlines.find((p) => p.id === cell?.plotlineId)?.name ?? '',
+    beat: plot.beats.find((b) => b.id === cell?.beatId)?.name ?? '',
+  });
   const landing = (active: Active, over: Over | null) => {
     const drop = cardDrop(plot.cards, active.id, dropTargetOf(over));
     if (!drop) return null;
-    const position = drop.orderedIds.indexOf(String(active.id)) + 1;
-    return `${where(drop.to)}, position ${position} of ${drop.orderedIds.length}`;
+    return {
+      name: name(active),
+      ...where(drop.to),
+      position: drop.orderedIds.indexOf(String(active.id)) + 1,
+      total: drop.orderedIds.length,
+    };
   };
-  const home = (active: Active) => {
-    const card = find(active.id);
-    return card ? where(card) : '';
-  };
+  const home = (active: Active) => ({
+    name: name(active),
+    ...where(find(active.id)),
+  });
 
   return {
-    onDragStart: ({ active }) =>
-      `Picked up card ${name(active)} in ${home(active)}.`,
+    onDragStart: ({ active }) => t('plot.drag.card.pickedUp', home(active)),
     onDragOver: ({ active, over }) => {
       // Right after pick-up the card is over itself; keep the pick-up line.
       if (over?.id === active.id) return undefined;
       const at = landing(active, over);
       return at
-        ? `Card ${name(active)} is over ${at}.`
-        : `Card ${name(active)} is not over a cell.`;
+        ? t('plot.drag.card.over', at)
+        : t('plot.drag.card.notOver', { name: name(active) });
     },
     onDragEnd: ({ active, over }) => {
       const at = landing(active, over);
       return at
-        ? `Card ${name(active)} was dropped in ${at}.`
-        : `Card ${name(active)} was dropped back in ${home(active)}.`;
+        ? t('plot.drag.card.dropped', at)
+        : t('plot.drag.card.droppedBack', home(active));
     },
-    onDragCancel: ({ active }) =>
-      `Moving card ${name(active)} was cancelled. It stays in ${home(active)}.`,
+    onDragCancel: ({ active }) => t('plot.drag.card.cancelled', home(active)),
   };
 }

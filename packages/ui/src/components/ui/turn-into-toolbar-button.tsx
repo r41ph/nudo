@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { KEYS } from 'platejs';
 import { useEditorRef, useSelectionFragmentProp } from 'platejs/react';
+import { useTranslation } from 'react-i18next';
 
 import {
   DropdownMenu,
@@ -38,37 +39,37 @@ export const turnIntoItems = [
   {
     icon: <Heading1Icon />,
     keywords: ['title', 'h1'],
-    label: 'Heading 1',
+    label: 'editor.block.h1',
     value: 'h1',
   },
   {
     icon: <Heading2Icon />,
     keywords: ['subtitle', 'h2'],
-    label: 'Heading 2',
+    label: 'editor.block.h2',
     value: 'h2',
   },
   {
     icon: <Heading3Icon />,
     keywords: ['subtitle', 'h3'],
-    label: 'Heading 3',
+    label: 'editor.block.h3',
     value: 'h3',
   },
   {
     icon: <Heading4Icon />,
     keywords: ['subtitle', 'h4'],
-    label: 'Heading 4',
+    label: 'editor.block.h4',
     value: 'h4',
   },
   {
     icon: <Heading5Icon />,
     keywords: ['subtitle', 'h5'],
-    label: 'Heading 5',
+    label: 'editor.block.h5',
     value: 'h5',
   },
   {
     icon: <Heading6Icon />,
     keywords: ['subtitle', 'h6'],
-    label: 'Heading 6',
+    label: 'editor.block.h6',
     value: 'h6',
   },
   // {
@@ -115,6 +116,7 @@ export const turnIntoItems = [
 ];
 
 export function TurnIntoToolbarButton(props: DropdownMenuProps) {
+  const { t } = useTranslation();
   const editor = useEditorRef();
   const [open, setOpen] = React.useState(false);
 
@@ -135,7 +137,7 @@ export function TurnIntoToolbarButton(props: DropdownMenuProps) {
         <ToolbarButton
           className="min-w-[25px]"
           pressed={open}
-          tooltip="Turn into"
+          tooltip={t('editor.tooltip.turnInto')}
           isDropdown
         >
           {selectedItem.icon}

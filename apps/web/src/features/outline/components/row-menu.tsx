@@ -1,4 +1,5 @@
 import { memo, useCallback, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Icon, type IconName } from '@ui/components/icon/icon';
 import { Button } from '@ui/components/ui/button';
 import {
@@ -21,10 +22,10 @@ const TRIGGER =
   'h-6.5 w-5 shrink-0 rounded-md p-0 text-muted-foreground hover:cursor-pointer ' +
   'hover:text-accent-foreground data-[state=open]:text-accent-foreground [&_svg]:size-3.5';
 
-const ADD_KINDS: { kind: NodeKind; label: string; icon: IconName }[] = [
-  { kind: 'document', label: 'Document', icon: 'fileText' },
-  { kind: 'folder', label: 'Folder', icon: 'folder' },
-  { kind: 'separator', label: 'Separator', icon: 'minus' },
+const ADD_KINDS: { kind: NodeKind; icon: IconName }[] = [
+  { kind: 'document', icon: 'fileText' },
+  { kind: 'folder', icon: 'folder' },
+  { kind: 'separator', icon: 'minus' },
 ];
 
 interface RowMenuProps {
@@ -48,6 +49,8 @@ export const RowMenu = memo(function RowMenu({
   onAddChild,
   onDelete,
 }: RowMenuProps) {
+  const { t } = useTranslation();
+
   // Both actions move focus somewhere else, and the menu's focus trap would
   // pull it straight back if they ran while the menu is still closing. So they
   // are deferred to close-autofocus.
@@ -85,7 +88,7 @@ export const RowMenu = memo(function RowMenu({
         <Button
           variant="ghost"
           size="icon-sm"
-          aria-label={`Actions for ${title}`}
+          aria-label={t('outline.actionsFor', { title })}
           onClick={(e) => e.stopPropagation()}
           className={TRIGGER}
         >
@@ -100,18 +103,18 @@ export const RowMenu = memo(function RowMenu({
       >
         <DropdownMenuItem onSelect={handleRename} className={ITEM}>
           <Icon name="pencil" decorative />
-          Rename
+          {t('outline.menuRename')}
         </DropdownMenuItem>
 
         <DropdownMenuItem onSelect={handleDetails} className={ITEM}>
           <Icon name="info" decorative />
-          Details
+          {t('outline.menuDetails')}
         </DropdownMenuItem>
 
         <DropdownMenuSub>
           <DropdownMenuSubTrigger className={ITEM}>
             <Icon name="circleDashed" decorative />
-            Set status
+            {t('status.set')}
           </DropdownMenuSubTrigger>
           <DropdownMenuSubContent className="w-40 rounded-lg p-[5px]">
             <StatusMenuItems status={status} onChange={onSetStatus} />
@@ -122,17 +125,17 @@ export const RowMenu = memo(function RowMenu({
         <DropdownMenuSub>
           <DropdownMenuSubTrigger className={ITEM}>
             <Icon name="plus" decorative />
-            New inside
+            {t('outline.menuNewInside')}
           </DropdownMenuSubTrigger>
           <DropdownMenuSubContent className="w-40 rounded-lg p-[5px]">
-            {ADD_KINDS.map(({ kind, label, icon }) => (
+            {ADD_KINDS.map(({ kind, icon }) => (
               <DropdownMenuItem
                 key={kind}
                 onSelect={() => onAddChild(kind)}
                 className={ITEM}
               >
                 <Icon name={icon} decorative />
-                {label}
+                {t(`outline.kind.${kind}`)}
               </DropdownMenuItem>
             ))}
           </DropdownMenuSubContent>
@@ -146,7 +149,7 @@ export const RowMenu = memo(function RowMenu({
           className={ITEM}
         >
           <Icon name="trash" decorative />
-          Delete…
+          {t('outline.menuDelete')}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

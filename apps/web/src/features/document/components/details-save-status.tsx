@@ -1,15 +1,17 @@
 import { useEffect, useState } from 'react';
+import type { ParseKeys } from 'i18next';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@ui/components/ui/button';
 import type { DetailsSaveState } from '@web/features/document/hooks/use-document-details-save';
 
-const SAVE_STATES: Record<
+const SAVE_STATES = {
+  saving: { textKey: 'common.saving', color: 'text-muted-foreground' },
+  saved: { textKey: 'saveBar.saved', color: 'text-status-done' },
+  error: { textKey: 'inspector.saveError', color: 'text-destructive' },
+} as const satisfies Record<
   Exclude<DetailsSaveState, 'idle'>,
-  { text: string; color: string }
-> = {
-  saving: { text: 'Saving…', color: 'text-muted-foreground' },
-  saved: { text: 'Saved', color: 'text-status-done' },
-  error: { text: "Couldn't save", color: 'text-destructive' },
-};
+  { textKey: ParseKeys; color: string }
+>;
 
 // Same vocabulary and colours as the SaveBar, but its own line: the SaveBar
 // belongs to the editor's content saves, and two writers on one label would
@@ -21,6 +23,7 @@ export function DetailsSaveStatus({
   state: DetailsSaveState;
   onRetry: () => void;
 }) {
+  const { t } = useTranslation();
   const [hidden, setHidden] = useState(false);
   const [prevState, setPrevState] = useState(state);
   if (prevState !== state) {
@@ -43,7 +46,7 @@ export function DetailsSaveStatus({
       role="status"
       className={`flex min-h-5 items-center gap-2 text-[11.5px] ${shown?.color ?? ''}`}
     >
-      {shown?.text}
+      {shown && t(shown.textKey)}
       {state === 'error' && (
         <Button
           variant="link"
@@ -51,7 +54,7 @@ export function DetailsSaveStatus({
           onClick={onRetry}
           className="h-auto p-0 text-[11.5px] text-destructive underline"
         >
-          Retry
+          {t('common.retry')}
         </Button>
       )}
     </p>

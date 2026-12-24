@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useTranslation } from 'react-i18next';
 import {
   closestCenter,
   DndContext,
@@ -25,7 +26,6 @@ import {
 } from '@web/features/plot/components/sidebar/plot-filter-row';
 import { PlotFilterSection } from '@web/features/plot/components/sidebar/plot-filter-section';
 import {
-  PLOT_DRAG_INSTRUCTIONS,
   PLOT_DRAG_KEYS,
   PLOTLINE_COLOR_DOT_CLASS,
   PLOTLINE_COLOR_VAR,
@@ -51,6 +51,7 @@ interface SidebarDrag {
 }
 
 export function PlotSidebarPanel() {
+  const { t } = useTranslation();
   const projectId = useProjectId()!;
   const { data: plot, isPending } = usePlot(projectId);
   const { view, toggle, showAll, isHidden } = usePlotView(projectId);
@@ -73,7 +74,7 @@ export function PlotSidebarPanel() {
         {Array.from({ length: 6 }, (_, i) => (
           <Skeleton key={i} className="h-6.5 w-full" />
         ))}
-        <span className="sr-only">Loading plotlines and beats</span>
+        <span className="sr-only">{t('plot.loadingLists')}</span>
       </div>
     );
   }
@@ -90,8 +91,12 @@ export function PlotSidebarPanel() {
   const beatIds = plot.beats.map((b) => b.id);
   const idsOf = (type: ReorderKind) =>
     type === 'plotline' ? plotlineIds : beatIds;
-  const plotlineAnnouncements = orderAnnouncements('plotline', plot.plotlines);
-  const beatAnnouncements = orderAnnouncements('beat', plot.beats);
+  const plotlineAnnouncements = orderAnnouncements(
+    t,
+    'plotline',
+    plot.plotlines
+  );
+  const beatAnnouncements = orderAnnouncements(t, 'beat', plot.beats);
   const pick = (active: Active) =>
     dragTypeOf(active) === 'beat' ? beatAnnouncements : plotlineAnnouncements;
 
@@ -121,7 +126,9 @@ export function PlotSidebarPanel() {
               onDragEnd: (args) => pick(args.active).onDragEnd(args),
               onDragCancel: (args) => pick(args.active).onDragCancel(args),
             },
-            screenReaderInstructions: { draggable: PLOT_DRAG_INSTRUCTIONS },
+            screenReaderInstructions: {
+              draggable: t('plot.drag.instructions'),
+            },
           }}
           onDragStart={({ active }) =>
             setDrag({
@@ -145,7 +152,8 @@ export function PlotSidebarPanel() {
           onDragCancel={() => setDrag(null)}
         >
           <PlotFilterSection
-            label="Plotlines"
+            label={t('plot.plotlines')}
+            showAllLabel={t('plot.showAllPlotlines')}
             canShowAll={plot.plotlines.some((p) => isHidden('plotline', p.id))}
             onShowAll={() => showAll('plotline')}
           >
@@ -167,13 +175,14 @@ export function PlotSidebarPanel() {
             </SortableContext>
             {editable && (
               <PlotFilterNewRow
-                label="New plotline"
+                label={t('plot.newPlotline')}
                 onClick={() => setCreatedId(addPlotline())}
               />
             )}
           </PlotFilterSection>
           <PlotFilterSection
-            label="Beats"
+            label={t('plot.beats')}
+            showAllLabel={t('plot.showAllBeats')}
             canShowAll={plot.beats.some((b) => isHidden('beat', b.id))}
             onShowAll={() => showAll('beat')}
           >
@@ -194,7 +203,7 @@ export function PlotSidebarPanel() {
             </SortableContext>
             {editable && (
               <PlotFilterNewRow
-                label="New beat"
+                label={t('plot.newBeat')}
                 onClick={() => setCreatedId(addBeat())}
               />
             )}
@@ -224,7 +233,7 @@ export function PlotSidebarPanel() {
           )}
         </DndContext>
       )}
-      <PlotCounter label={plotCounterLabel(plot, view)} />
+      <PlotCounter label={plotCounterLabel(t, plot, view)} />
     </div>
   );
 }

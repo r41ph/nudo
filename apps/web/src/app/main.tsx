@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter } from 'react-router-dom';
 import { queryClient } from '@web/shared/lib/query-client';
+import '@web/shared/lib/i18n';
 import '../index.css';
 import App from '@web/app/app';
 

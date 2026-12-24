@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAtomValue } from 'jotai';
+import { useTranslation } from 'react-i18next';
+import { AuthError } from '@web/features/auth/api/auth.api';
 import { isAuthenticatedAtom } from '@web/features/auth/state/auth.store';
 import { useAuth } from '@web/features/auth/hooks/use-auth';
 import { Button } from '@ui/components/ui/button';
@@ -14,6 +16,7 @@ import {
 } from '@ui/components/ui/card';
 
 export function LoginPage() {
+  const { t } = useTranslation();
   const isAuthenticated = useAtomValue(isAuthenticatedAtom);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -39,31 +42,26 @@ export function LoginPage() {
     }
   };
 
-  const errorMessage =
-    error instanceof Error
-      ? error.message
-      : error
-        ? 'Network error. Is the API running?'
-        : null;
+  const errorReason = error instanceof AuthError ? error.reason : 'generic';
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-gray-50">
       <Card className="w-full max-w-sm">
         <CardHeader>
           <CardTitle className="text-center text-2xl">
-            {isRegister ? 'Create Account' : 'Sign In'}
+            {isRegister ? t('auth.createAccount') : t('auth.signIn')}
           </CardTitle>
         </CardHeader>
         <CardContent>
-          {errorMessage && (
+          {error && (
             <div className="mb-4 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-              {errorMessage}
+              {t(`errors.${errorReason}`)}
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">{t('auth.email')}</Label>
               <Input
                 id="email"
                 type="email"
@@ -74,7 +72,7 @@ export function LoginPage() {
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password">{t('auth.password')}</Label>
               <Input
                 id="password"
                 type="password"
@@ -86,7 +84,7 @@ export function LoginPage() {
 
             {isRegister && (
               <div className="space-y-2">
-                <Label htmlFor="displayName">Display Name (optional)</Label>
+                <Label htmlFor="displayName">{t('auth.displayName')}</Label>
                 <Input
                   id="displayName"
                   type="text"
@@ -97,18 +95,22 @@ export function LoginPage() {
             )}
 
             <Button type="submit" disabled={isPending} className="w-full">
-              {isPending ? 'Loading...' : isRegister ? 'Register' : 'Sign In'}
+              {isPending
+                ? t('common.loading')
+                : isRegister
+                  ? t('auth.register')
+                  : t('auth.signIn')}
             </Button>
           </form>
 
           <p className="mt-6 text-center text-sm text-muted-foreground">
-            {isRegister ? 'Already have an account?' : "Don't have an account?"}{' '}
+            {isRegister ? t('auth.hasAccount') : t('auth.noAccount')}{' '}
             <button
               type="button"
               onClick={() => setIsRegister(!isRegister)}
               className="text-primary hover:underline"
             >
-              {isRegister ? 'Sign In' : 'Register'}
+              {isRegister ? t('auth.signIn') : t('auth.register')}
             </button>
           </p>
         </CardContent>

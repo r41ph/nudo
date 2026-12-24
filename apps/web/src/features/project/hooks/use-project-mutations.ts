@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import {
@@ -21,6 +22,7 @@ function neighbourOf(projects: Project[], id: string): Project | undefined {
 }
 
 export function useProjectMutations() {
+  const { t } = useTranslation();
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const invalidateProjects = () =>
@@ -36,7 +38,7 @@ export function useProjectMutations() {
     onSuccess: ({ createProject: { project } }) =>
       navigate(projectPath(project.id)),
     onError: () =>
-      toast.error('Could not create the project — try again.', {
+      toast.error(t('project.createError'), {
         id: 'project-create-error',
       }),
     onSettled: invalidateProjects,
@@ -64,7 +66,7 @@ export function useProjectMutations() {
       if (context?.previous) {
         queryClient.setQueryData(PROJECTS_QUERY_KEY, context.previous);
       }
-      toast.error('Could not rename the project — try again.', {
+      toast.error(t('project.renameError'), {
         id: 'project-rename-error',
       });
     },
@@ -81,7 +83,7 @@ export function useProjectMutations() {
       navigate(next ? projectPath(next.id) : '/');
     },
     onError: () =>
-      toast.error('Could not delete the project — try again.', {
+      toast.error(t('project.deleteError'), {
         id: 'project-delete-error',
       }),
     onSettled: invalidateProjects,

@@ -1,4 +1,5 @@
 import { useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useNavigate, Navigate } from 'react-router-dom';
 import { useAtomValue } from 'jotai';
 import { useQuery, useMutation } from '@tanstack/react-query';
@@ -20,11 +21,12 @@ import { Button } from '@ui/components/ui/button';
 import { PlusIcon } from 'lucide-react';
 
 export function HomePage() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const isAuthenticated = useAtomValue(isAuthenticatedAtom);
   const projectId = useProjectId();
 
-  const { data, isLoading, isError, error, refetch } = useQuery({
+  const { data, isLoading, isError, refetch } = useQuery({
     queryKey: documentsQueryKey(projectId),
     queryFn: () =>
       graphqlClient.request<{
@@ -43,7 +45,7 @@ export function HomePage() {
         createNode: { document: { id: string } };
       }>(CREATE_NODE, {
         projectId,
-        kind: 'section',
+        kind: 'document',
         parentId: null,
         title: variables.title,
         content: variables.content,
@@ -57,17 +59,17 @@ export function HomePage() {
 
   const handleCreateDocument = useCallback(() => {
     createDocument({
-      title: 'Untitled Document',
+      title: t('document.newTitle'),
       content: [{ type: 'p', children: [{ text: '' }] }],
     });
-  }, [createDocument]);
+  }, [createDocument, t]);
 
   if (!isAuthenticated) return <Navigate to="/login" />;
 
   if (isLoading) {
     return (
       <div className="flex h-64 items-center justify-center text-gray-500">
-        Loading...
+        {t('common.loading')}
       </div>
     );
   }
@@ -79,12 +81,9 @@ export function HomePage() {
         role="alert"
         className="flex flex-col h-64 items-center justify-center gap-4"
       >
-        <p className="text-destructive">
-          We couldn&apos;t load your documents.{' '}
-          {error instanceof Error ? error.message : 'Please try again.'}
-        </p>
+        <p className="text-destructive">{t('home.loadError')}</p>
         <Button variant="outline" onClick={() => refetch()}>
-          Retry
+          {t('common.retry')}
         </Button>
       </div>
     );
@@ -97,16 +96,14 @@ export function HomePage() {
 
   return (
     <div className="flex flex-col h-64 items-center justify-center gap-4 w-full">
-      <p className="text-gray-500">
-        No documents yet. Create one to get started.
-      </p>
+      <p className="text-gray-500">{t('home.empty')}</p>
       <Button onClick={handleCreateDocument} disabled={creating}>
         <PlusIcon className="h-4 w-4 mr-2" />
-        Create Your First Document
+        {t('home.createFirst')}
       </Button>
       {createFailed && (
         <p role="alert" className="text-sm text-destructive">
-          Couldn&apos;t create the document. Please try again.
+          {t('document.createError')}
         </p>
       )}
     </div>

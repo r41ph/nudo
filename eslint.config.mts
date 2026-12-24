@@ -1,6 +1,7 @@
 import js from '@eslint/js';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
+import i18next from 'eslint-plugin-i18next';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 import pluginReact from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
@@ -61,6 +62,26 @@ export default defineConfig([
   {
     files: ['apps/web/**/*.{js,jsx,ts,tsx}', 'packages/ui/src/**/*.{ts,tsx}'],
     extends: [jsxA11y.flatConfigs.recommended],
+  },
+  {
+    files: ['apps/web/src/**/*.tsx'],
+    ignores: ['**/*.test.tsx', 'apps/web/src/test/**'],
+    plugins: { i18next },
+    rules: {
+      'i18next/no-literal-string': [
+        'error',
+        {
+          mode: 'jsx-only',
+          'should-validate-template': true,
+          'jsx-attributes': {
+            include: ['aria-label', 'title', 'placeholder', 'alt'],
+          },
+          // Replaces the plugin's defaults, which allow any all-caps text.
+          words: { exclude: ['nudo', /^\P{L}+$/u] },
+          message: 'Move this text to apps/web/src/locales/en-GB.json',
+        },
+      ],
+    },
   },
   {
     files: ['apps/**/*.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],

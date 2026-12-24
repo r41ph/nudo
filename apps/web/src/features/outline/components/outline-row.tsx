@@ -1,8 +1,10 @@
 import { memo, useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { Icon } from '@ui/components/icon/icon';
 import { Button } from '@ui/components/ui/button';
 import { Input } from '@ui/components/ui/input';
+import { useFormatters } from '@ui/hooks/use-formatters';
 import { cn } from '@ui/lib/utils';
 import { NodeStatusControl } from '@web/features/outline/components/status-control';
 import { DeleteNodeDialog } from '@web/features/outline/components/delete-node-dialog';
@@ -70,26 +72,30 @@ const RenameInput = ({
   submitOnBlur,
   cancel,
   font,
-}: ReturnType<typeof useInlineRename> & { font: string }) => (
-  <Input
-    ref={inputRef}
-    value={value}
-    aria-label="Title"
-    onClick={stop}
-    onChange={(e) => setValue(e.target.value)}
-    onBlur={submitOnBlur}
-    onKeyDown={(e) => {
-      if (e.key === 'Enter') submit();
-      if (e.key === 'Escape') cancel();
-    }}
-    className={cn(
-      font,
-      'h-auto min-w-0 flex-1 rounded-none border-0 bg-transparent p-0 text-foreground shadow-none',
-      'dark:bg-transparent focus-visible:border-0 focus-visible:ring-0',
-      '[outline:2px_solid_var(--ring)] [outline-offset:2px]'
-    )}
-  />
-);
+}: ReturnType<typeof useInlineRename> & { font: string }) => {
+  const { t } = useTranslation();
+
+  return (
+    <Input
+      ref={inputRef}
+      value={value}
+      aria-label={t('outline.title')}
+      onClick={stop}
+      onChange={(e) => setValue(e.target.value)}
+      onBlur={submitOnBlur}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter') submit();
+        if (e.key === 'Escape') cancel();
+      }}
+      className={cn(
+        font,
+        'h-auto min-w-0 flex-1 rounded-none border-0 bg-transparent p-0 text-foreground shadow-none',
+        'dark:bg-transparent focus-visible:border-0 focus-visible:ring-0',
+        '[outline:2px_solid_var(--ring)] [outline-offset:2px]'
+      )}
+    />
+  );
+};
 
 export const OutlineRow = memo(function OutlineRow({
   id,
@@ -108,6 +114,8 @@ export const OutlineRow = memo(function OutlineRow({
   onToggle,
 }: OutlineRowProps) {
   const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const { t } = useTranslation();
+  const format = useFormatters();
 
   const rename = useInlineRename(title, (value, { viaBlur }) => {
     onRename(id, value);
@@ -115,8 +123,11 @@ export const OutlineRow = memo(function OutlineRow({
     // the change has to be visible and reversible.
     if (viaBlur && value !== title) {
       const previous = title;
-      toast(`Renamed to “${value}”`, {
-        action: { label: 'Undo', onClick: () => onRename(id, previous) },
+      toast(t('outline.renamed', { title: value }), {
+        action: {
+          label: t('common.undo'),
+          onClick: () => onRename(id, previous),
+        },
       });
     }
   });
@@ -150,7 +161,7 @@ export const OutlineRow = memo(function OutlineRow({
         <button
           type="button"
           onClick={handleToggle}
-          aria-label={isOpen ? 'Fold' : 'Unfold'}
+          aria-label={isOpen ? t('outline.fold') : t('outline.unfold')}
           className={TOGGLE}
         >
           <Icon
@@ -177,7 +188,7 @@ export const OutlineRow = memo(function OutlineRow({
               stop(e);
               rename.start();
             }}
-            aria-label={`Rename ${title}`}
+            aria-label={t('outline.renameNamed', { title })}
             className={SEPARATOR_ACTION}
           >
             <Icon name="pen" />
@@ -189,7 +200,7 @@ export const OutlineRow = memo(function OutlineRow({
               stop(e);
               openDeleteDialog();
             }}
-            aria-label={`Delete ${title}`}
+            aria-label={t('outline.deleteNamed', { title })}
             className={SEPARATOR_ACTION}
           >
             <Icon name="trash" />
@@ -230,7 +241,7 @@ export const OutlineRow = memo(function OutlineRow({
         <button
           type="button"
           onClick={handleToggle}
-          aria-label={isOpen ? 'Collapse' : 'Expand'}
+          aria-label={isOpen ? t('outline.collapse') : t('outline.expand')}
           className={TOGGLE}
         >
           <Icon
@@ -256,7 +267,7 @@ export const OutlineRow = memo(function OutlineRow({
 
       <div className={cn('shrink-0 items-center gap-1.5', REVEAL)}>
         <span className="text-[11.5px] tabular-nums text-muted-foreground">
-          {wordCount.toLocaleString()}
+          {format.number(wordCount)}
         </span>
         {/* On every row, not just folders as the handoff has it — a document's
             own status is what a writer tracks most. */}

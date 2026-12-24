@@ -266,6 +266,11 @@ test('the minimap goes away when hidden beats make the board fit', async ({
     await page.getByRole('checkbox', { name, checked: false }).first().click();
   }
   await expect(minimap).toBeVisible();
+  // The beats are still unfolding, so until then the board can't scroll all
+  // the way and the minimap's size keeps changing.
+  await expect
+    .poll(async () => (await boardScroll(board)).maxLeft)
+    .toBe(maxLeft);
 
   // The scroll went back to the start while the board fitted.
   const frame = page.getByRole('group', { name: 'Board position' });

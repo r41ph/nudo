@@ -13,6 +13,7 @@ import {
   type MinimapLayout,
   type MinimapMetrics,
 } from '@web/features/plot/lib/plot-minimap';
+import { i18n } from '@web/shared/lib/i18n';
 
 const INNER_WIDTH = 232;
 const MAX_HEIGHT = 120;
@@ -235,13 +236,13 @@ describe('visibleRange', () => {
 describe('positionLabel', () => {
   it('names both ranges with their visible totals', () => {
     expect(
-      positionLabel({ first: 2, last: 4 }, 15, { first: 1, last: 3 }, 4)
+      positionLabel(i18n.t, { first: 2, last: 4 }, 15, { first: 1, last: 3 }, 4)
     ).toBe('Beats 2–4 of 15 · Plotlines 1–3 of 4');
   });
 
   it('uses the singular for a single item', () => {
     expect(
-      positionLabel({ first: 3, last: 3 }, 15, { first: 1, last: 1 }, 1)
+      positionLabel(i18n.t, { first: 3, last: 3 }, 15, { first: 1, last: 1 }, 1)
     ).toBe('Beat 3 of 15 · Plotline 1 of 1');
   });
 });

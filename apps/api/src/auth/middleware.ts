@@ -1,4 +1,5 @@
 import type { Request, Response, NextFunction } from 'express';
+import { API_ERROR } from '../constants/errors.constants.js';
 import { verifyToken } from './utils.js';
 
 export interface AuthRequest extends Request {
@@ -18,7 +19,7 @@ export function authMiddleware(
     const token = authHeader.slice(7);
     const decoded = verifyToken(token);
     if (!decoded) {
-      res.status(401).json({ error: 'Invalid or expired token' });
+      res.status(401).json({ error: API_ERROR.INVALID_TOKEN });
       return;
     }
     req.userId = decoded.userId;

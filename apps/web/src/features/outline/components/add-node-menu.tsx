@@ -1,4 +1,5 @@
 import { memo, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Icon, type IconName } from '@ui/components/icon/icon';
 import {
   DropdownMenu,
@@ -8,10 +9,10 @@ import {
 } from '@ui/components/ui/dropdown-menu';
 import type { NodeKind } from '@web/shared/types/outline.types';
 
-const KIND_META: { kind: NodeKind; label: string; icon: IconName }[] = [
-  { kind: 'document', label: 'Document', icon: 'fileText' },
-  { kind: 'folder', label: 'Folder', icon: 'folder' },
-  { kind: 'separator', label: 'Separator', icon: 'minus' },
+const KIND_META: { kind: NodeKind; icon: IconName }[] = [
+  { kind: 'document', icon: 'fileText' },
+  { kind: 'folder', icon: 'folder' },
+  { kind: 'separator', icon: 'minus' },
 ];
 
 interface AddNodeMenuProps {
@@ -25,6 +26,8 @@ export const AddNodeMenu = memo(function AddNodeMenu({
   onAdd,
   align = 'start',
 }: AddNodeMenuProps) {
+  const { t } = useTranslation();
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>{trigger}</DropdownMenuTrigger>
@@ -33,14 +36,14 @@ export const AddNodeMenu = memo(function AddNodeMenu({
         className="w-44"
         onClick={(e) => e.stopPropagation()}
       >
-        {KIND_META.map(({ kind, label, icon }) => (
+        {KIND_META.map(({ kind, icon }) => (
           <DropdownMenuItem
             key={kind}
             onSelect={() => onAdd(kind)}
             className="gap-2.5"
           >
             <Icon name={icon} className="size-4 text-muted-foreground" />
-            <span className="text-[13px]">{label}</span>
+            <span className="text-[13px]">{t(`outline.kind.${kind}`)}</span>
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>

@@ -53,6 +53,7 @@
     "@secretlint/secretlint-rule-preset-recommend": "13.1.0",
     "eslint": "^9.39.2",
     "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-i18next": "6.1.5",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",

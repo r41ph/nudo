@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
-import { screen, waitFor } from '@testing-library/react';
+import { act, screen, waitFor } from '@testing-library/react';
 import App from '@web/app/app';
+import { i18n } from '@web/shared/lib/i18n';
 import { renderWithProviders, createStore } from '@web/test/test-utils';
 import { tokenAtom, userAtom } from '@web/features/auth/state/auth.store';
 import {
@@ -91,6 +92,23 @@ describe('App routing', () => {
       initialRoute: `/document/${MOCK_DOCUMENT.id}`,
     });
     expect(screen.queryByTestId('document-page')).not.toBeInTheDocument();
+  });
+
+  it('names the notification region in the interface language', async () => {
+    i18n.addResourceBundle('es-ES', 'translation', {
+      common: { notifications: 'Notificaciones' },
+    });
+    renderWithProviders(<App />, { initialRoute: '/login' });
+    expect(
+      screen.getByRole('region', { name: /^Notifications/ })
+    ).toBeInTheDocument();
+
+    await act(() => i18n.changeLanguage('es-ES'));
+
+    expect(
+      screen.getByRole('region', { name: /^Notificaciones/ })
+    ).toBeInTheDocument();
+    i18n.removeResourceBundle('es-ES', 'translation');
   });
 
   it('login and register routes do not render app shell', () => {

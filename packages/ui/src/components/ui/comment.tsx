@@ -7,12 +7,6 @@ import type { CreatePlateEditorOptions } from 'platejs/react';
 import { getCommentKey, getDraftCommentKey } from '@platejs/comment';
 import { CommentPlugin, useCommentId } from '@platejs/comment/react';
 import {
-  differenceInDays,
-  differenceInHours,
-  differenceInMinutes,
-  format,
-} from 'date-fns';
-import {
   ArrowUpIcon,
   CheckIcon,
   MoreHorizontalIcon,
@@ -28,6 +22,7 @@ import {
   usePlateEditor,
   usePluginOption,
 } from 'platejs/react';
+import { useTranslation } from 'react-i18next';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@ui/components/ui/avatar';
 import { Button } from '@ui/components/ui/button';
@@ -38,6 +33,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@ui/components/ui/dropdown-menu';
+import { useFormatters } from '@ui/hooks/use-formatters';
 import { cn } from '@ui/lib/utils';
 import { BasicMarksKit } from '@ui/components/editor/plugins/basic-marks-kit';
 import {
@@ -77,7 +73,9 @@ export function Comment(props: {
     onEditorClick,
   } = props;
 
+  const { t } = useTranslation();
   const editor = useEditorRef();
+  const format = useFormatters();
   const userInfo = usePluginOption(discussionPlugin, 'user', comment.userId);
   const currentUserId = usePluginOption(discussionPlugin, 'currentUserId');
 
@@ -203,9 +201,9 @@ export function Comment(props: {
 
         <div className="text-muted-foreground/80 text-xs leading-none">
           <span className="mr-1">
-            {formatCommentDate(new Date(comment.createdAt))}
+            {format.age(new Date(comment.createdAt))}
           </span>
-          {comment.isEdited && <span>(edited)</span>}
+          {comment.isEdited && <span>{t('discussion.edited')}</span>}
         </div>
 
         {isMyComment && (hovering || dropdownOpen) && (
@@ -352,22 +350,21 @@ function CommentMoreDropdown(props: {
     onRemoveComment,
   } = props;
 
+  const { t } = useTranslation();
   const selectedEditCommentRef = React.useRef<boolean>(false);
 
   const onDeleteComment = React.useCallback(() => {
-    if (!comment.id)
-      return alert('You are operating too quickly, please try again later.');
+    if (!comment.id) return alert(t('discussion.tooQuick'));
     onRemoveComment?.();
-  }, [comment.id, onRemoveComment]);
+  }, [comment.id, onRemoveComment, t]);
 
   const onEditComment = React.useCallback(() => {
     selectedEditCommentRef.current = true;
 
-    if (!comment.id)
-      return alert('You are operating too quickly, please try again later.');
+    if (!comment.id) return alert(t('discussion.tooQuick'));
 
     setEditingId(comment.id);
-  }, [comment.id, setEditingId]);
+  }, [comment.id, setEditingId, t]);
 
   return (
     <DropdownMenu
@@ -394,11 +391,11 @@ function CommentMoreDropdown(props: {
         <DropdownMenuGroup>
           <DropdownMenuItem onClick={onEditComment}>
             <PencilIcon className="size-4" />
-            Edit comment
+            {t('discussion.editComment')}
           </DropdownMenuItem>
           <DropdownMenuItem onClick={onDeleteComment}>
             <TrashIcon className="size-4" />
-            Delete comment
+            {t('discussion.deleteComment')}
           </DropdownMenuItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>
@@ -434,6 +431,7 @@ export function CommentCreateForm({
   discussionId?: string;
   focusOnMount?: boolean;
 }) {
+  const { t } = useTranslation();
   const discussions = usePluginOption(discussionPlugin, 'discussions');
 
   const editor = useEditorRef();
@@ -600,7 +598,7 @@ export function CommentCreateForm({
                   onAddComment();
                 }
               }}
-              placeholder="Reply..."
+              placeholder={t('discussion.replyPlaceholder')}
               autoComplete="off"
               autoFocus={autoFocus}
             />
@@ -625,22 +623,3 @@ export function CommentCreateForm({
     </div>
   );
 }
-
-export const formatCommentDate = (date: Date) => {
-  const now = new Date();
-  const diffMinutes = differenceInMinutes(now, date);
-  const diffHours = differenceInHours(now, date);
-  const diffDays = differenceInDays(now, date);
-
-  if (diffMinutes < 60) {
-    return `${diffMinutes}m`;
-  }
-  if (diffHours < 24) {
-    return `${diffHours}h`;
-  }
-  if (diffDays < 2) {
-    return `${diffDays}d`;
-  }
-
-  return format(date, 'MM/dd/yyyy');
-};

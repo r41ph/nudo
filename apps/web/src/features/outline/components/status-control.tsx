@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -7,7 +8,7 @@ import {
 } from '@ui/components/ui/dropdown-menu';
 import {
   EmptyStatusDot,
-  STATUS_LABELS,
+  STATUS_LABEL_KEYS,
   StatusDot,
   StatusMenuItems,
 } from '@web/shared/components/status-menu';
@@ -22,13 +23,17 @@ export const NodeStatusControl = memo(function NodeStatusControl({
   status,
   onChange,
 }: NodeStatusControlProps) {
+  const { t } = useTranslation();
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <button
           type="button"
           aria-label={
-            status ? `Status: ${STATUS_LABELS[status]}` : 'Set status'
+            status
+              ? t('status.current', { status: t(STATUS_LABEL_KEYS[status]) })
+              : t('status.set')
           }
           onClick={(e) => e.stopPropagation()}
           className="flex size-5 shrink-0 items-center justify-center rounded-full hover:cursor-pointer"
@@ -42,7 +47,7 @@ export const NodeStatusControl = memo(function NodeStatusControl({
         onClick={(e) => e.stopPropagation()}
       >
         <DropdownMenuLabel className="text-xs text-muted-foreground">
-          Status
+          {t('status.label')}
         </DropdownMenuLabel>
         <StatusMenuItems status={status} onChange={onChange} />
       </DropdownMenuContent>

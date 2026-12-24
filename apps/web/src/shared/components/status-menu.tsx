@@ -1,4 +1,6 @@
 import { memo, type CSSProperties } from 'react';
+import type { ParseKeys } from 'i18next';
+import { useTranslation } from 'react-i18next';
 import { Icon } from '@ui/components/icon/icon';
 import { DropdownMenuItem } from '@ui/components/ui/dropdown-menu';
 import { cn } from '@ui/lib/utils';
@@ -6,11 +8,11 @@ import type { NodeStatus } from '@web/shared/types/outline.types';
 
 // Shared by every status control (outline dot, row menu, inspector field) so
 // they can't drift apart.
-export const STATUS_LABELS: Record<NodeStatus, string> = {
-  planned: 'Planned',
-  drafting: 'Drafting',
-  done: 'Done',
-};
+export const STATUS_LABEL_KEYS = {
+  planned: 'status.planned',
+  drafting: 'status.drafting',
+  done: 'status.done',
+} as const satisfies Record<NodeStatus, ParseKeys>;
 
 const STATUS_ORDER: NodeStatus[] = ['planned', 'drafting', 'done'];
 
@@ -65,6 +67,8 @@ export const StatusMenuItems = memo(function StatusMenuItems({
   status: NodeStatus | null;
   onChange: (status: NodeStatus | null) => void;
 }) {
+  const { t } = useTranslation();
+
   return (
     <>
       {STATUS_ORDER.map((value) => (
@@ -74,7 +78,7 @@ export const StatusMenuItems = memo(function StatusMenuItems({
           className="gap-2"
         >
           <StatusDot status={value} />
-          <span className="flex-1">{STATUS_LABELS[value]}</span>
+          <span className="flex-1">{t(STATUS_LABEL_KEYS[value])}</span>
           {value === status && (
             <Icon name="check" className="size-3.5 text-accent-foreground" />
           )}
@@ -82,7 +86,7 @@ export const StatusMenuItems = memo(function StatusMenuItems({
       ))}
       <DropdownMenuItem onSelect={() => onChange(null)} className="gap-2">
         <EmptyStatusDot />
-        <span className="flex-1">No status</span>
+        <span className="flex-1">{t('status.none')}</span>
         {status === null && (
           <Icon name="check" className="size-3.5 text-accent-foreground" />
         )}

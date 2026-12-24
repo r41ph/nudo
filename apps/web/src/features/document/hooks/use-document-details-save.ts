@@ -4,6 +4,7 @@ import { UPDATE_DOCUMENT_DETAILS } from '@web/features/document/api/document.api
 import { DETAILS_DEBOUNCE_MS } from '@web/features/document/constants/inspector.constants';
 import type { DocumentDetails } from '@web/features/document/document.types';
 import { graphqlClient } from '@web/shared/lib/graphql-client';
+import { i18n } from '@web/shared/lib/i18n';
 import { queryClient } from '@web/shared/lib/query-client';
 import type { NodeStatus } from '@web/shared/types/outline.types';
 
@@ -23,8 +24,7 @@ interface UpdateDetailsResponse {
 }
 
 type CachedDocument =
-  | { documentById: (SavedDetails & Record<string, unknown>) | null }
-  | undefined;
+  { documentById: (SavedDetails & Record<string, unknown>) | null } | undefined;
 
 // A plain function rather than useMutation: the flush on unmount (closing the
 // panel, switching documents) has to complete after the component is gone, so
@@ -58,7 +58,7 @@ async function saveDetails(id: string, patch: DetailsPatch): Promise<void> {
     queryClient.invalidateQueries({ queryKey: ['outline'] });
     queryClient.invalidateQueries({ queryKey: ['documents'] });
   } catch (error) {
-    toast.error('Could not save details — try again.', {
+    toast.error(i18n.t('inspector.saveErrorToast'), {
       id: 'inspector-save-error',
     });
     throw error;

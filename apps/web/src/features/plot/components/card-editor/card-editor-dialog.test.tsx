@@ -7,10 +7,7 @@ import {
   holdPlotRefetch,
   renderBoard,
 } from '@web/features/plot/test/plot-board-harness';
-import {
-  PLOT_DRAG_INSTRUCTIONS,
-  PLOT_EDIT_MIN_WIDTH,
-} from '@web/features/plot/constants/plot.constants';
+import { PLOT_EDIT_MIN_WIDTH } from '@web/features/plot/constants/plot.constants';
 import { setViewportWidth } from '@web/test/media';
 import {
   MOCK_PLOTLINES,
@@ -18,6 +15,8 @@ import {
   MOCK_PLOT_CARDS,
 } from '@web/test/mocks/fixtures';
 
+const PLOT_DRAG_INSTRUCTIONS =
+  'To move it, press Space, use the arrow keys, then press Space to drop it or Escape to cancel.';
 const [MAIN] = MOCK_PLOTLINES;
 const [, , END] = MOCK_PLOT_BEATS;
 const [LOGBOOK] = MOCK_PLOT_CARDS;

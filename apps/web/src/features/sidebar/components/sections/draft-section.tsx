@@ -2,6 +2,7 @@ import { useCallback, useMemo, useRef } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { useSetAtom } from 'jotai';
+import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { Icon } from '@ui/components/icon/icon';
 import { Button } from '@ui/components/ui/button';
@@ -39,13 +40,8 @@ import type { NodeKind, NodeStatus } from '@web/shared/types/outline.types';
 
 const EMPTY_CONTENT = [{ type: 'p', children: [{ text: '' }] }];
 
-const DEFAULT_TITLE: Record<NodeKind, string> = {
-  document: 'Untitled',
-  folder: 'Untitled Folder',
-  separator: 'Part',
-};
-
 export function DraftSection() {
+  const { t } = useTranslation();
   const { documentId: activeDocId } = useParams<{ documentId: string }>();
   const projectId = useProjectId();
   const navigate = useNavigate();
@@ -109,7 +105,7 @@ export function DraftSection() {
       graphqlClient.request(RENAME_DOCUMENT, v),
     onSuccess: invalidateWithDocument,
     onError: () =>
-      toast.error('Could not rename — try again.', {
+      toast.error(t('outline.renameError'), {
         id: 'outline-rename-error',
       }),
   });
@@ -119,7 +115,7 @@ export function DraftSection() {
       graphqlClient.request(SET_NODE_STATUS, v),
     onSuccess: invalidateWithDocument,
     onError: () =>
-      toast.error('Could not update status — try again.', {
+      toast.error(t('outline.statusError'), {
         id: 'outline-status-error',
       }),
   });
@@ -132,7 +128,7 @@ export function DraftSection() {
           projectId,
           kind: v.kind,
           parentId: v.parentId,
-          title: DEFAULT_TITLE[v.kind],
+          title: t(`outline.defaultTitle.${v.kind}`),
           content: EMPTY_CONTENT,
         }
       ),
@@ -144,7 +140,7 @@ export function DraftSection() {
       }
     },
     onError: () =>
-      toast.error('Could not create — try again.', {
+      toast.error(t('outline.createError'), {
         id: 'outline-create-error',
       }),
   });
@@ -154,7 +150,7 @@ export function DraftSection() {
       graphqlClient.request(DELETE_DOCUMENT, v),
     onSuccess: invalidate,
     onError: () =>
-      toast.error('Could not delete — try again.', {
+      toast.error(t('outline.deleteError'), {
         id: 'outline-delete-error',
       }),
   });
@@ -227,7 +223,7 @@ export function DraftSection() {
       {/* `--muted-foreground` rather than `--faint`: the latter fails the
           4.5:1 bar at this size. */}
       <SidebarGroupLabel className="mb-[13px] h-7 justify-between gap-2 pr-1.5 pl-2.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-        Draft
+        {t('outline.draft')}
         <AddNodeMenu
           onAdd={handleAddRoot}
           align="end"
@@ -235,7 +231,7 @@ export function DraftSection() {
             <Button
               variant="ghost"
               size="icon-sm"
-              aria-label="Add to Draft"
+              aria-label={t('outline.addToDraft')}
               className="size-6.5 rounded-md text-muted-foreground hover:cursor-pointer hover:text-accent-foreground [&_svg]:size-3.5"
             >
               <Icon name="plus" />

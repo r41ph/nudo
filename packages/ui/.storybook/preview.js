@@ -1,4 +1,5 @@
 import React from 'react';
+import '@web/shared/lib/i18n';
 import './storybook.css';
 import { TooltipProvider } from '../src/components/ui/tooltip';
 import { jotaiDecorator } from './decorators/jotai-decorator';
