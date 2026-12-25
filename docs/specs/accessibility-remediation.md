@@ -2,7 +2,8 @@
 
 > Status: In progress (Task 1: PR #82 — https://github.com/r41ph/nudo/pull/82;
 > Task 2: PR #83 — https://github.com/r41ph/nudo/pull/83;
-> Task 3: PR #84 — https://github.com/r41ph/nudo/pull/84)
+> Task 3: PR #84 — https://github.com/r41ph/nudo/pull/84;
+> Task 4: PR #86 — https://github.com/r41ph/nudo/pull/86)
 > Depends on: `docs/specs/quality-constraints-accessibility.md` (merged first)
 
 ## Objective

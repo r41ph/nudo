@@ -10,7 +10,7 @@ import {
 } from '@web/features/plot/constants/plot.constants';
 import type { Plot } from '@web/features/plot/plot.types';
 import { PLOT_ROUTE } from '@web/shared/lib/routes';
-import { knownViolations } from './helpers/known-violations';
+import { dragGhostException } from './helpers/drag';
 
 const PROJECT_ID = 'story-project';
 const VIEW_KEY = PLOT_VIEW_STORAGE_PREFIX + PROJECT_ID;
@@ -134,7 +134,7 @@ export const ViewOnly: Story = {
 // Picked up from the keyboard and moved one down: the overlay, the faded
 // source row and the drop line under its target.
 export const Dragging: Story = {
-  parameters: { plot: PLOT, ...knownViolations('color-contrast') },
+  parameters: { plot: PLOT, ...dragGhostException },
   play: async ({ canvas, userEvent }) => {
     (await canvas.findByRole('button', { name: 'Drag The heist' })).focus();
     await userEvent.keyboard('[Space]');

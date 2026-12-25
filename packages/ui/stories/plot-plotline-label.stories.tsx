@@ -7,12 +7,7 @@ import {
   PLOT_LABEL_COLUMN_WIDTH,
 } from '@web/features/plot/constants/plot.constants';
 import { i18n } from '@web/shared/lib/i18n';
-import { knownViolations } from './helpers/known-violations';
-import {
-  pickMenuItem,
-  openMenuException,
-  RADIX_HIDDEN_PAGE_RULE,
-} from './helpers/menu';
+import { pickMenuItem, openMenuException } from './helpers/menu';
 
 const noop = () => {};
 
@@ -118,16 +113,7 @@ export const MenuOpenWithCards: Story = {
 };
 
 export const ColourMenuOpen: Story = {
-  parameters: {
-    a11y: {
-      config: {
-        rules: [
-          RADIX_HIDDEN_PAGE_RULE,
-          ...knownViolations('color-contrast').a11y.config.rules,
-        ],
-      },
-    },
-  },
+  parameters: openMenuException,
   play: async (context) => {
     await openMenu(context);
     // The menu portals to <body>, outside the canvas.
