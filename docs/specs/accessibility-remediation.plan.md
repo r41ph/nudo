@@ -7,12 +7,12 @@
 ## Overview
 
 Clear the baseline the constraint PR seeded, one group of violations per
-PR (spec open question 2), then remove the ratchet. Each PR shrinks the
+PR, then remove the ratchet. Each PR shrinks the
 baseline and leaves every gate green.
 
 Order: app shell and editor (small, visible on every page) → ARIA misuse →
-plot grid roles → colour tokens → outline keyboard reorder → ratchet
-removal.
+plot grid roles → colour tokens → outline keyboard reorder → outline "Move
+to…" menu → ratchet removal.
 
 ## Architecture decisions
 
@@ -34,7 +34,7 @@ removal.
 | Token shade changes shift the look more than expected                          | Nearest passing shade only; check both themes in Storybook; ask before going further than that.           |
 | Plot grid role fixes break its keyboard navigation or dnd-kit sorting          | Run `pnpm test:web plot`; manual keyboard check of the plot board.                                         |
 | Radix `aria-hidden-focus` comes from portalled content we don't control        | Reproduce in one story first; if it's Radix itself, record an exception instead of patching shadcn files. |
-| Keyboard reorder in the outline doesn't fit the current headless-tree setup    | Spec open question 1 decides up front: build it, or record an accepted exception with a follow-up spec.   |
+| Keyboard reorder in the outline doesn't fit the current headless-tree setup    | Ask before falling back to an accepted exception with a follow-up spec.                                   |
 | Storybook and Lighthouse don't flag a fixed entry left in the baseline         | Each task re-runs the gate with the entry removed; the final task checks nothing is left.                 |
 
 ## Verification checkpoints
