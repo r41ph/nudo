@@ -1,11 +1,26 @@
 import React from 'react';
-import '@web/shared/lib/i18n';
+import { DEFAULT_LOCALE, i18n } from '@web/shared/lib/i18n';
 import './storybook.css';
 import { TooltipProvider } from '../src/components/ui/tooltip';
 import { jotaiDecorator } from './decorators/jotai-decorator';
 
 /** @type { import('@storybook/react-vite').Preview } */
 const preview = {
+  globalTypes: {
+    locale: {
+      description: 'Interface language',
+      toolbar: {
+        icon: 'globe',
+        dynamicTitle: true,
+        items: [
+          { value: 'en-GB', title: 'English' },
+          { value: 'es-ES', title: 'Español' },
+        ],
+      },
+    },
+  },
+  initialGlobals: { locale: DEFAULT_LOCALE },
+  loaders: [({ globals }) => i18n.changeLanguage(globals.locale)],
   decorators: [
     jotaiDecorator,
     (Story) =>

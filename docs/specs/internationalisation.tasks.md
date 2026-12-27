@@ -144,13 +144,13 @@ Rules for every strings task (4–7):
 ### Task 9: Spanish file
 
 **Acceptance criteria:**
-- [ ] The language files test comes first and fails for a missing key, an extra key, a different placeholder and an empty value.
-- [ ] `es-ES.json` is complete, uses "tú" and follows the spec's terms.
-- [ ] Storybook has a toolbar control to view any story in Spanish. The axe run stays in English.
+- [x] The language files test comes first and fails for a missing key, an extra key, a different placeholder and an empty value.
+- [x] `es-ES.json` is complete, uses "tú" and follows the spec's terms.
+- [x] Storybook has a toolbar control to view any story in Spanish. The axe run stays in English.
 - [ ] **The user reviews the Spanish text before the PR is opened.**
 
 **Verification:**
-- [ ] `pnpm test:web locales`
+- [x] `pnpm test:web locales`
 
 **Files:** `apps/web/src/locales/es-ES.json`, a test beside it, `shared/lib/i18n.ts`, `packages/ui/.storybook/preview.js`
 **Scope:** M
