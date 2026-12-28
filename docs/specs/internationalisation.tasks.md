@@ -221,16 +221,16 @@ Rules for every strings task (4–7):
 ### Task 14: E2E, checks and finish PR 2
 
 **Acceptance criteria:**
-- [ ] One e2e journey in an `es-ES` browser: register, see Spanish starter content, type, switch to English without losing the text, reload, still English.
-- [ ] `a11y.spec.ts` scans the open Language submenu.
-- [ ] By hand, every screen, dialog and menu in Spanish, at 1280 px and at mobile width: nothing cut off, no English left. Drag announcements checked with a screen reader or the live region's text.
-- [ ] `.claude/rules/frontend.md` lists the steps to add a language.
-- [ ] `/security-review` run, with findings fixed or recorded in the PR.
+- [x] One e2e journey in an `es-ES` browser: register, see Spanish starter content, type, switch to English without losing the text, reload, still English.
+- [x] `a11y.spec.ts` scans the open Language submenu.
+- [x] By hand, every screen, dialog and menu in Spanish, at 1280 px and at mobile width: nothing cut off, no English left. Drag announcements checked with a screen reader or the live region's text.
+- [x] `.claude/rules/frontend.md` lists the steps to add a language.
+- [x] `/security-review` run, with findings fixed or recorded in the PR.
 - [ ] The spec's success criteria are ticked and its status line links the PR.
 
 **Verification:**
-- [ ] `pnpm test:e2e`, `pnpm test:lighthouse`, `pnpm lint`
-- [ ] Full `pnpm test:web`, `pnpm test:api:int`, `pnpm test:storybook`
+- [x] `pnpm test:e2e`, `pnpm test:lighthouse`, `pnpm lint`
+- [x] Full `pnpm test:web`, `pnpm test:api:int`, `pnpm test:storybook`
 
 **Files:** `e2e/tests/register.spec.ts` or a new spec, `e2e/tests/a11y.spec.ts`, `.claude/rules/frontend.md`, the spec
 **Scope:** M

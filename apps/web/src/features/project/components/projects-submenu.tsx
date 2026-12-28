@@ -15,6 +15,7 @@ import { DeleteProjectDialog } from '@web/features/project/components/delete-pro
 import { ProjectTitleDialog } from '@web/features/project/components/project-title-dialog';
 import { useProjectMutations } from '@web/features/project/hooks/use-project-mutations';
 import { outlineQueryOptions } from '@web/shared/api/outline.api';
+import { ACCOUNT_SUBMENU_SURFACE } from '@web/shared/constants/account-submenu.constants';
 import { useProjectId } from '@web/shared/hooks/use-project-id';
 import { useActiveProject, useProjects } from '@web/shared/hooks/use-projects';
 import { projectPath } from '@web/shared/lib/routes';
@@ -54,7 +55,7 @@ export function ProjectsSubmenuView({
         <Icon name="bookOpen" decorative />
         {t('project.menuLabel')}
       </DropdownMenuSubTrigger>
-      <DropdownMenuSubContent className="w-[240px] rounded-xl border-border bg-popover p-1.5">
+      <DropdownMenuSubContent className={ACCOUNT_SUBMENU_SURFACE}>
         {isLoading ? (
           <DropdownMenuItem disabled className={itemClassName}>
             {t('project.loadingList')}

@@ -22,6 +22,9 @@ const TRIGGER =
   'h-6.5 w-6 shrink-0 rounded-md p-0 text-muted-foreground hover:cursor-pointer ' +
   'hover:text-accent-foreground data-[state=open]:text-accent-foreground [&_svg]:size-3.5';
 
+// Same fix as ACCOUNT_SUBMENU_SURFACE: this menu and submenu need 436px.
+const SUBMENU = 'w-40 rounded-lg p-[5px] max-[436px]:ml-[calc(100vw-436px)]';
+
 const ADD_KINDS: { kind: NodeKind; icon: IconName }[] = [
   { kind: 'document', icon: 'fileText' },
   { kind: 'folder', icon: 'folder' },
@@ -132,7 +135,7 @@ export const RowMenu = memo(function RowMenu({
                 <Icon name="circleDashed" decorative />
                 {t('status.set')}
               </DropdownMenuSubTrigger>
-              <DropdownMenuSubContent className="w-40 rounded-lg p-[5px]">
+              <DropdownMenuSubContent className={SUBMENU}>
                 <StatusMenuItems status={status} onChange={onSetStatus} />
               </DropdownMenuSubContent>
             </DropdownMenuSub>
@@ -143,7 +146,7 @@ export const RowMenu = memo(function RowMenu({
                 <Icon name="plus" decorative />
                 {t('outline.menuNewInside')}
               </DropdownMenuSubTrigger>
-              <DropdownMenuSubContent className="w-40 rounded-lg p-[5px]">
+              <DropdownMenuSubContent className={SUBMENU}>
                 {ADD_KINDS.map(({ kind: childKind, icon }) => (
                   <DropdownMenuItem
                     key={childKind}

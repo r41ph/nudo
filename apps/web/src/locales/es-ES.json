@@ -79,6 +79,10 @@
       "red": "Rojo",
       "yellow": "Amarillo"
     },
+    "fontSize": {
+      "decrease": "Reducir tamaño de letra",
+      "increase": "Aumentar tamaño de letra"
+    },
     "label": "Contenido del documento",
     "placeholder": "Escribe...",
     "tooltip": {
@@ -156,7 +160,6 @@
     "deleteDescriptionWithInside_other": "También se eliminarán {{count}} documentos que hay dentro. Esta acción no se puede deshacer.",
     "deleteError": "No se ha podido eliminar. Inténtalo de nuevo.",
     "deleteHeading": "¿Eliminar «{{title}}»?",
-    "deleteNamed": "Eliminar {{title}}",
     "draft": "Borrador",
     "expand": "Expandir",
     "fold": "Plegar",
@@ -171,10 +174,19 @@
     "menuDetails": "Detalles",
     "menuNewInside": "Crear dentro",
     "menuRename": "Cambiar nombre",
+    "moveCancelled": "Movimiento cancelado",
+    "moveDown": "Mover hacia abajo",
     "moveError": "No se ha podido mover. Inténtalo de nuevo.",
+    "moveHint": "Para mover una fila, pulsa Control+Mayús+D, usa las teclas de flecha arriba y abajo y pulsa Intro para soltarla o Escape para cancelar.",
+    "moveInside": "Dentro de «{{parent}}»",
+    "movePosition": "Posición {{position}} de {{total}} en «{{parent}}»",
+    "moveStarted": "Moviendo «{{title}}». Usa las teclas de flecha arriba y abajo y pulsa Intro para soltar o Escape para cancelar.",
+    "moveUp": "Mover hacia arriba",
+    "moved": "«{{title}}» está ahora en la posición {{position}} de {{total}} en «{{parent}}»",
     "renameError": "No se ha podido cambiar el nombre. Inténtalo de nuevo.",
-    "renameNamed": "Cambiar el nombre de {{title}}",
     "renamed": "Nombre cambiado a «{{title}}»",
+    "rowName_one": "{{title}} {{words}} palabra",
+    "rowName_other": "{{title}} {{words}} palabras",
     "show": "Mostrar esquema",
     "statusError": "No se ha podido actualizar el estado. Inténtalo de nuevo.",
     "title": "Título",
@@ -364,6 +376,7 @@
     "label": "Estado",
     "none": "Sin estado",
     "planned": "Planificado",
+    "selected": "(seleccionado)",
     "set": "Definir estado"
   },
   "suggestion": {

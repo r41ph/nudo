@@ -33,6 +33,22 @@ those yourself.
 - Plurals go through `count` and `_one` / `_other` keys, not a ternary.
 - Constants hold the key, typed with `ParseKeys`, and the component translates it.
 - Dates and numbers go through `useFormatters()`.
+- New text goes into every language file in the same change, or `locales.test.ts`
+  fails.
+- The language on screen comes from `useLanguage()`. Never key a component on
+  it: that remounts the editor and loses unsaved text.
+
+To add a language (no migration needed):
+
+1. Add `apps/web/src/locales/<code>.json` with every key of `en-GB.json` and the
+   plural forms that language needs.
+2. Add the code to `SUPPORTED_LOCALES` in `shared/lib/locale.ts`. Typecheck then
+   points to `i18n.ts` and to the language's own name in `language-submenu.tsx`.
+3. Add its text to `apps/api/src/constants/starter-content.ts`. Without it,
+   sign-up in that language fails with `400`.
+4. Add it to the toolbar in `packages/ui/.storybook/preview.js` and to the file
+   list in `locales.test.ts`.
+5. Check every screen in it, at 1280 px and at mobile width.
 
 ## Library APIs
 

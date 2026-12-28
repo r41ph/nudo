@@ -11,6 +11,7 @@ type Screen =
   | 'empty project page'
   | 'document page'
   | 'plot page'
+  | 'language submenu'
   | 'project title dialog'
   | 'delete document dialog'
   | 'delete project dialog'
@@ -19,6 +20,12 @@ type Screen =
 // Baseline, matched exactly: remove an entry with its fix, never add one.
 // See .claude/rules/accessibility.md.
 const KNOWN_VIOLATIONS: Partial<Record<Screen, string[]>> = {};
+
+// Accepted exception, see .claude/rules/accessibility.md. The page Radix hides
+// behind the menu is scanned with every rule by the 'document page' test.
+const SKIPPED_RULES: Partial<Record<Screen, string[]>> = {
+  'language submenu': ['aria-hidden-focus'],
+};
 
 async function expectOnlyKnownViolations(page: Page, screen: Screen) {
   // Mid-fade colours would fail contrast. Endless animations never finish.
@@ -33,6 +40,7 @@ async function expectOnlyKnownViolations(page: Page, screen: Screen) {
 
   const { violations } = await new AxeBuilder({ page })
     .withTags(WCAG_22_AA)
+    .disableRules(SKIPPED_RULES[screen] ?? [])
     .analyze();
   const details = violations.flatMap((v) =>
     v.nodes.map((node) => `${v.id}: ${node.target.join(' ')}`)
@@ -76,6 +84,16 @@ test('document page', async ({ page }) => {
     page.getByRole('treeitem', { name: 'Welcome Document' })
   ).toBeVisible();
   await expectOnlyKnownViolations(page, 'document page');
+});
+
+test('language submenu', async ({ page }) => {
+  await openWelcomeDocument(page);
+  await page.getByRole('button', { name: /^Account:/ }).click();
+  await page.getByRole('menuitem', { name: 'Language' }).click();
+  await expect(
+    page.getByRole('menuitemradio', { name: 'Español' })
+  ).toBeVisible();
+  await expectOnlyKnownViolations(page, 'language submenu');
 });
 
 test('project title dialog', async ({ page }) => {

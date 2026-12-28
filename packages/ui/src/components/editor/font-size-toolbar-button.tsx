@@ -8,6 +8,7 @@ import { toUnitLess } from '@platejs/basic-styles';
 import { FontSizePlugin } from '@platejs/basic-styles/react';
 import { KEYS } from 'platejs';
 import { useEditorPlugin, useEditorSelector } from 'platejs/react';
+import { useTranslation } from 'react-i18next';
 
 import {
   Popover,
@@ -45,6 +46,7 @@ const FONT_SIZES = [
 ] as const;
 
 export function FontSizeToolbarButton() {
+  const { t } = useTranslation();
   const [inputValue, setInputValue] = React.useState(DEFAULT_FONT_SIZE);
   const [isFocused, setIsFocused] = React.useState(false);
   const { editor, tf } = useEditorPlugin(FontSizePlugin);
@@ -93,8 +95,11 @@ export function FontSizeToolbarButton() {
 
   return (
     <div className="flex h-7 items-center gap-1 rounded-md bg-muted/60 p-0">
-      <ToolbarButton onClick={() => handleFontSizeChange(-1)}>
-        <Icon name="minus" />
+      <ToolbarButton
+        aria-label={t('editor.fontSize.decrease')}
+        onClick={() => handleFontSizeChange(-1)}
+      >
+        <Icon name="minus" decorative />
       </ToolbarButton>
 
       <Popover open={isFocused} modal={false}>
@@ -146,8 +151,11 @@ export function FontSizeToolbarButton() {
         </PopoverContent>
       </Popover>
 
-      <ToolbarButton onClick={() => handleFontSizeChange(1)}>
-        <Icon name="plus" />
+      <ToolbarButton
+        aria-label={t('editor.fontSize.increase')}
+        onClick={() => handleFontSizeChange(1)}
+      >
+        <Icon name="plus" decorative />
       </ToolbarButton>
     </div>
   );

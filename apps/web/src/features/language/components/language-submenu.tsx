@@ -9,6 +9,7 @@ import {
 } from '@ui/components/ui/dropdown-menu';
 import { useSetLocale } from '@web/features/language/hooks/use-set-locale';
 import { useUserLocale } from '@web/features/language/hooks/use-user-locale';
+import { ACCOUNT_SUBMENU_SURFACE } from '@web/shared/constants/account-submenu.constants';
 import { SUPPORTED_LOCALES, type Locale } from '@web/shared/lib/locale';
 
 // Not translated: each language is named in itself, so its readers can find it.
@@ -51,9 +52,7 @@ export function LanguageSubmenuView({
         <Icon name="languages" decorative />
         {t('language.menuLabel')}
       </DropdownMenuSubTrigger>
-      {/* Radix never moves a submenu back over its parent, so below 516px, where
-          both fit side by side, it would run off the screen. */}
-      <DropdownMenuSubContent className="w-[240px] rounded-xl border-border bg-popover p-1.5 max-[516px]:ml-[calc(100vw-516px)]">
+      <DropdownMenuSubContent className={ACCOUNT_SUBMENU_SURFACE}>
         <DropdownMenuRadioGroup
           value={selected}
           onValueChange={(value) =>

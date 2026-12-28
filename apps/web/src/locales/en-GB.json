@@ -79,6 +79,10 @@
       "red": "Red",
       "yellow": "Yellow"
     },
+    "fontSize": {
+      "decrease": "Decrease font size",
+      "increase": "Increase font size"
+    },
     "label": "Document content",
     "placeholder": "Type...",
     "tooltip": {
@@ -372,6 +376,7 @@
     "label": "Status",
     "none": "No status",
     "planned": "Planned",
+    "selected": "(selected)",
     "set": "Set status"
   },
   "suggestion": {
