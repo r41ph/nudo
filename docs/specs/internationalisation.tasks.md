@@ -158,14 +158,14 @@ Rules for every strings task (4–7):
 ### Task 10: `users.locale` and `set_locale`
 
 **Acceptance criteria:**
-- [ ] Integration tests first: `set_locale` sets a value, clears it with null, rejects a malformed one, and fails when nobody is signed in.
-- [ ] RLS tests: user B can't read or change user A's `locale`. They fail with the policy disabled.
-- [ ] Migration adds the nullable column, the format `CHECK` and the function, which runs with the caller's rights.
-- [ ] `/auth/login` and `/auth/register` return `user.locale`.
+- [x] Integration tests first: `set_locale` sets a value, clears it with null, rejects a malformed one, and fails when nobody is signed in.
+- [x] RLS tests: user B can't read or change user A's `locale`. They fail with the policy disabled.
+- [x] Migration adds the nullable column, the format `CHECK` and the function, which runs with the caller's rights.
+- [x] `/auth/login` and `/auth/register` return `user.locale`.
 
 **Verification:**
-- [ ] `pnpm db:migrate` and `pnpm test:db:setup` run cleanly
-- [ ] `pnpm test:api:int locale auth`
+- [x] `pnpm db:migrate` and `pnpm test:db:setup` run cleanly
+- [x] `pnpm test:api:int locale auth`
 
 **Files:** `apps/api/src/db/migrations/029_user-locale.ts`, `apps/api/src/auth/routes.ts`, a new integration test
 **Scope:** S

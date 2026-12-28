@@ -36,7 +36,7 @@ authRouter.post('/register', async (req: Request, res: Response) => {
     const passwordHash = await hashPassword(password);
     const result = await pool.query(
       `INSERT INTO users (email, password_hash, display_name)
-       VALUES ($1, $2, $3) RETURNING id, email, display_name`,
+       VALUES ($1, $2, $3) RETURNING id, email, display_name, locale`,
       [email, passwordHash, displayName || null]
     );
     const user = result.rows[0];
@@ -84,6 +84,7 @@ authRouter.post('/register', async (req: Request, res: Response) => {
         id: user.id,
         email: user.email,
         displayName: user.display_name,
+        locale: user.locale,
       },
     });
   } catch (err) {
@@ -102,7 +103,7 @@ authRouter.post('/login', async (req: Request, res: Response) => {
 
   try {
     const result = await pool.query(
-      'SELECT id, email, password_hash, display_name FROM users WHERE email = $1',
+      'SELECT id, email, password_hash, display_name, locale FROM users WHERE email = $1',
       [email]
     );
     if (result.rows.length === 0) {
@@ -125,6 +126,7 @@ authRouter.post('/login', async (req: Request, res: Response) => {
         id: user.id,
         email: user.email,
         displayName: user.display_name,
+        locale: user.locale,
       },
     });
   } catch (err) {
