@@ -1,5 +1,6 @@
 import React from 'react';
-import { DEFAULT_LOCALE, i18n } from '@web/shared/lib/i18n';
+import { i18n } from '@web/shared/lib/i18n';
+import { DEFAULT_LOCALE } from '@web/shared/lib/locale';
 import './storybook.css';
 import { TooltipProvider } from '../src/components/ui/tooltip';
 import { jotaiDecorator } from './decorators/jotai-decorator';

@@ -189,15 +189,15 @@ Rules for every strings task (4–7):
 ### Task 12: Language selection
 
 **Acceptance criteria:**
-- [ ] Unit tests first for the picking function: saved choice; saved but unsupported; exact browser match; `es-MX` → `es-ES`; second browser language used when the first isn't supported; nothing matches → `en-GB`.
-- [ ] The first render is already in the right language, with no effect needed.
-- [ ] `AuthUser` has `locale`. A user stored before this change counts as "follow the browser".
-- [ ] Signing in applies the account's choice. Signing out goes back to the browser's language.
-- [ ] The app shell reads `locale` on start and applies a different value. If the read fails, the stored one stays.
-- [ ] `<html lang>` follows every change.
+- [x] Unit tests first for the picking function: saved choice; saved but unsupported; exact browser match; `es-MX` → `es-ES`; second browser language used when the first isn't supported; nothing matches → `en-GB`.
+- [x] The first render is already in the right language, with no effect needed.
+- [x] `AuthUser` has `locale`. A user stored before this change counts as "follow the browser".
+- [x] Signing in applies the account's choice. Signing out goes back to the browser's language.
+- [x] The app shell reads `locale` on start and applies a different value. If the read fails, the stored one stays.
+- [x] `<html lang>` follows every change.
 
 **Verification:**
-- [ ] `pnpm test:web language locale use-auth use-logout app`
+- [x] `pnpm test:web language locale use-auth use-logout app`
 
 **Files:** `apps/web/src/shared/lib/i18n.ts`, a new picking function and its test, `apps/web/src/shared/lib/auth.ts`, `apps/web/src/features/language/` (read and apply), `app.tsx`, `handlers.ts`, `fixtures.ts`
 **Scope:** M

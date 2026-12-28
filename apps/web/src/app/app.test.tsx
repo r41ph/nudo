@@ -1,7 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
 import { act, screen, waitFor } from '@testing-library/react';
+import { graphql, HttpResponse } from 'msw';
 import App from '@web/app/app';
 import { i18n } from '@web/shared/lib/i18n';
+import { server } from '@web/test/mocks/server';
 import { renderWithProviders, createStore } from '@web/test/test-utils';
 import { tokenAtom, userAtom } from '@web/features/auth/state/auth.store';
 import {
@@ -95,9 +97,6 @@ describe('App routing', () => {
   });
 
   it('names the notification region in the interface language', async () => {
-    i18n.addResourceBundle('es-ES', 'translation', {
-      common: { notifications: 'Notificaciones' },
-    });
     renderWithProviders(<App />, { initialRoute: '/login' });
     expect(
       screen.getByRole('region', { name: /^Notifications/ })
@@ -108,7 +107,21 @@ describe('App routing', () => {
     expect(
       screen.getByRole('region', { name: /^Notificaciones/ })
     ).toBeInTheDocument();
-    i18n.removeResourceBundle('es-ES', 'translation');
+  });
+
+  it("applies the account's language", async () => {
+    server.use(
+      graphql.query('GetUserLocale', () =>
+        HttpResponse.json({
+          data: { userById: { id: MOCK_USER.id, locale: 'es-ES' } },
+        })
+      )
+    );
+    renderWithProviders(<App />, { store: signedInStore(), initialRoute: '/' });
+
+    expect(
+      await screen.findByRole('region', { name: /^Notificaciones/ })
+    ).toBeInTheDocument();
   });
 
   it('login and register routes do not render app shell', () => {
