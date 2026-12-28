@@ -94,13 +94,14 @@ Two PRs: the outline (first three criteria), then the remaining gaps.
 Move up / move down only reorders a row among its siblings, so moving one into or out of a folder still needs a drag or the keyboard (WCAG 2.5.7).
 
 **Acceptance criteria:**
-- [ ] Tests first: choosing a destination in the row menu persists the row's new parent.
-- [ ] The row menu has a "Move to…" submenu listing the folders and the top level, without the row's current parent, the row itself or anything inside it.
-- [ ] The move is announced, focus returns to the row, and the destination unfolds if it was folded.
+- [x] Tests first: choosing a destination in the row menu persists the row's new parent.
+- [x] The row menu has a "Move to…" submenu listing the folders and the top level, without the row's current parent, the row itself or anything inside it.
+- [x] The move is announced, focus returns to the row, and the destination unfolds if it was folded.
+- [x] Every submenu stays on screen at 320 px wide (WCAG 1.4.10), through a shared `SubmenuContent`.
 
 **Verification:**
-- [ ] `pnpm test:web outline`, `pnpm test:storybook outline row-menu`
-- [ ] `pnpm test:e2e reorder`, `pnpm test:e2e a11y`, `pnpm lint`
+- [x] `pnpm test:web outline`, `pnpm test:storybook outline row-menu`
+- [x] `pnpm test:e2e reorder`, `pnpm test:e2e a11y`, `pnpm lint`
 
 **Files:** `apps/web/src/features/outline/components/row-menu.tsx`, `outline-row.tsx`, `outline-tree.tsx`, `outline-tree.utils.ts`, their tests and stories, `apps/web/src/locales/en-GB.json`, `e2e/tests/reorder.spec.ts`
 **Scope:** M

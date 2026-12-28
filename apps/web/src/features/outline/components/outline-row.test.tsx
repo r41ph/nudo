@@ -23,6 +23,8 @@ const baseProps = {
   onSetStatus: () => {},
   onOpenDetails: () => {},
   onMove: () => {},
+  onMoveTo: () => {},
+  getMoveDestinations: () => [],
   onToggle: () => {},
 };
 
@@ -109,7 +111,13 @@ describe('OutlineRow — details', () => {
       (el) => el.textContent
     );
 
-    expect(items).toEqual(['Rename', 'Move up', 'Move down', 'Delete…']);
+    expect(items).toEqual([
+      'Rename',
+      'Move up',
+      'Move down',
+      'Move to…',
+      'Delete…',
+    ]);
   });
 });
 

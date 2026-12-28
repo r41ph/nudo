@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, within } from 'storybook/test';
 import { RowMenu } from '@web/features/outline/components/row-menu';
 import { openMenuException } from './helpers/menu';
 
@@ -33,6 +34,19 @@ const meta = {
     onSetStatus: noop,
     onAddChild: noop,
     onMove: noop,
+    onMoveTo: noop,
+    getMoveDestinations: () => [
+      { id: 'root', title: null, depth: 0, parentTitle: null },
+      { id: 'p1', title: 'Part One', depth: 1, parentTitle: null },
+      { id: 'c1', title: 'Interlude', depth: 2, parentTitle: 'Part One' },
+      {
+        id: 'c2',
+        title: 'What the harbourmaster saw that night',
+        depth: 3,
+        parentTitle: 'Interlude',
+      },
+      { id: 'p2', title: 'Part Two', depth: 1, parentTitle: null },
+    ],
     onDelete: noop,
   },
 } satisfies Meta<typeof RowMenu>;
@@ -68,4 +82,45 @@ export const FirstRowMenuOpen: Story = {
 export const SeparatorMenuOpen: Story = {
   ...MenuOpen,
   args: { title: 'Chapter One', kind: 'separator' },
+};
+
+const openMoveTo: Story['play'] = async (context) => {
+  await MenuOpen.play?.(context);
+  const body = within(document.body);
+  await context.userEvent.click(
+    await body.findByRole('menuitem', { name: 'Move to…' })
+  );
+  await expect(
+    await body.findByRole('menu', { name: 'Move to…' })
+  ).toBeVisible();
+};
+
+export const MoveToOpen: Story = {
+  ...MenuOpen,
+  play: openMoveTo,
+};
+
+export const MoveToManyFolders: Story = {
+  ...MenuOpen,
+  args: {
+    title: 'Chapter One',
+    getMoveDestinations: () =>
+      Array.from({ length: 40 }, (_, i) => ({
+        id: `f${i}`,
+        title: `Chapter ${i + 1}`,
+        depth: 1,
+        parentTitle: null,
+      })),
+  },
+  play: openMoveTo,
+};
+
+export const NowhereToMove: Story = {
+  ...MenuOpen,
+  args: {
+    title: 'Chapter One',
+    isFirst: true,
+    isLast: true,
+    getMoveDestinations: () => [],
+  },
 };

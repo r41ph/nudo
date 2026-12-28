@@ -100,6 +100,33 @@ test('delete project dialog', async ({ page }) => {
   await expectOnlyKnownViolations(page, 'delete project dialog');
 });
 
+// WCAG 1.4.10. The plot's submenu is left out: the plot is view-only this narrow.
+test('submenus stay on screen at 320 px wide', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await openWelcomeDocument(page);
+  await page.getByRole('button', { name: 'Show outline' }).click();
+
+  const expectSubmenuOnScreen = async (name: string) => {
+    await page.getByRole('menuitem', { name, exact: true }).press('ArrowRight');
+    const submenu = page.getByRole('menu', { name, exact: true });
+    await expect(submenu).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press('ArrowLeft');
+    await expect(submenu).toBeHidden();
+  };
+
+  await page.getByRole('treeitem', { name: 'Welcome Document' }).hover();
+  await page
+    .getByRole('button', { name: 'Actions for Welcome Document' })
+    .click();
+  for (const name of ['Set status', 'New inside', 'Move to…']) {
+    await expectSubmenuOnScreen(name);
+  }
+  await page.keyboard.press('Escape');
+
+  await page.getByRole('button', { name: /^Account:/ }).click();
+  await expectSubmenuOnScreen('Projects');
+});
+
 // These change the user's data, so each gets its own user. The rest share the
 // setup project's, because the API rate-limits sign-ups.
 test.describe('with a fresh user', () => {

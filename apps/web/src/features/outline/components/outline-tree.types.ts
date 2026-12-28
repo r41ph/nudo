@@ -20,6 +20,15 @@ export interface TreeMapEntry {
 
 export type TreeMap = Record<string, TreeMapEntry>;
 
+export interface MoveDestination {
+  id: string;
+  /** Null for the top level. */
+  title: string | null;
+  depth: number;
+  /** Null for the top level and the folders directly in it. */
+  parentTitle: string | null;
+}
+
 export interface Positions {
   id: string;
   position: number;

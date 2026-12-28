@@ -100,7 +100,7 @@ finding-by-finding contents, by gate, are in
 - [ ] `lighthouserc.cjs` asserts `categories:accessibility` `minScore: 1`
       on `/login` and `/register`, and `pnpm test:lighthouse` passes.
 - [x] Outline rows can be reordered without dragging.
-- [ ] Outline rows can be moved into and out of folders from the row menu.
+- [x] Outline rows can be moved into and out of folders from the row menu.
 - [ ] The rule's section 6 lists only permanent exceptions.
 
 ## Delivery

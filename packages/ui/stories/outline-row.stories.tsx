@@ -31,6 +31,8 @@ const meta = {
     onSetStatus: noop,
     onOpenDetails: noop,
     onMove: noop,
+    onMoveTo: noop,
+    getMoveDestinations: () => [],
     onToggle: noop,
   },
 } satisfies Meta<typeof OutlineRow>;

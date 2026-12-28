@@ -4,6 +4,7 @@ import {
   childrenAfterDrop,
   childrenAfterStep,
   countDescendants,
+  moveDestinations,
 } from '@web/features/outline/components/outline-tree.utils';
 import type { TreeMap } from '@web/features/outline/components/outline-tree.types';
 import type { OutlineNode } from '@web/shared/types/outline.types';
@@ -185,5 +186,33 @@ describe('childrenAfterStep', () => {
     expect(
       childrenAfterStep(['sep', 'h', 'sep2', 'a'], hidden, 'a', -1)
     ).toEqual(['sep', 'h', 'a', 'sep2']);
+  });
+});
+
+describe('moveDestinations', () => {
+  const map = buildTreeMap([
+    node('f1', { kind: 'folder', position: 0 }),
+    node('f1a', { kind: 'folder', parentId: 'f1', position: 0 }),
+    node('deep', { parentId: 'f1a' }),
+    node('sep', { kind: 'separator', position: 1 }),
+    node('f2', { kind: 'folder', position: 2 }),
+    node('doc', { position: 3 }),
+  ]);
+  const ids = (id: string) => moveDestinations(map, id).map((d) => d.id);
+
+  it('lists folders in outline order with their depth and parent', () => {
+    expect(moveDestinations(map, 'doc')).toEqual([
+      { id: 'f1', title: 'f1', depth: 1, parentTitle: null },
+      { id: 'f1a', title: 'f1a', depth: 2, parentTitle: 'f1' },
+      { id: 'f2', title: 'f2', depth: 1, parentTitle: null },
+    ]);
+  });
+
+  it('offers the top level to a nested row, without its current parent', () => {
+    expect(ids('deep')).toEqual(['root', 'f1', 'f2']);
+  });
+
+  it('leaves out a folder and everything inside it', () => {
+    expect(ids('f1')).toEqual(['f2']);
   });
 });
