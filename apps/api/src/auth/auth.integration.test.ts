@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { pool } from '#api/config/db.js';
 import { JWT_SECRET } from '#api/constants/auth.constants.js';
 import { createApp } from '../app.js';
+import { getTestPool } from '../test/db.js';
 import { createUser } from '../test/seed.js';
 import { TEST_APP_OPTIONS } from '../test/test.constants.js';
 import { verifyToken } from './utils.js';
@@ -42,6 +43,85 @@ describe('POST /auth/register', () => {
     expect(res.status).toBe(409);
     expect(res.body).toEqual({ error: 'email_taken' });
   });
+});
+
+describe('POST /auth/register: starter content', () => {
+  const email = 'starter@test.local';
+
+  function register(body: Record<string, unknown> = {}) {
+    return request(app)
+      .post('/auth/register')
+      .send({ email, password: 'password123', ...body });
+  }
+
+  async function starterContent() {
+    const { rows } = await getTestPool().query<{
+      locale: string | null;
+      project: string;
+      chapter: string;
+      document: string;
+      plain_text: string;
+      word_count: number;
+    }>(
+      `SELECT u.locale, p.title AS project, c.title AS chapter,
+              d.title AS document, d.plain_text, d.word_count
+         FROM users u
+         JOIN projects p ON p.user_id = u.id
+         JOIN documents c ON c.project_id = p.id AND c.parent_id IS NULL
+         JOIN documents d ON d.parent_id = c.id
+        WHERE u.email = $1`,
+      [email]
+    );
+    expect(rows).toHaveLength(1);
+    return rows[0];
+  }
+
+  const ENGLISH = {
+    project: 'Untitled manuscript',
+    chapter: 'Chapter One',
+    document: 'Welcome Document',
+  };
+  const SPANISH = {
+    project: 'Manuscrito sin título',
+    chapter: 'Capítulo uno',
+    document: 'Documento de bienvenida',
+  };
+
+  it.each([
+    ['es-ES', SPANISH, 'Tu historia empieza aquí'],
+    ['en-GB', ENGLISH, 'Your Story Starts Here'],
+    [undefined, ENGLISH, 'Your Story Starts Here'],
+  ])('is in the language sent: %s', async (locale, titles, opening) => {
+    const res = await register({ locale });
+
+    expect(res.status).toBe(201);
+    const content = await starterContent();
+    expect(content).toMatchObject(titles);
+    expect(content.plain_text.startsWith(`${opening} `)).toBe(true);
+    expect(content.word_count).toBe(content.plain_text.split(' ').length);
+  });
+
+  it('does not count as choosing a language', async () => {
+    const res = await register({ locale: 'es-ES' });
+
+    expect(res.body.user.locale).toBeNull();
+    expect((await starterContent()).locale).toBeNull();
+  });
+
+  it.each(['fr-FR', 'es', '', 'constructor', 42, null, [['es-ES']]])(
+    'rejects %j with 400 and creates no user',
+    async (locale) => {
+      const res = await register({ locale });
+
+      expect(res.status).toBe(400);
+      expect(res.body).toEqual({ error: 'unsupported_locale' });
+      const { rowCount } = await getTestPool().query(
+        'SELECT 1 FROM users WHERE email = $1',
+        [email]
+      );
+      expect(rowCount).toBe(0);
+    }
+  );
 });
 
 describe('unexpected failures', () => {

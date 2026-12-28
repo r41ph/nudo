@@ -55,10 +55,12 @@ export function registerUser({
   email,
   password,
   displayName,
+  locale,
 }: RegisterParams): Promise<AuthResponse> {
   return postCredentials(AUTH_ROUTES.REGISTER, {
     email,
     password,
     displayName: displayName || undefined,
+    locale,
   });
 }

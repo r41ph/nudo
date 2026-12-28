@@ -10,17 +10,30 @@ import {
 } from './utils.js';
 import { API_ERROR } from '../constants/errors.constants.js';
 import {
-  WELCOME_DOCUMENT,
-  WELCOME_WORD_COUNT,
-} from '../constants/welcome-document.js';
+  DEFAULT_STARTER_LOCALE,
+  isStarterLocale,
+  starterContent,
+} from '../constants/starter-content.js';
 
 export const authRouter: RouterType = Router();
 
 authRouter.post('/register', async (req: Request, res: Response) => {
-  const { email, password, displayName } = req.body;
+  const {
+    email,
+    password,
+    displayName,
+    locale = DEFAULT_STARTER_LOCALE,
+  } = req.body;
 
   if (!email || !password) {
     res.status(400).json({ error: API_ERROR.MISSING_CREDENTIALS });
+    return;
+  }
+
+  // Only picks the starter content. users.locale stays null, because the user
+  // hasn't chosen a language yet.
+  if (!isStarterLocale(locale)) {
+    res.status(400).json({ error: API_ERROR.UNSUPPORTED_LOCALE });
     return;
   }
 
@@ -44,19 +57,20 @@ authRouter.post('/register', async (req: Request, res: Response) => {
 
     // Most books have no "parts", so the seed is one chapter holding the
     // welcome section.
+    const starter = starterContent(locale);
     const seed = await pool.connect();
     try {
       await seed.query('BEGIN');
       const project = await seed.query(
-        `INSERT INTO projects (user_id) VALUES ($1) RETURNING id`,
-        [user.id]
+        `INSERT INTO projects (user_id, title) VALUES ($1, $2) RETURNING id`,
+        [user.id, starter.projectTitle]
       );
       const projectId = project.rows[0].id;
       const chapter = await seed.query(
         `INSERT INTO documents (user_id, project_id, parent_id, kind, status, title, content, plain_text, word_count, position)
-         VALUES ($1, $2, NULL, 'folder', 'drafting', 'Chapter One', '[]'::jsonb, '', 0, 0)
+         VALUES ($1, $2, NULL, 'folder', 'drafting', $3, '[]'::jsonb, '', 0, 0)
          RETURNING id`,
-        [user.id, projectId]
+        [user.id, projectId, starter.chapterTitle]
       );
       await seed.query(
         `INSERT INTO documents (user_id, project_id, parent_id, kind, title, content, plain_text, word_count, position)
@@ -65,10 +79,10 @@ authRouter.post('/register', async (req: Request, res: Response) => {
           user.id,
           projectId,
           chapter.rows[0].id,
-          WELCOME_DOCUMENT.title,
-          JSON.stringify(WELCOME_DOCUMENT.content),
-          WELCOME_DOCUMENT.plainText,
-          WELCOME_WORD_COUNT,
+          starter.documentTitle,
+          JSON.stringify(starter.content),
+          starter.plainText,
+          starter.wordCount,
         ]
       );
       await seed.query('COMMIT');

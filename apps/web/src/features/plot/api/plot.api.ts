@@ -68,8 +68,18 @@ export function plotQueryOptions(projectId: string | undefined) {
 }
 
 export const START_PLOT = gql`
-  mutation StartPlot($projectId: UUID!) {
-    startPlot(input: { plotProjectId: $projectId }) {
+  mutation StartPlot(
+    $projectId: UUID!
+    $plotlineName: String!
+    $beatNames: [String]!
+  ) {
+    startPlot(
+      input: {
+        plotProjectId: $projectId
+        plotlineName: $plotlineName
+        beatNames: $beatNames
+      }
+    ) {
       clientMutationId
     }
   }

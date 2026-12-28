@@ -173,15 +173,15 @@ Rules for every strings task (4–7):
 ### Task 11: Starter content
 
 **Acceptance criteria:**
-- [ ] Integration tests first: `/auth/register` with `es-ES` creates Spanish content and leaves `users.locale` null; without `locale` it creates English content; with an unsupported or non-string value it returns `400 unsupported_locale` and creates no user.
-- [ ] `starter-content.ts` replaces `welcome-document.ts`, with project title, chapter title and welcome document per language, and word counts taken from the text.
-- [ ] `create_project` and `start_plot` take the names as required arguments. `start_plot` rejects an empty list of beats. Both keep their ownership checks, and their RLS tests still pass.
-- [ ] The web app sends the names from the language files, and the page's language when registering.
-- [ ] Spanish beats are Planteamiento, Nudo, Desenlace.
+- [x] Integration tests first: `/auth/register` with `es-ES` creates Spanish content and leaves `users.locale` null; without `locale` it creates English content; with an unsupported or non-string value it returns `400 unsupported_locale` and creates no user.
+- [x] `starter-content.ts` replaces `welcome-document.ts`, with project title, chapter title and welcome document per language, and word counts taken from the text.
+- [x] `create_project` and `start_plot` take the names as required arguments. `start_plot` rejects an empty list of beats. Both keep their ownership checks, and their RLS tests still pass.
+- [x] The web app sends the names from the language files, and the page's language when registering.
+- [x] Spanish beats are Planteamiento, Nudo, Desenlace.
 
 **Verification:**
-- [ ] `pnpm test:api:int auth projects plot`
-- [ ] `pnpm test:web auth project plot-page use-plot-mutations`
+- [x] `pnpm test:api:int auth projects plot`
+- [x] `pnpm test:web auth project plot-page use-plot-mutations`
 
 **Files:** `apps/api/src/constants/starter-content.ts`, `apps/api/src/auth/routes.ts`, `apps/api/src/db/migrations/030_starter-content-names.ts`, their tests, `auth.api.ts`, `project.api.ts`, `plot.api.ts`, their hooks, `apps/web/src/test/mocks/handlers.ts`
 **Scope:** M

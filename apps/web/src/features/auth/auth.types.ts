@@ -7,6 +7,7 @@ export interface LoginParams {
 
 export interface RegisterParams extends LoginParams {
   displayName?: string;
+  locale: string;
 }
 
 export interface AuthResponse {

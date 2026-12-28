@@ -342,6 +342,16 @@
     "toggle": "Mostrar u ocultar la barra lateral",
     "trash": "Papelera"
   },
+  "starter": {
+    "beats": {
+      "beginning": "Planteamiento",
+      "end": "Desenlace",
+      "middle": "Nudo"
+    },
+    "chapter": "Capítulo uno",
+    "document": "Sin título",
+    "plotline": "Trama principal"
+  },
   "status": {
     "current": "Estado: {{status}}",
     "done": "Terminado",

@@ -350,6 +350,16 @@
     "toggle": "Toggle Sidebar",
     "trash": "Trash"
   },
+  "starter": {
+    "beats": {
+      "beginning": "Beginning",
+      "end": "End",
+      "middle": "Middle"
+    },
+    "chapter": "Chapter One",
+    "document": "Untitled",
+    "plotline": "Main plot"
+  },
   "status": {
     "current": "Status: {{status}}",
     "done": "Done",

@@ -1,8 +1,18 @@
 import { gql } from 'graphql-request';
 
 export const CREATE_PROJECT = gql`
-  mutation CreateProject($title: String!) {
-    createProject(input: { projectTitle: $title }) {
+  mutation CreateProject(
+    $title: String!
+    $chapterTitle: String!
+    $documentTitle: String!
+  ) {
+    createProject(
+      input: {
+        projectTitle: $title
+        chapterTitle: $chapterTitle
+        documentTitle: $documentTitle
+      }
+    ) {
       project {
         id
         title

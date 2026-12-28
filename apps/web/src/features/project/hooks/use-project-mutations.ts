@@ -33,7 +33,11 @@ export function useProjectMutations() {
     mutationFn: (title: string) =>
       graphqlClient.request<{ createProject: { project: Project } }>(
         CREATE_PROJECT,
-        { title }
+        {
+          title,
+          chapterTitle: t('starter.chapter'),
+          documentTitle: t('starter.document'),
+        }
       ),
     onSuccess: ({ createProject: { project } }) =>
       navigate(projectPath(project.id)),
