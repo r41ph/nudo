@@ -16,9 +16,9 @@ const STARTER_TEXT = {
     chapterTitle: 'Capítulo uno',
     documentTitle: 'Documento de bienvenida',
     paragraphs: [
-      'Tu historia empieza aquí',
-      'Todo gran libro comienza con una sola frase. Esta es la tuya.',
-      'No te preocupes por que quede perfecto: empieza a escribir. Tus palabras se guardan automáticamente, así que puedes centrarte en lo que importa: contar tu historia.',
+      'Tu historia comienza aquí',
+      'Todo gran libro empieza con una sola frase. Esta podría ser la tuya.',
+      'No te preocupes si no queda perfecto: empieza a escribir. Lo que escribas se guarda automáticamente, así que puedes centrarte en lo que importa: contar tu historia.',
     ],
   },
 } as const;

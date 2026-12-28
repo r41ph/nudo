@@ -88,7 +88,7 @@ describe('POST /auth/register: starter content', () => {
   };
 
   it.each([
-    ['es-ES', SPANISH, 'Tu historia empieza aquí'],
+    ['es-ES', SPANISH, 'Tu historia comienza aquí'],
     ['en-GB', ENGLISH, 'Your Story Starts Here'],
     [undefined, ENGLISH, 'Your Story Starts Here'],
   ])('is in the language sent: %s', async (locale, titles, opening) => {

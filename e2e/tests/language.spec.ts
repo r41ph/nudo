@@ -21,7 +21,7 @@ test('a Spanish browser gets Spanish, and switching to English keeps unsaved tex
   await page.getByRole('button', { name: 'Registrarse' }).click();
 
   await page.waitForURL(/\/document\/[0-9a-f-]+$/i);
-  await expect(editor).toContainText('Tu historia empieza aquí');
+  await expect(editor).toContainText('Tu historia comienza aquí');
   await expect(
     page.getByRole('treeitem', { name: 'Capítulo uno' })
   ).toBeVisible();

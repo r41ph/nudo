@@ -30,7 +30,7 @@
     "replyError": "Failed to add reply.",
     "replyPlaceholder": "Reply...",
     "resolveError": "Failed to resolve discussion.",
-    "tooQuick": "You are operating too quickly, please try again later."
+    "tooQuick": "Wait a moment, the comment is still being saved."
   },
   "document": {
     "createError": "Couldn't create the document. Please try again.",

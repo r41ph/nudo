@@ -29,8 +29,8 @@
     "edited": "(editado)",
     "replyError": "No se ha podido añadir la respuesta.",
     "replyPlaceholder": "Responder...",
-    "resolveError": "No se ha podido resolver la conversación.",
-    "tooQuick": "Vas demasiado rápido. Inténtalo de nuevo más tarde."
+    "resolveError": "No se ha podido marcar la conversación como resuelta.",
+    "tooQuick": "Espera un momento, el comentario aún se está guardando."
   },
   "document": {
     "createError": "No se ha podido crear el documento. Inténtalo de nuevo.",
