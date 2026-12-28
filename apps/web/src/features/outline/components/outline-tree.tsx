@@ -152,6 +152,8 @@ function isKeyboardMove(tree: TreeInstance<OutlineTreeData>): boolean {
 
 export interface OutlineTreeHandle {
   expandNode: (id: string) => void;
+  /** Back to the order in `nodes`, dropping moves that weren't saved. */
+  revertMoves: () => void;
 }
 
 interface OutlineTreeProps {
@@ -451,6 +453,10 @@ export function OutlineTree({
 
   useImperativeHandle(ref, () => ({
     expandNode: (id: string) => tree.getItemInstance(id)?.expand(),
+    revertMoves: () => {
+      store.set(externalData);
+      setMoveResult('');
+    },
   }));
 
   const dragTarget = tree.getDragTarget();
