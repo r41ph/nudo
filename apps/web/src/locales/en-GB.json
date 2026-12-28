@@ -135,6 +135,11 @@
     "title": "Title",
     "updated": "Updated"
   },
+  "language": {
+    "browserDefault": "Browser default",
+    "menuLabel": "Language",
+    "saveError": "Couldn't save your language. Please try again."
+  },
   "outline": {
     "actionsFor": "Actions for {{title}}",
     "addToDraft": "Add to Draft",

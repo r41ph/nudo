@@ -57,6 +57,7 @@ describe('SidebarFooterActions — account menu', () => {
     expect(labels).toEqual([
       'Dark mode',
       'Projects',
+      'Language',
       'Settings',
       'Trash',
       'Help',

@@ -205,15 +205,15 @@ Rules for every strings task (4–7):
 ### Task 13: Language menu
 
 **Acceptance criteria:**
-- [ ] Tests first: choosing Español changes the interface at once and saves `es-ES`; Browser default saves null; a failed save restores the last saved language and shows a toast.
-- [ ] A slow read on app start doesn't undo a pick, and two quick picks end on the second. Both tested.
-- [ ] Changing language keeps the editor's unsaved text and doesn't remount it. Tested.
-- [ ] **Language ▸** sits next to **Projects ▸** with a languages icon and radio items. Each language is written in itself with its own `lang`.
-- [ ] A story covers the open submenu in English and in Spanish.
+- [x] Tests first: choosing Español changes the interface at once and saves `es-ES`; Browser default saves null; a failed save restores the last saved language and shows a toast.
+- [x] A slow read on app start doesn't undo a pick, and two quick picks end on the second. Both tested.
+- [x] Changing language keeps the editor's unsaved text and doesn't remount it. Tested.
+- [x] **Language ▸** sits next to **Projects ▸** with a languages icon and radio items. Each language is written in itself with its own `lang`.
+- [x] A story covers the open submenu in English and in Spanish.
 
 **Verification:**
-- [ ] `pnpm test:web language sidebar-footer-actions document-page`
-- [ ] `pnpm test:storybook sidebar-footer-actions language`
+- [x] `pnpm test:web language sidebar-footer-actions document-page`
+- [x] `pnpm test:storybook sidebar-footer-actions language`
 
 **Files:** `apps/web/src/features/language/`, `sidebar-footer-actions.tsx`, `packages/ui/src/components/icon/icon.tsx`, a new story, the language files
 **Scope:** M

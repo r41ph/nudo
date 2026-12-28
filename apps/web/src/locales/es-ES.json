@@ -135,6 +135,11 @@
     "title": "Título",
     "updated": "Actualizado"
   },
+  "language": {
+    "browserDefault": "Idioma del navegador",
+    "menuLabel": "Idioma",
+    "saveError": "No se ha podido guardar el idioma. Inténtalo de nuevo."
+  },
   "outline": {
     "actionsFor": "Acciones de {{title}}",
     "addToDraft": "Añadir al borrador",
