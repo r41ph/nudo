@@ -1,6 +1,7 @@
 ---
 import '@site/styles/global.css';
 import { Font } from 'astro:assets';
+import PageMeta from '@site/components/page-meta.astro';
 import SiteFooter from '@site/components/site-footer.astro';
 import SiteHeader from '@site/components/site-header.astro';
 import { getStrings, type Locale } from '@site/i18n';
@@ -12,9 +13,17 @@ interface Props {
   title: string;
   description: string;
   isHome?: boolean;
+  isNotFound?: boolean;
 }
 
-const { locale, path, title, description, isHome = false } = Astro.props;
+const {
+  locale,
+  path,
+  title,
+  description,
+  isHome = false,
+  isNotFound = false,
+} = Astro.props;
 const t = getStrings(locale);
 ---
 
@@ -25,6 +34,18 @@ const t = getStrings(locale);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {
+      isNotFound ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <PageMeta
+          locale={locale}
+          path={path}
+          title={title}
+          description={description}
+        />
+      )
+    }
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {/* Runs before the header paints, so its button never changes in view. It only
         asks whether the app's token exists: an expired one still ends at /login. */}

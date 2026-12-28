@@ -1,6 +1,9 @@
 import type { Strings } from '@site/i18n/en';
 
 export const es: Strings = {
+  ogLocale: 'es_ES',
+  shareImageAlt:
+    'Tu novela, sin enredos. Tres hilos salen de una maraña; el texto de la imagen está en inglés.',
   skipToContent: 'Saltar al contenido',
   home: 'Inicio',
   logoLabel: 'Inicio de Nudo',

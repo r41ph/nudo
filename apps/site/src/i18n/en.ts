@@ -1,4 +1,6 @@
 export const en = {
+  ogLocale: 'en_GB',
+  shareImageAlt: 'Novel-writing, untangled. Three threads leave a tangle.',
   skipToContent: 'Skip to content',
   home: 'Home',
   logoLabel: 'Nudo home',
