@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nudo: novel-writing, untangled</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<style>
+body{margin:0;background:#fdfcfa}
+a{color:#1a1917}a:hover{color:#b34d28}
+a:focus-visible,summary:focus-visible{outline:2px solid #c0562f;outline-offset:3px;border-radius:4px}
+a[data-solid]{color:#f7f3ec}a[data-solid]:hover{color:#fff;background:#3d372e}
+summary::-webkit-details-marker{display:none}
+@media(max-width:900px){[data-wide]{display:none!important}}
+@media(max-width:640px){[data-shot] img{width:200%!important;max-width:none;margin-left:-46%}[data-board] img{width:230%!important;max-width:none;margin-left:-40%}}
+[data-m]{display:none}
+@media(max-width:700px){[data-d]{display:none!important}[data-m]{display:block}
+[data-knot]{flex-direction:column;max-width:440px;margin:0 auto}
+[data-names]{grid-template-rows:auto!important;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 4.6% 0!important;text-align:center}
+[data-names]>*{grid-row:1!important}}
+@media(max-width:640px){[data-shot] img{width:172%!important;margin-left:-40.5%!important}[data-board]{overflow-x:auto!important;-webkit-overflow-scrolling:touch}[data-board] img{width:230%!important;margin-left:-55%!important}}
+</style>
+</head>
+<body>
+<div style="background: #fdfcfa; color: #1a1917; font-family: Inter, system-ui, sans-serif; font-size: 17px; line-height: 1.6; overflow: hidden">
+<header style="max-width: 1280px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 32px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px">
+<a href="home.html" aria-label="Nudo home" style="display: flex"><img src="../media/logo-light.svg" alt="nudo" style="height: 32px; width: 129px; display: block"></a>
+<nav aria-label="Main" style="display: flex; align-items: center; gap: clamp(0px, 0.4vw, 4px); font-size: 15px; font-weight: 500">
+<a href="docs-index.html" style="padding: 11px clamp(8px, 1vw, 14px); text-decoration: none">Docs</a>
+<details style="position: relative">
+<summary aria-label="Language: English" style="padding: 11px clamp(8px, 1vw, 14px); cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px">EN<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></summary>
+<div style="position: absolute; z-index: 5; right: 0; top: 46px; min-width: 150px; padding: 6px; background: #fff; border: 1px solid #e8e3da; border-radius: 10px; box-shadow: 0 8px 28px rgba(26,25,23,.08); display: flex; flex-direction: column">
+<a href="home.html" lang="en" style="padding: 11px 12px; border-radius: 6px; text-decoration: none">English</a>
+<a href="#" lang="es" style="padding: 11px 12px; border-radius: 6px; text-decoration: none">Español</a>
+</div>
+</details>
+<a href="https://nudo.ink/login" style="margin-left: 6px; padding: 11px clamp(14px, 1.6vw, 20px); border: 1px solid #cfc7b8; border-radius: 6px; text-decoration: none; white-space: nowrap">Log in</a>
+</nav>
+</header>
+<main>
+<section style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 64px 32px 48px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px 56px">
+<h1 style="margin: 0; flex: 999 1 640px; font-family: Geist, Inter, sans-serif; font-weight: 700; font-size: clamp(44px, 8.4vw, 122px); line-height: 0.95; letter-spacing: -0.055em">Novel-writing,<br>untangled<span style="color: #b0573c">.</span></h1>
+<div style="flex: 1 1 300px; max-width: 380px; padding-bottom: 8px">
+<p style="margin: 0 0 10px; font-size: 21px; line-height: 1.35; font-weight: 500; letter-spacing: -0.01em; text-wrap: balance">Stories should tangle.<br>Writing them shouldn't.</p>
+<p style="margin: 0 0 24px; color: #6e6962; text-wrap: pretty">Nudo keeps your manuscript and your plot in one quiet place, from the setup to the resolution.</p>
+<a data-solid href="https://nudo.ink/register" style="display: inline-block; padding: 14px 24px; background: #1a1917; border-radius: 6px; font-weight: 500; text-decoration: none">Start writing</a>
+</div>
+</section>
+
+<section data-knot style="display: flex; align-items: stretch">
+<div style="flex: 1 1 0; min-width: 0"><img data-d src="../media/hero-tangle-wide.svg" alt="A tangle of three coloured threads opens into three clear lines: setup, confrontation and resolution" style="display: block; width: 100%; height: auto"><img data-m src="../media/hero-tangle-phone.svg" alt="A tangle of three coloured threads opens into three clear lines: setup, confrontation and resolution" style="width: 100%; height: auto"></div>
+<div data-names style="flex: 0 0 auto; display: grid; grid-template-rows: 15.5fr 23fr 23fr 23fr 15.5fr; align-items: center; padding: 0 clamp(14px, 7.8vw, 112px) 0 clamp(8px, 1.3vw, 20px); font-size: clamp(15px, 1.95vw, 28px); font-weight: 600; letter-spacing: -0.015em; line-height: 1.1; white-space: nowrap">
+<span style="grid-row: 2">Setup</span>
+<span style="grid-row: 3">Confrontation</span>
+<span style="grid-row: 4">Resolution</span>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 120px 32px 0">
+<p style="margin: 0; max-width: 1000px; font-family: Newsreader, Georgia, serif; font-size: clamp(27px, 3.2vw, 44px); line-height: 1.3; letter-spacing: -0.012em; text-wrap: pretty">In Spanish, a story has a <em>principio</em>, a <em>nudo</em> and a <em>desenlace</em>. The <em>nudo</em> is the confrontation: the long middle, where everything tangles. It is the hardest part to write, so the app is named after it.</p>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 136px 32px 0">
+<div style="display: flex; flex-wrap: wrap; gap: 20px 64px; align-items: flex-end; justify-content: space-between">
+<h2 style="margin: 0; flex: 999 1 460px; max-width: 700px; font-family: Geist, Inter, sans-serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -0.045em; text-wrap: balance">The whole story, on a board.</h2>
+<p style="margin: 0; flex: 1 1 320px; max-width: 440px; color: #3d372e; text-wrap: pretty">Beats are the columns. Plotlines are the rows. Each card is something that happens, and an empty square is something you have not worked out yet.</p>
+</div>
+<div style="margin-top: 48px; border: 1px solid #e8e3da; border-radius: 10px; overflow: hidden" data-board><img src="../media/plot-board.webp" alt="Nudo's plot board with three plotlines as rows and three beats as columns" style="display: block; width: 100%; height: auto"></div>
+<div style="margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 36px 40px"><div><h3 style="margin: 0; padding-bottom: 12px; border-bottom: 3px solid #00a3ff; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 25px; line-height: 1.25">Move a scene</h3><p style="margin: 14px 0 0; color: #6e6962; font-size: 16px; text-wrap: pretty">Drag a card to another beat and see what it does to the rest.</p></div><div><h3 style="margin: 0; padding-bottom: 12px; border-bottom: 3px solid #ff69b4; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 25px; line-height: 1.25">Follow one plotline</h3><p style="margin: 14px 0 0; color: #6e6962; font-size: 16px; text-wrap: pretty">Hide the others and read a single one from start to finish.</p></div><div><h3 style="margin: 0; padding-bottom: 12px; border-bottom: 3px solid #faa916; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 25px; line-height: 1.25">Use your own beats</h3><p style="margin: 14px 0 0; color: #6e6962; font-size: 16px; text-wrap: pretty">Start with three. Rename them, add more, or bring a structure you already trust.</p></div></div>
+</section>
+
+<section style="margin-top: 144px; background: #f1eadd">
+<div style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 112px 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 20px 64px; align-items: flex-end; justify-content: space-between">
+<h2 style="margin: 0; flex: 999 1 460px; max-width: 700px; font-family: Geist, Inter, sans-serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -0.045em; text-wrap: balance">Then everything else leaves.</h2>
+<p style="margin: 0; flex: 1 1 320px; max-width: 440px; color: #3d372e; text-wrap: pretty">One click hides the outline and the panels. What stays is your text, set like a page in a book.</p>
+</div>
+<div style="margin-top: 48px; border: 1px solid #ddd4c4; border-radius: 10px; overflow: hidden" data-shot><img src="../media/clip-focus-mode.webp" alt="Entering and leaving focus mode in the editor" style="display: block; width: 100%; height: auto"></div>
+<div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px 48px; font-size: 16px; font-weight: 500; color: #3d372e"><span>Saves as you type</span><span>Light and dark</span><span>Words today, in the chapter, in the book</span></div>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 136px 32px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 40px 72px">
+<div style="flex: 1 1 320px">
+<h2 style="margin: 0; font-family: Geist, Inter, sans-serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -0.045em; text-wrap: balance; font-size: clamp(34px, 4vw, 54px)">Keep the tools you use. Drop the rest.</h2>
+<p style="margin: 20px 0 0; max-width: 420px; color: #3d372e; text-wrap: pretty">Your toolbar holds only what you pick. If you never touch a font size, you never have to see one.</p>
+</div>
+<div style="flex: 2 1 560px; min-width: 0; border: 1px solid #e8e3da; border-radius: 10px; overflow: hidden" data-shot><img src="../media/clip-toolbar.webp" alt="Choosing which tools appear in the toolbar" style="display: block; width: 100%; height: auto"></div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 136px 32px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 72px 64px; align-items: start">
+<div>
+<h2 style="margin: 0; font-family: Geist, Inter, sans-serif; font-weight: 700; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance">Every chapter remembers</h2>
+<p style="margin: 12px 0 28px; max-width: 460px; color: #6e6962; text-wrap: pretty">A status, a summary, a point of view, and notes that never count as words.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div style="border: 1px solid #e8e3da; border-radius: 10px; overflow: hidden"><img src="../media/details-panel.webp" alt="The details panel with title, status, summary and point of view" style="display: block; width: 100%; height: auto"></div>
+<div style="border: 1px solid #e8e3da; border-radius: 10px; overflow: hidden"><img src="../media/notes-panel.webp" alt="The notes panel with reminders about the chapter" style="display: block; width: 100%; height: auto"></div>
+</div>
+</div>
+<div>
+<h2 style="margin: 0; font-family: Geist, Inter, sans-serif; font-weight: 700; font-size: clamp(28px, 2.8vw, 38px); line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance">Argue with your draft</h2>
+<p style="margin: 12px 0 28px; max-width: 460px; color: #6e6962; text-wrap: pretty">Leave a comment on a line, or suggest a change and keep the original until you decide.</p>
+<div style="border: 1px solid #e8e3da; border-radius: 10px; overflow: hidden"><img src="../media/comment.webp" alt="A comment open on a highlighted sentence" style="display: block; width: 100%; height: auto"></div>
+</div>
+</section>
+
+<section style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 144px 32px 0">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px"><h2 style="margin: 0; font-family: Geist, Inter, sans-serif; font-weight: 700; font-size: clamp(34px, 4.6vw, 64px); line-height: 1.02; letter-spacing: -0.045em; text-wrap: balance; font-size: clamp(34px, 4vw, 54px)">Next on our desk</h2><span style="padding: 5px 10px; border: 1px solid #cfc7b8; border-radius: 6px; font-size: 13px; font-weight: 500; line-height: 1.2; color: #6e6962; white-space: nowrap">In development</span></div>
+<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 48px 64px">
+<div style="padding-top: 24px; border-top: 1px solid #cfc7b8">
+<h3 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 30px; line-height: 1.2">Characters</h3>
+<p style="margin: 10px 0 28px; max-width: 460px; color: #6e6962; text-wrap: pretty">Build the people in your story, and see which plotlines each of them belongs to.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><div style="flex: 1 1 150px; box-sizing: border-box; padding: 16px 16px 18px; background: #fffcf6; border: 1px solid #e8e3da; border-radius: 8px; box-shadow: 0 1px 2px rgba(26,25,23,.05)"><div style="font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 20px; line-height: 1.25">Nell Ashby</div><div style="margin: 10px 0 10px; display: flex; gap: 5px"><span style="width: 24px; height: 3px; border-radius: 2px; background: #00a3ff"></span><span style="width: 24px; height: 3px; border-radius: 2px; background: #ff69b4"></span><span style="width: 24px; height: 3px; border-radius: 2px; background: #faa916"></span></div><div style="font-size: 14px; line-height: 1.45; color: #6e6962">Came back for a funeral. Stayed for a logbook.</div></div><div style="flex: 1 1 150px; box-sizing: border-box; padding: 16px 16px 18px; background: #fffcf6; border: 1px solid #e8e3da; border-radius: 8px; box-shadow: 0 1px 2px rgba(26,25,23,.05)"><div style="font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 20px; line-height: 1.25">Tomas</div><div style="margin: 10px 0 10px; display: flex; gap: 5px"><span style="width: 24px; height: 3px; border-radius: 2px; background: #00a3ff"></span><span style="width: 24px; height: 3px; border-radius: 2px; background: #ff69b4"></span></div><div style="font-size: 14px; line-height: 1.45; color: #6e6962">Harbour master. Knows more than he says.</div></div><div style="flex: 1 1 150px; box-sizing: border-box; padding: 16px 16px 18px; background: #fffcf6; border: 1px solid #e8e3da; border-radius: 8px; box-shadow: 0 1px 2px rgba(26,25,23,.05)"><div style="font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 20px; line-height: 1.25">Harlan Voss</div><div style="margin: 10px 0 10px; display: flex; gap: 5px"><span style="width: 24px; height: 3px; border-radius: 2px; background: #f04a4a"></span><span style="width: 24px; height: 3px; border-radius: 2px; background: #00a3ff"></span></div><div style="font-size: 14px; line-height: 1.45; color: #6e6962">Wants the lighthouse. Will not say why.</div></div></div>
+</div>
+<div style="padding-top: 24px; border-top: 1px solid #cfc7b8">
+<h3 style="margin: 0; font-family: Newsreader, Georgia, serif; font-weight: 500; font-size: 30px; line-height: 1.2">Invite your editor</h3>
+<p style="margin: 10px 0 28px; max-width: 460px; color: #6e6962; text-wrap: pretty">Give someone you trust access to your story, so they can leave comments and suggestions where they belong.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: flex-start">
+<div style="flex: 0 1 150px; display: flex; flex-direction: column; gap: 14px; font-size: 15px; line-height: 1.3">
+<div style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="flex: 0 0 34px; height: 34px; border-radius: 50%; background: #e8e3da; color: #1a1917; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600">N</span><span><strong style="font-weight: 600">You</strong><br><span style="color: #6e6962">Writer</span></span></div>
+<div style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="flex: 0 0 34px; height: 34px; border-radius: 50%; background: #1a1917; color: #f7f3ec; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600">M</span><span><strong style="font-weight: 600">Marta</strong><br><span style="color: #6e6962">Editor</span></span></div>
+</div>
+<div style="flex: 1 1 260px; padding: 18px 20px 20px; background: #fff; border: 1px solid #e8e3da; border-radius: 8px; box-shadow: 0 4px 14px rgba(26,25,23,.07)">
+<div style="font-size: 14px; line-height: 1.4"><strong style="font-weight: 600">Marta</strong> <span style="color: #6e6962">On chapter 9</span></div>
+<div style="margin-top: 8px; font-family: Newsreader, Georgia, serif; font-size: 21px; line-height: 1.4">He says too much here. What if Nell finds the uniform first?</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<section style="margin-top: 144px; background: #1a1917; color: #f7f3ec">
+<div style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 104px 32px 96px; display: flex; flex-wrap: wrap; gap: 36px 64px; align-items: flex-end; justify-content: space-between">
+<h2 style="margin: 0; flex: 999 1 480px; max-width: 760px; font-family: Geist, Inter, sans-serif; font-weight: 700; font-size: clamp(40px, 6vw, 84px); line-height: 0.98; letter-spacing: -0.05em; text-wrap: balance">Start with the setup.</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; font-weight: 500">
+<a href="https://nudo.ink/register" style="padding: 15px 26px; background: #fdfcfa; color: #1a1917; border-radius: 6px; text-decoration: none">Start writing</a>
+<a href="https://nudo.ink/login" style="padding: 15px 0; color: #f7f3ec">I have an account</a>
+</div>
+</div>
+<footer style="max-width: 1280px; margin: 0 auto; box-sizing: border-box; padding: 0 32px 32px">
+<div style="padding-top: 24px; border-top: 1px solid #3a3833; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; font-size: 14px">
+<img src="../media/logo-dark.svg" alt="nudo" style="height: 24px; width: 97px">
+<div style="display: flex; flex-wrap: wrap; gap: 4px 28px"><a href="docs-index.html" style="color: #b8b1a5; padding: 10px 0">Docs</a></div>
+</div>
+</footer>
+</section>
+</div>
+</body>
+</html>

@@ -1,0 +1,23 @@
+---
+title: Comments and suggestions
+description: "Question a line without breaking it."
+group: Write
+order: 5
+status: available
+---
+
+## Read and reply to a comment
+
+Commented text has a yellow highlight. Click it to open the conversation, write your reply and send it with the arrow.
+
+![Opening a comment and typing a reply](../../../media/clip-comment.mp4 "Click the highlight to open the thread.")
+
+## Add a comment
+
+Select the text and press the speech bubble in the toolbar.
+
+## Suggest a change
+
+Press the pencil in the toolbar to start suggesting. New words appear in green and removed words in red. The original stays until you decide.
+
+![A suggestion replacing two words, with its thread open](../../../media/suggest.webp "Red goes, green stays, nothing is lost.")

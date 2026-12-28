@@ -1,0 +1,74 @@
+# Home page copy, in page order. Draft: a copy review is still to come.
+# *text* marks Spanish words, shown in italics with lang="es".
+meta:
+  title: "Nudo: novel-writing, untangled"
+  description: Nudo keeps your manuscript and your plot in one quiet place, from the setup to the resolution.
+
+hero:
+  heading: ["Novel-writing,", "untangled."]   # two lines; the full stop is terracotta
+  tagline: ["Stories should tangle.", "Writing them shouldn't."]
+  text: Nudo keeps your manuscript and your plot in one quiet place, from the setup to the resolution.
+  cta: { label: "Start writing", href: /register }
+  drawing:
+    wide: hero-tangle-wide.svg
+    phone: hero-tangle-phone.svg
+    alt: "A tangle of three coloured threads opens into three clear lines: setup, confrontation and resolution"
+    labels: [Setup, Confrontation, Resolution]
+
+name: >-
+  In Spanish, a story has a *principio*, a *nudo* and a *desenlace*. The *nudo* is
+  the confrontation: the long middle, where everything tangles. It is the hardest
+  part to write, so the app is named after it.
+
+board:
+  heading: The whole story, on a board.
+  text: Beats are the columns. Plotlines are the rows. Each card is something that happens, and an empty square is something you have not worked out yet.
+  image: { src: plot-board.webp, alt: "Nudo's plot board with three plotlines as rows and three beats as columns" }
+  points:
+    - { title: "Move a scene", text: "Drag a card to another beat and see what it does to the rest." }
+    - { title: "Follow one plotline", text: "Hide the others and read a single one from start to finish." }
+    - { title: "Use your own beats", text: "Start with three. Rename them, add more, or bring a structure you already trust." }
+
+focus:   # beige band
+  heading: Then everything else leaves.
+  text: One click hides the outline and the panels. What stays is your text, set like a page in a book.
+  clip: { src: clip-focus-mode.mp4, alt: "Entering and leaving focus mode in the editor" }
+  facts: ["Saves as you type", "Light and dark", "Words today, in the chapter, in the book"]
+
+toolbar:
+  heading: Keep the tools you use. Drop the rest.
+  text: Your toolbar holds only what you pick. If you never touch a font size, you never have to see one.
+  clip: { src: clip-toolbar.mp4, alt: "Choosing which tools appear in the toolbar" }
+
+details:
+  heading: Every chapter remembers
+  text: A status, a summary, a point of view, and notes that never count as words.
+  images:
+    - { src: details-panel.webp, alt: "The details panel with title, status, summary and point of view" }
+    - { src: notes-panel.webp, alt: "The notes panel with reminders about the chapter" }
+
+comments:
+  heading: Argue with your draft
+  text: Leave a comment on a line, or suggest a change and keep the original until you decide.
+  image: { src: comment.webp, alt: "A comment open on a highlighted sentence" }
+
+next:
+  heading: Next on our desk
+  badge: In development
+  characters:
+    title: Characters
+    text: Build the people in your story, and see which plotlines each of them belongs to.
+    examples:   # colours are the plotline dots on each card
+      - { name: "Nell Ashby", text: "Came back for a funeral. Stayed for a logbook.", plotlines: [blue, pink, orange] }
+      - { name: "Tomas", text: "Harbour master. Knows more than he says.", plotlines: [blue, pink] }
+      - { name: "Harlan Voss", text: "Wants the lighthouse. Will not say why.", plotlines: [red, blue] }
+  editor:
+    title: Invite your editor
+    text: Give someone you trust access to your story, so they can leave comments and suggestions where they belong.
+    people: [{ name: "You", role: "Writer", initial: "N" }, { name: "Marta", role: "Editor", initial: "M" }]
+    comment: { author: "Marta", where: "On chapter 9", text: "He says too much here. What if Nell finds the uniform first?" }
+
+close:   # dark band, joined to the footer
+  heading: Start with the setup.
+  cta: { label: "Start writing", href: /register }
+  login: { label: "I have an account", href: /login }
