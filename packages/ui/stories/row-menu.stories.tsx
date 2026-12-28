@@ -24,11 +24,15 @@ const meta = {
   ],
   args: {
     title: 'Welcome Document',
+    kind: 'document',
     status: null,
+    isFirst: false,
+    isLast: false,
     onRename: noop,
     onOpenDetails: noop,
     onSetStatus: noop,
     onAddChild: noop,
+    onMove: noop,
     onDelete: noop,
   },
 } satisfies Meta<typeof RowMenu>;
@@ -54,4 +58,14 @@ export const MenuOpen: Story = {
       canvas.getByRole('button', { name: 'Actions for Chapter One' })
     );
   },
+};
+
+export const FirstRowMenuOpen: Story = {
+  ...MenuOpen,
+  args: { title: 'Chapter One', isFirst: true },
+};
+
+export const SeparatorMenuOpen: Story = {
+  ...MenuOpen,
+  args: { title: 'Chapter One', kind: 'separator' },
 };

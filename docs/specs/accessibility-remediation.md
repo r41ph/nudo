@@ -3,7 +3,8 @@
 > Status: In progress (Task 1: PR #82 — https://github.com/r41ph/nudo/pull/82;
 > Task 2: PR #83 — https://github.com/r41ph/nudo/pull/83;
 > Task 3: PR #84 — https://github.com/r41ph/nudo/pull/84;
-> Task 4: PR #86 — https://github.com/r41ph/nudo/pull/86)
+> Task 4: PR #86 — https://github.com/r41ph/nudo/pull/86;
+> Task 5, outline: PR #87 — https://github.com/r41ph/nudo/pull/87)
 > Depends on: `docs/specs/quality-constraints-accessibility.md` (merged first)
 
 ## Objective
@@ -45,7 +46,10 @@ finding-by-finding contents, by gate, are in
   passes AA** (4.5:1 for text, 3:1 for large text and UI parts), keeping
   its hue, in both themes. Changed tokens are listed in the PR with
   old/new values and ratios, and checked in Storybook light and dark.
-- **Outline reorder by keyboard** (see Open questions).
+- **Outline reorder without dragging:** the keyboard, through headless-tree's
+  keyboard drag-and-drop, and the row menu as the single-pointer
+  alternative: move up / move down among siblings, and "Move to…" for moving
+  a row into or out of a folder.
 - **Gaps found in Task 1 that no gate reports:** opening an outline row by
   keyboard, live regions for the login error and the SaveBar, and `<main>` on
   the document page's loading, error and not-found states.
@@ -93,18 +97,12 @@ finding-by-finding contents, by gate, are in
       violations and passes.
 - [ ] `lighthouserc.cjs` asserts `categories:accessibility` `minScore: 1`
       on `/login` and `/register`, and `pnpm test:lighthouse` passes.
-- [ ] Outline rows can be reordered without dragging, or this is a
-      recorded exception with a follow-up spec.
+- [x] Outline rows can be reordered without dragging.
+- [ ] Outline rows can be moved into and out of folders from the row menu.
 - [ ] The rule's section 6 lists only permanent exceptions.
 
-## Open questions
+## Delivery
 
-1. **Outline reorder** is drag-only today. Option A: make it keyboard-
-   operable (headless-tree has a keyboard drag-and-drop feature) and add a
-   row-menu action (move up/down) as the single-pointer alternative.
-   Option B: record it as an accepted exception with a follow-up spec.
-   Recommendation: A, if the keyboard feature works with the current tree
-   setup; B otherwise.
-2. **One PR or several:** the baseline groups naturally (tokens, plot
-   grid, ARIA, app shell, outline). Recommendation: one PR per group, each
-   shrinking the baseline, so a token change is reviewed on its own.
+One PR per group of violations (tokens, plot grid, ARIA, app shell,
+outline), each shrinking the baseline, so a token change is reviewed on its
+own.

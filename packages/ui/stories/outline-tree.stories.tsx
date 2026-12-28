@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 import { OutlineTree } from '@web/features/outline/components/outline-tree';
 import type { OutlineNode } from '@web/shared/types/outline.types';
 
@@ -69,4 +70,29 @@ export const Nested: Story = {};
 
 export const WithActiveDocument: Story = {
   args: { activeItemId: 'c3a' },
+};
+
+const startMovingFirstRow: Story['play'] = async ({ userEvent }) => {
+  await userEvent.tab();
+  await userEvent.keyboard('{Control>}{Shift>}d{/Shift}{/Control}');
+};
+
+export const KeyboardMoveBetweenRows: Story = {
+  play: async (context) => {
+    await startMovingFirstRow(context);
+    await context.userEvent.keyboard('{ArrowDown}');
+    await expect(context.canvas.getByRole('status')).toHaveTextContent(
+      'Position 2 of 4 in Draft'
+    );
+  },
+};
+
+export const KeyboardMoveIntoFolder: Story = {
+  play: async (context) => {
+    await startMovingFirstRow(context);
+    await context.userEvent.keyboard('{ArrowDown}{ArrowDown}');
+    await expect(context.canvas.getByRole('status')).toHaveTextContent(
+      'Inside Part Two'
+    );
+  },
 };

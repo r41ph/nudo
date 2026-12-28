@@ -17,7 +17,11 @@ const DOCUMENT_URL = /\/project\/[0-9a-f-]+\/document\/[0-9a-f-]+$/i;
 function rootOrder(page: Page) {
   return page
     .locator('[role="treeitem"][aria-level="1"]')
-    .evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')));
+    .evaluateAll((els) =>
+      els.map((e) =>
+        e.getAttribute('aria-label')?.replace(/ [\d,]+ words?$/, '')
+      )
+    );
 }
 
 async function addToDraft(page: Page, kind: 'Document' | 'Folder') {
@@ -45,18 +49,21 @@ test('reordered outline rows persist across a reload', async ({
   // The sign-up seed's only root row is the "Chapter One" folder, so this
   // "Untitled" is the one just added.
   await addToDraft(page, 'Document');
-  const added = page.getByRole('treeitem', { name: 'Untitled', exact: true });
+  const added = page.getByRole('treeitem', { name: 'Untitled 0 words' });
   await expect(added).toBeVisible();
 
   await expect
     .poll(() => rootOrder(page))
     .toEqual(['Chapter One', 'Untitled Folder', 'Untitled']);
 
-  const saved = page.waitForResponse(
-    (r) =>
-      r.url().includes('/graphql') &&
-      (r.request().postData() ?? '').includes('moveAndReorderNode')
-  );
+  const nextSave = () =>
+    page.waitForResponse(
+      (r) =>
+        r.url().includes('/graphql') &&
+        (r.request().postData() ?? '').includes('moveAndReorderNode')
+    );
+
+  let saved = nextSave();
   await dragBefore(
     page,
     added,
@@ -68,6 +75,39 @@ test('reordered outline rows persist across a reload', async ({
   await expect
     .poll(() => rootOrder(page))
     .toEqual(['Untitled', 'Chapter One', 'Untitled Folder']);
+
+  // By keyboard: from its own slot, onto Chapter One, then below it.
+  const announced = page
+    .getByRole('status')
+    .filter({ hasText: /Position|Moving/ });
+  await added.focus();
+  await page.keyboard.press('Control+Shift+D');
+  await expect(announced).toHaveText(/^Moving Untitled/);
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowDown');
+  await expect(announced).toHaveText('Position 2 of 3 in Draft');
+  saved = nextSave();
+  await page.keyboard.press('Enter');
+  await saved;
+  await expect(added).toBeFocused();
+
+  await page.reload();
+  await expect
+    .poll(() => rootOrder(page))
+    .toEqual(['Chapter One', 'Untitled', 'Untitled Folder']);
+
+  saved = nextSave();
+  await added.hover();
+  await page
+    .getByRole('button', { name: 'Actions for Untitled', exact: true })
+    .click();
+  await page.getByRole('menuitem', { name: 'Move down' }).click();
+  await saved;
+
+  await page.reload();
+  await expect
+    .poll(() => rootOrder(page))
+    .toEqual(['Chapter One', 'Untitled Folder', 'Untitled']);
 });
 
 test('a plotline reordered in the plot sidebar keeps the board order after a reload', async ({

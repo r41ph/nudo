@@ -36,7 +36,7 @@ export const NodeStatusControl = memo(function NodeStatusControl({
               : t('status.set')
           }
           onClick={(e) => e.stopPropagation()}
-          className="flex size-5 shrink-0 items-center justify-center rounded-full hover:cursor-pointer"
+          className="flex size-6 shrink-0 items-center justify-center rounded-full hover:cursor-pointer"
         >
           {status ? <StatusDot status={status} /> : <EmptyStatusDot />}
         </button>

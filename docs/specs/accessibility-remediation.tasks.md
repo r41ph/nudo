@@ -3,7 +3,7 @@
 > Plan: `docs/specs/accessibility-remediation.plan.md` · Spec: `docs/specs/accessibility-remediation.md`
 > Work under `.claude/rules/accessibility.md`. Ask first before changing a colour token beyond the nearest passing shade, or turning a violation into a permanent exception.
 
-Each task is its own PR (spec open question 2) and removes its baseline
+Each task is its own PR and removes its baseline
 entries in the same commit as the fix. Files are from the 2026-12-08
 measurement; re-check them against the seeded baseline.
 
@@ -71,12 +71,12 @@ measurement; re-check them against the seeded baseline.
 
 ### Task 5: Outline keyboard access and remaining gaps
 
-The reorder criterion depends on the spec's open question 1. If the answer is "accepted exception", that criterion only writes the exception and the follow-up; the rest still applies.
+Two PRs: the outline (first three criteria), then the remaining gaps.
 
 **Acceptance criteria:**
-- [ ] Tests first: keyboard reorder and the menu actions persist the new order; Enter on a focused outline row opens its document.
-- [ ] Outline rows can be reordered with the keyboard (headless-tree's keyboard drag-and-drop), and a row menu offers move up / move down as the single-pointer alternative.
-- [ ] A focused outline row can be opened (document, folder) or folded (separator) with the keyboard, and the `outline-tree.tsx` lint suppressions are removed.
+- [x] Tests first: keyboard reorder and the menu actions persist the new order; Enter on a focused outline row opens its document.
+- [x] Outline rows can be reordered with the keyboard (headless-tree's keyboard drag-and-drop), and a row menu offers move up / move down as the single-pointer alternative. (Separators get the row menu too, replacing their rename and delete buttons.)
+- [x] A focused outline row can be opened (document, folder) or folded (separator) with the keyboard, and the `outline-tree.tsx` lint suppressions are removed.
 - [ ] The login error and the SaveBar's status are announced through a live region.
 - [ ] The document page has one `<main>` landmark while loading, on error and when the document isn't found.
 - [ ] The `document-inspector` (component and test) and `plot-minimap` lint suppressions are fixed and removed.
@@ -87,9 +87,25 @@ The reorder criterion depends on the spec's open question 1. If the answer is "a
 - [ ] `pnpm test:storybook` for the changed components; `pnpm test:lighthouse` (login changed)
 
 **Files:** `apps/web/src/features/outline/components/outline-tree.tsx`, `outline-row.tsx`, `login-page.tsx`, the SaveBar, `document-page.tsx`, `document-inspector.tsx`, `plot-minimap.tsx`, their tests, `eslint-suppressions.json`
-**Scope:** L (split into two PRs if the reorder work grows)
+**Scope:** L
 
-### Task 6: Remove the ratchet
+### Task 6: Move an outline row to a folder without dragging
+
+Move up / move down only reorders a row among its siblings, so moving one into or out of a folder still needs a drag or the keyboard (WCAG 2.5.7).
+
+**Acceptance criteria:**
+- [ ] Tests first: choosing a destination in the row menu persists the row's new parent.
+- [ ] The row menu has a "Move to…" submenu listing the folders and the top level, without the row's current parent, the row itself or anything inside it.
+- [ ] The move is announced, focus returns to the row, and the destination unfolds if it was folded.
+
+**Verification:**
+- [ ] `pnpm test:web outline`, `pnpm test:storybook outline row-menu`
+- [ ] `pnpm test:e2e reorder`, `pnpm test:e2e a11y`, `pnpm lint`
+
+**Files:** `apps/web/src/features/outline/components/row-menu.tsx`, `outline-row.tsx`, `outline-tree.tsx`, `outline-tree.utils.ts`, their tests and stories, `apps/web/src/locales/en-GB.json`, `e2e/tests/reorder.spec.ts`
+**Scope:** M
+
+### Task 7: Remove the ratchet
 
 **Acceptance criteria:**
 - [ ] Every baseline is empty before starting; anything left is fixed or moved to the rule's exceptions (ask first).

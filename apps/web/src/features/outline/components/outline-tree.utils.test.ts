@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import {
   buildTreeMap,
+  childrenAfterDrop,
+  childrenAfterStep,
   countDescendants,
 } from '@web/features/outline/components/outline-tree.utils';
 import type { TreeMap } from '@web/features/outline/components/outline-tree.types';
@@ -127,5 +129,61 @@ describe('countDescendants', () => {
     ]);
     map.b.children = ['a'];
     expect(countDescendants(map, 'a')).toBe(1);
+  });
+});
+
+const NONE = new Set<string>();
+
+describe('childrenAfterDrop', () => {
+  it.each([
+    [0, ['c', 'a', 'b']],
+    [1, ['a', 'c', 'b']],
+    [2, ['a', 'b', 'c']],
+  ])('puts the row at index %i of the others', (index, expected) => {
+    expect(childrenAfterDrop(['a', 'b', 'c'], NONE, 'c', index)).toEqual(
+      expected
+    );
+  });
+
+  it('appends when dropped onto the parent', () => {
+    expect(childrenAfterDrop(['a', 'b'], NONE, 'x', undefined)).toEqual([
+      'a',
+      'b',
+      'x',
+    ]);
+  });
+
+  it('counts only shown rows but keeps the hidden ones', () => {
+    const hidden = new Set(['h1', 'h2']);
+    expect(
+      childrenAfterDrop(['sep', 'h1', 'h2', 'end', 'x'], hidden, 'x', 2)
+    ).toEqual(['sep', 'h1', 'h2', 'end', 'x']);
+  });
+});
+
+describe('childrenAfterStep', () => {
+  it('swaps with the neighbour', () => {
+    expect(childrenAfterStep(['a', 'b', 'c'], NONE, 'b', -1)).toEqual([
+      'b',
+      'a',
+      'c',
+    ]);
+    expect(childrenAfterStep(['a', 'b', 'c'], NONE, 'b', 1)).toEqual([
+      'a',
+      'c',
+      'b',
+    ]);
+  });
+
+  it('returns null at either end', () => {
+    expect(childrenAfterStep(['a', 'b'], NONE, 'a', -1)).toBeNull();
+    expect(childrenAfterStep(['a', 'b'], NONE, 'b', 1)).toBeNull();
+  });
+
+  it('passes one shown row without jumping over the hidden run before it', () => {
+    const hidden = new Set(['h']);
+    expect(
+      childrenAfterStep(['sep', 'h', 'sep2', 'a'], hidden, 'a', -1)
+    ).toEqual(['sep', 'h', 'a', 'sep2']);
   });
 });

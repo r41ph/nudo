@@ -2,7 +2,6 @@ import { memo, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { Icon } from '@ui/components/icon/icon';
-import { Button } from '@ui/components/ui/button';
 import { Input } from '@ui/components/ui/input';
 import { useFormatters } from '@ui/hooks/use-formatters';
 import { cn } from '@ui/lib/utils';
@@ -25,11 +24,14 @@ interface OutlineRowProps {
   /** Folder: expanded. Separator: not folded (run is shown). */
   isOpen: boolean;
   isActive: boolean;
+  isFirst: boolean;
+  isLast: boolean;
   onRename: (id: string, title: string) => void;
   onDelete: (id: string) => void;
   onAddChild: (parentId: string, kind: NodeKind) => void;
   onSetStatus: (id: string, status: NodeStatus | null) => void;
   onOpenDetails: (id: string) => void;
+  onMove: (id: string, direction: -1 | 1) => void;
   /** Folder: expand/collapse. Separator: fold/unfold the run. */
   onToggle: (id: string, isSeparator: boolean) => void;
 }
@@ -57,9 +59,6 @@ const DOCUMENT_GRIP = 'left-1';
 const TOGGLE =
   'relative z-20 box-content flex h-full w-3.5 shrink-0 items-center justify-center -mx-[5px] px-[5px] hover:cursor-pointer';
 const CHEVRON = 'h-3.5 w-3.5 text-muted-foreground transition-transform';
-
-const SEPARATOR_ACTION =
-  'size-6.5 rounded-md text-muted-foreground hover:cursor-pointer hover:text-accent-foreground [&_svg]:size-3.5';
 
 // `md:` variants are respecified because `Input`'s own `md:text-sm` would
 // resize the title mid-edit; the outline is an arbitrary property so `Input`'s
@@ -106,11 +105,14 @@ export const OutlineRow = memo(function OutlineRow({
   descendantCount,
   isOpen,
   isActive,
+  isFirst,
+  isLast,
   onRename,
   onDelete,
   onAddChild,
   onSetStatus,
   onOpenDetails,
+  onMove,
   onToggle,
 }: OutlineRowProps) {
   const [confirmingDelete, setConfirmingDelete] = useState(false);
@@ -154,6 +156,27 @@ export const OutlineRow = memo(function OutlineRow({
     [onToggle, id, kind]
   );
 
+  const handleMove = useCallback(
+    (direction: -1 | 1) => onMove(id, direction),
+    [onMove, id]
+  );
+
+  const menu = (
+    <RowMenu
+      title={title}
+      kind={kind}
+      status={status}
+      isFirst={isFirst}
+      isLast={isLast}
+      onRename={rename.start}
+      onOpenDetails={handleOpenDetails}
+      onSetStatus={handleSetStatus}
+      onAddChild={handleAdd}
+      onMove={handleMove}
+      onDelete={openDeleteDialog}
+    />
+  );
+
   if (kind === 'separator') {
     return (
       <div className={cn(ROW_BASE, CHEVRON_GUTTER)}>
@@ -180,32 +203,7 @@ export const OutlineRow = memo(function OutlineRow({
           </span>
         )}
         <span className="h-px flex-1 bg-sidebar-border" aria-hidden />
-        <div className={cn('shrink-0 items-center', REVEAL)}>
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            onClick={(e) => {
-              stop(e);
-              rename.start();
-            }}
-            aria-label={t('outline.renameNamed', { title })}
-            className={SEPARATOR_ACTION}
-          >
-            <Icon name="pen" />
-          </Button>
-          <Button
-            variant="ghost"
-            size="icon-sm"
-            onClick={(e) => {
-              stop(e);
-              openDeleteDialog();
-            }}
-            aria-label={t('outline.deleteNamed', { title })}
-            className={SEPARATOR_ACTION}
-          >
-            <Icon name="trash" />
-          </Button>
-        </div>
+        <div className={cn('w-5 shrink-0 justify-center', REVEAL)}>{menu}</div>
         <DeleteNodeDialog
           open={confirmingDelete}
           onOpenChange={setConfirmingDelete}
@@ -236,7 +234,6 @@ export const OutlineRow = memo(function OutlineRow({
       )}
     >
       <RowGrip className={hasChevron ? undefined : DOCUMENT_GRIP} />
-
       {hasChevron && (
         <button
           type="button"
@@ -250,7 +247,6 @@ export const OutlineRow = memo(function OutlineRow({
           />
         </button>
       )}
-
       {rename.isEditing ? (
         <RenameInput {...rename} font={titleFont} />
       ) : (
@@ -264,7 +260,7 @@ export const OutlineRow = memo(function OutlineRow({
           {title}
         </span>
       )}
-
+      {/* Keeps the title and count apart as text, to match the row's name. */}{' '}
       <div className={cn('shrink-0 items-center gap-1.5', REVEAL)}>
         <span className="text-[11.5px] tabular-nums text-muted-foreground">
           {format.number(wordCount)}
@@ -274,19 +270,8 @@ export const OutlineRow = memo(function OutlineRow({
         <div className="flex w-5 justify-center">
           <NodeStatusControl status={status} onChange={handleSetStatus} />
         </div>
-        <div className="flex w-5 justify-center">
-          <RowMenu
-            title={title}
-            status={status}
-            onRename={rename.start}
-            onOpenDetails={handleOpenDetails}
-            onSetStatus={handleSetStatus}
-            onAddChild={handleAdd}
-            onDelete={openDeleteDialog}
-          />
-        </div>
+        <div className="flex w-5 justify-center">{menu}</div>
       </div>
-
       <DeleteNodeDialog
         open={confirmingDelete}
         onOpenChange={setConfirmingDelete}

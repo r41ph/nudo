@@ -15,11 +15,14 @@ const baseProps = {
   descendantCount: 0,
   isOpen: false,
   isActive: false,
+  isFirst: false,
+  isLast: false,
   onRename: () => {},
   onDelete: () => {},
   onAddChild: () => {},
   onSetStatus: () => {},
   onOpenDetails: () => {},
+  onMove: () => {},
   onToggle: () => {},
 };
 
@@ -95,12 +98,18 @@ describe('OutlineRow — details', () => {
     await waitFor(() => expect(onOpenDetails).toHaveBeenCalledWith('n1'));
   });
 
-  it('is not offered on separators, which have no actions menu', () => {
+  it('is not offered on separators, which have none', async () => {
+    const user = userEvent.setup();
     renderRow({ kind: 'separator', title: 'Part One' });
 
-    expect(
-      screen.queryByRole('button', { name: 'Actions for Part One' })
-    ).toBeNull();
+    await user.click(
+      screen.getByRole('button', { name: 'Actions for Part One' })
+    );
+    const items = (await screen.findAllByRole('menuitem')).map(
+      (el) => el.textContent
+    );
+
+    expect(items).toEqual(['Rename', 'Move up', 'Move down', 'Delete…']);
   });
 });
 
@@ -228,8 +237,7 @@ describe('OutlineRow — clicks on its actions', () => {
   it.each([
     ['document', 'Actions for Welcome Document', 'menu'],
     ['document', 'Set status', 'menu'],
-    ['separator', 'Rename Welcome Document', 'textbox'],
-    ['separator', 'Delete Welcome Document', 'alertdialog'],
+    ['separator', 'Actions for Welcome Document', 'menu'],
   ] as const)('keeps a %s row from "%s"', async (kind, name, opened) => {
     const user = userEvent.setup();
     const onRowClick = renderInClickableRow(kind);
@@ -239,6 +247,22 @@ describe('OutlineRow — clicks on its actions', () => {
     expect(await screen.findByRole(opened)).toBeInTheDocument();
     expect(onRowClick).not.toHaveBeenCalled();
   });
+
+  it.each([
+    ['Rename', 'textbox'],
+    ['Delete…', 'alertdialog'],
+  ] as const)(
+    'keeps a separator row from "%s" in its menu',
+    async (item, opened) => {
+      const user = userEvent.setup();
+      const onRowClick = renderInClickableRow('separator');
+
+      await chooseMenuItem(user, 'Welcome Document', item);
+
+      expect(await screen.findByRole(opened)).toBeInTheDocument();
+      expect(onRowClick).not.toHaveBeenCalled();
+    }
+  );
 });
 
 describe('OutlineRow — add inside', () => {

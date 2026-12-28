@@ -73,6 +73,40 @@ export function countDescendants(map: TreeMap, id: string): number {
   return count;
 }
 
+export function parentIdOf(map: TreeMap, id: string): string | undefined {
+  return Object.keys(map).find((key) => map[key].children.includes(id));
+}
+
+/** `insertionIndex` counts only the rows shown, without the dragged one. */
+export function childrenAfterDrop(
+  children: string[],
+  hidden: ReadonlySet<string>,
+  draggedId: string,
+  insertionIndex: number | undefined
+): string[] {
+  const rest = children.filter((id) => id !== draggedId);
+  if (insertionIndex === undefined) return [...rest, draggedId];
+  const shown = rest.filter((id) => !hidden.has(id));
+  const previous = shown[insertionIndex - 1];
+  const at = previous === undefined ? 0 : rest.indexOf(previous) + 1;
+  return [...rest.slice(0, at), draggedId, ...rest.slice(at)];
+}
+
+/** Moves a row past the next one shown in that direction, or returns null. */
+export function childrenAfterStep(
+  children: string[],
+  hidden: ReadonlySet<string>,
+  id: string,
+  direction: -1 | 1
+): string[] | null {
+  const shown = children.filter((child) => !hidden.has(child));
+  const neighbour = shown[shown.indexOf(id) + direction];
+  if (neighbour === undefined) return null;
+  const rest = children.filter((child) => child !== id);
+  const at = rest.indexOf(neighbour) + (direction === 1 ? 1 : 0);
+  return [...rest.slice(0, at), id, ...rest.slice(at)];
+}
+
 export type TreeStore = {
   getSnapshot: () => TreeMap;
   subscribe: (listener: () => void) => () => void;
