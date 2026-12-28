@@ -7,8 +7,8 @@ allowBuilds:
   esbuild: true
   msw: true
 # Patched versions of transitive deps with high advisories. Drop an entry once
-# its parent ships the fix; `node-pg-migrate>glob` is outside the parent's
-# `~11.0.0` range.
+# its parent ships the fix; `node-pg-migrate>glob` and `css-select>domutils` are
+# outside the parent's range.
 overrides:
   router>path-to-regexp: ^8.4.0
   postgraphile>ws: ^7.5.11
@@ -18,3 +18,4 @@ overrides:
   '@babel/helper-compilation-targets>browserslist': ^4.28.7
   node-pg-migrate>glob: ^11.1.0
   glob@11>minimatch: ^10.2.3
+  css-select>domutils: ^4.1.0

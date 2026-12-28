@@ -1,0 +1,25 @@
+@import '@ui/tailwind.css';
+
+@theme inline {
+  --font-sans: var(--face-inter);
+  --font-heading: var(--face-geist);
+  --font-serif: var(--face-newsreader);
+}
+
+@layer base {
+  body {
+    @apply font-sans text-[17px] leading-[1.6];
+  }
+  a {
+    @apply hover:text-accent-foreground;
+  }
+  :focus-visible {
+    @apply rounded-sm outline-2 outline-offset-[3px] outline-ring;
+  }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}

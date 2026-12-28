@@ -33,12 +33,12 @@ Existing journeys pass, and nothing a visitor sees has changed except a correct 
 ## Task 2: Scaffold `apps/site`
 
 **Acceptance criteria:**
-- [ ] First commit: `.nvmrc` to 24. Install, lint, typecheck and tests pass on it.
-- [ ] `apps/site` builds one empty page, with the scripts `dev`, `build`, `preview`, `typecheck`. `pnpm dev` and `pnpm typecheck` pick it up.
-- [ ] Tokens come from `@nudo/ui`. Geist, Inter and Newsreader are self-hosted, in only the weights and styles in the handoff.
-- [ ] `trailingSlash: 'never'`, `site: 'https://nudo.ink'`, i18n with `en` as default and no prefix, and `es` under `/es`.
-- [ ] The built page makes no request to another origin.
-- [ ] `pnpm audit --prod --audit-level=high` is green.
+- [x] First commit: `.nvmrc` to 24. Install, lint, typecheck and tests pass on it.
+- [x] `apps/site` builds one empty page, with the scripts `dev`, `build`, `preview`, `typecheck`. `pnpm dev` and `pnpm typecheck` pick it up.
+- [x] Tokens come from `@nudo/ui`. Geist, Inter and Newsreader are self-hosted, in only the weights and styles in the handoff.
+- [x] `trailingSlash: 'never'`, `site: 'https://nudo.ink'`, i18n with `en` as default and no prefix, and `es` under `/es`.
+- [x] The built page makes no request to another origin.
+- [x] `pnpm audit --prod --audit-level=high` is green.
 
 **Verification:** `pnpm --filter @nudo/site build && pnpm typecheck && pnpm lint`
 **Dependencies:** Decisions 1 and 2 · **Scope:** M
