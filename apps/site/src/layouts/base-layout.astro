@@ -1,17 +1,25 @@
 ---
 import '@site/styles/global.css';
 import { Font } from 'astro:assets';
+import SiteFooter from '@site/components/site-footer.astro';
+import SiteHeader from '@site/components/site-header.astro';
+import { getStrings, type Locale } from '@site/i18n';
 
 interface Props {
+  locale: Locale;
+  /** The page's address in the default language, such as `/docs`. */
+  path: string;
   title: string;
   description: string;
+  isHome?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { locale, path, title, description, isHome = false } = Astro.props;
+const t = getStrings(locale);
 ---
 
 <!doctype html>
-<html lang={Astro.currentLocale}>
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -22,7 +30,17 @@ const { title, description } = Astro.props;
     <Font cssVariable="--face-inter" preload />
     <Font cssVariable="--face-newsreader" />
   </head>
-  <body>
-    <slot />
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#content"
+      class="fixed top-3 left-3 z-20 -translate-y-20 rounded-md bg-primary px-4 py-3 text-primary-foreground hover:text-primary-foreground focus:translate-y-0"
+      >{t.skipToContent}</a
+    >
+    <SiteHeader locale={locale} path={path} />
+    <slot name="before-main" />
+    <main id="content" tabindex="-1" class="grow outline-none">
+      <slot />
+    </main>
+    <SiteFooter locale={locale} isHome={isHome} />
   </body>
 </html>

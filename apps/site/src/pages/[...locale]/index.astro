@@ -1,0 +1,16 @@
+---
+import { localeRoutes, type Locale } from '@site/i18n';
+import BaseLayout from '@site/layouts/base-layout.astro';
+
+export const getStaticPaths = localeRoutes;
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<BaseLayout locale={locale} path="/" title="Nudo" description="Nudo" isHome>
+  <h1 class="font-heading">Nudo</h1>
+</BaseLayout>

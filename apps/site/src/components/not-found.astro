@@ -1,0 +1,33 @@
+---
+import { getStrings, localePath, type Locale } from '@site/i18n';
+import BaseLayout from '@site/layouts/base-layout.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getStrings(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  path="/"
+  title={`${t.notFound.title} · Nudo`}
+  description={t.notFound.text}
+>
+  <div
+    class="mx-auto max-w-[1280px] border-t px-[clamp(16px,4vw,32px)] pt-20"
+  >
+    <h1
+      class="font-heading text-[clamp(38px,4.6vw,60px)] leading-[1.02] font-bold tracking-[-0.045em] text-balance"
+    >
+      {t.notFound.title}
+    </h1>
+    <p class="mt-4 text-prose">{t.notFound.text}</p>
+    <p class="mt-8 flex gap-8 font-medium">
+      <a href={localePath(locale, '/')} class="py-2 underline">{t.home}</a>
+      <a href={localePath(locale, '/docs')} class="py-2 underline">{t.docs}</a>
+    </p>
+  </div>
+</BaseLayout>
