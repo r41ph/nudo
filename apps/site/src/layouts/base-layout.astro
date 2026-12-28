@@ -37,10 +37,10 @@ const t = getStrings(locale);
       >{t.skipToContent}</a
     >
     <SiteHeader locale={locale} path={path} />
-    <slot name="before-main" />
-    <main id="content" tabindex="-1" class="grow outline-none">
+    {/* The page brings its own <main id="content">, which may sit beside a nav. */}
+    <div class="grow">
       <slot />
-    </main>
+    </div>
     <SiteFooter locale={locale} isHome={isHome} />
   </body>
 </html>

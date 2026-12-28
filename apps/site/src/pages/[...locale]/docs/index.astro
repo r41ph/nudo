@@ -1,0 +1,118 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import ButtonLink from '@site/components/button-link.astro';
+import Media from '@site/components/media.astro';
+import { getStrings, localePath, localeRoutes, type Locale } from '@site/i18n';
+import DocsLayout from '@site/layouts/docs-layout.astro';
+import { getGuides } from '@site/lib/guides';
+import { findImage } from '@site/lib/media';
+
+export const getStaticPaths = localeRoutes;
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getStrings(locale);
+
+const page = await getEntry('docsHome', `${locale}/docs-home`);
+if (!page) throw new Error(`Missing docs-home.yaml for "${locale}"`);
+const { title, description, start, guidesHeading } = page.data;
+
+const cards = (await getGuides(locale))
+  .flatMap(({ card, ...guide }) => (card ? [{ ...guide, ...card }] : []))
+  .sort((a, b) => a.order - b.order);
+const withPicture = cards.flatMap(({ picture, ...card }) =>
+  picture ? [{ ...card, picture }] : []
+);
+const withoutPicture = cards.filter(({ picture }) => !picture);
+
+const headingClass =
+  'font-heading text-[32px] leading-[1.1] font-bold tracking-[-0.035em]';
+---
+
+<DocsLayout
+  locale={locale}
+  path="/docs"
+  title={t.docsTitle}
+  description={description}
+>
+  <h1
+    class="font-heading text-[clamp(42px,5.6vw,76px)] leading-[0.98] font-bold tracking-[-0.05em] text-balance"
+  >
+    {title}
+  </h1>
+  <p
+    class="mt-[18px] max-w-[620px] font-serif text-[clamp(21px,2vw,26px)] leading-[1.4] text-pretty text-prose"
+  >
+    {description}
+  </p>
+
+  <section
+    class="mt-12 flex flex-wrap items-center gap-x-10 gap-y-7 rounded-[14px] bg-secondary p-[clamp(20px,3vw,36px)]"
+  >
+    <div class="flex-[1_1_260px]">
+      <h2 class={headingClass}>{start.heading}</h2>
+      <p class="mt-2.5 mb-[22px] text-pretty text-prose">{start.text}</p>
+      <ButtonLink href={localePath(locale, '/docs/getting-started')}
+        >{start.cta}</ButtonLink
+      >
+    </div>
+    <Media
+      name={start.clip.src}
+      alt={start.clip.alt}
+      locale={locale}
+      width={500}
+      class="min-w-0 flex-[2_1_380px] border-status-empty/50 max-sm:basis-full"
+    />
+  </section>
+
+  <section class="mt-[72px]">
+    <h2 class={headingClass}>{guidesHeading}</h2>
+    <ul
+      class="mt-7 grid grid-cols-[repeat(auto-fit,minmax(min(340px,100%),1fr))] gap-x-10 gap-y-12"
+    >
+      {
+        withPicture.map((card) => (
+          <li>
+            <a href={localePath(locale, card.path)} class="block">
+              <Image
+                src={findImage(card.picture)}
+                alt=""
+                widths={[480, 960]}
+                sizes="(max-width: 860px) 100vw, 460px"
+                class="aspect-8/5 w-full rounded-[10px] border object-cover object-top-left"
+              />
+              <span class="mt-4 block font-serif text-2xl leading-[1.25] font-medium">
+                {card.title}
+              </span>
+              <span class="mt-1 block text-base leading-normal text-muted-foreground">
+                {card.text}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <ul class="mt-16 flex flex-wrap gap-x-10">
+    {
+      withoutPicture.map((card) => (
+        <li class="flex-[1_1_260px]">
+          <a
+            href={localePath(locale, card.path)}
+            class="block border-t border-status-empty py-[18px]"
+          >
+            <span class="font-medium">{card.title}</span>
+            <span class="block text-[15px] text-muted-foreground">
+              {card.text}
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</DocsLayout>

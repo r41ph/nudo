@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import Clip from '@site/components/clip.astro';
+import { getStrings, type Locale } from '@site/i18n';
+import { findImage, presentationOf } from '@site/lib/media';
+
+interface Props {
+  name: string;
+  alt: string;
+  locale: Locale;
+  /** The widest this place shows it, in px. */
+  width: number;
+  class?: string;
+}
+
+const { name, alt, locale, width, class: className } = Astro.props;
+const t = getStrings(locale);
+const { cropOnPhone, scrollOnPhone } = presentationOf(name);
+
+const zoom = cropOnPhone
+  ? 'max-[641px]:-ml-[40.5%] max-[641px]:w-[172%] max-[641px]:max-w-none'
+  : scrollOnPhone
+    ? 'max-[641px]:-ml-[55%] max-[641px]:w-[230%] max-[641px]:max-w-none'
+    : undefined;
+const phoneWidth = cropOnPhone ? 172 : scrollOnPhone ? 230 : 100;
+---
+
+<div
+  class:list={['overflow-hidden rounded-[10px] border', className]}
+>
+  {
+    name.endsWith('.mp4') ? (
+      <Clip name={name} alt={alt} locale={locale} class={zoom} />
+    ) : (
+      <div
+        {...(scrollOnPhone && {
+          tabindex: 0,
+          role: 'region',
+          'aria-label': t.scrollableBoard,
+        })}
+        class:list={[
+          scrollOnPhone &&
+            'focus-visible:-outline-offset-2 max-[641px]:overflow-x-auto',
+        ]}
+      >
+        <Image
+          src={findImage(name)}
+          alt={alt}
+          widths={[640, 960, 1280, 1920, 2400]}
+          sizes={`(max-width: 640px) ${phoneWidth}vw, ${width}px`}
+          quality={85}
+          class:list={['block h-auto w-full', zoom]}
+        />
+      </div>
+    )
+  }
+</div>

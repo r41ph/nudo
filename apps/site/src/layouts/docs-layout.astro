@@ -1,0 +1,48 @@
+---
+import DocsNav from '@site/components/docs-nav.astro';
+import { getStrings, type Locale } from '@site/i18n';
+import BaseLayout from '@site/layouts/base-layout.astro';
+
+interface Props {
+  locale: Locale;
+  path: string;
+  title: string;
+  description: string;
+  /** A guide's text column is narrower than the docs home. */
+  isGuide?: boolean;
+}
+
+const { locale, path, title, description, isGuide = false } = Astro.props;
+const t = getStrings(locale);
+---
+
+<BaseLayout locale={locale} path={path} title={title} description={description}>
+  <div class="border-t"></div>
+  <div
+    class="mx-auto flex w-full max-w-[1280px] flex-wrap items-start gap-x-[72px] gap-y-10 px-[clamp(16px,4vw,32px)] pt-12"
+  >
+    <DocsNav
+      locale={locale}
+      path={path}
+      class="-ml-3 w-[232px] shrink-0 max-[861px]:hidden"
+    />
+    <details
+      class="w-full rounded-lg border border-status-empty min-[861px]:hidden"
+    >
+      <summary class="cursor-pointer px-4 py-3 text-[15px] font-medium"
+        >{t.allTopics}</summary
+      >
+      <DocsNav locale={locale} path={path} class="px-1 pt-2.5" />
+    </details>
+    <main
+      id="content"
+      tabindex="-1"
+      class:list={[
+        'min-w-0 flex-[1_1_560px] leading-[1.65] outline-none max-[861px]:basis-full',
+        isGuide && 'max-w-[780px]',
+      ]}
+    >
+      <slot />
+    </main>
+  </div>
+</BaseLayout>

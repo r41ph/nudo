@@ -1,0 +1,89 @@
+---
+import Badge from '@site/components/badge.astro';
+import Prose from '@site/components/prose.astro';
+import { getStrings, localePath, localeRoutes, type Locale } from '@site/i18n';
+import DocsLayout from '@site/layouts/docs-layout.astro';
+import { getGuides, type Guide } from '@site/lib/guides';
+import { parseMarkdown } from '@site/lib/markdown';
+
+export async function getStaticPaths() {
+  const routes = await Promise.all(
+    localeRoutes().map(async ({ params, props }) =>
+      (await getGuides(props.locale)).map((guide) => ({
+        params: { ...params, slug: guide.slug },
+        props: { ...props, guide },
+      }))
+    )
+  );
+  return routes.flat();
+}
+
+interface Props {
+  locale: Locale;
+  guide: Guide;
+}
+
+const { locale, guide } = Astro.props;
+const t = getStrings(locale);
+
+const pages = [
+  { path: '/docs', title: t.docsHome },
+  ...(await getGuides(locale)),
+];
+const index = pages.findIndex(({ path }) => path === guide.path);
+const previous = pages[index - 1];
+const next = pages[index + 1];
+---
+
+<DocsLayout
+  locale={locale}
+  path={guide.path}
+  title={`${guide.title} · ${t.docsTitle}`}
+  description={guide.description}
+  isGuide
+>
+  {
+    guide.status === 'inDevelopment' && (
+      <p class="mb-[18px]">
+        <Badge>{t.inDevelopment}</Badge>
+      </p>
+    )
+  }
+  <h1
+    class="font-heading text-[clamp(38px,4.6vw,60px)] leading-[1.02] font-bold tracking-[-0.045em] text-balance"
+  >
+    {guide.title}
+  </h1>
+  <p
+    class="mt-[18px] font-serif text-[clamp(21px,2vw,26px)] leading-[1.4] text-pretty text-prose"
+  >
+    {guide.description}
+  </p>
+
+  <Prose nodes={parseMarkdown(guide.body)} locale={locale} />
+
+  <nav
+    aria-label={t.previousAndNext}
+    class="mt-[72px] flex flex-wrap justify-between gap-x-8 gap-y-2 border-t"
+  >
+    {
+      previous && (
+        <a href={localePath(locale, previous.path)} class="flex-[1_1_200px] py-4">
+          <span class="block text-sm text-muted-foreground">{t.previous}</span>
+          <span class="text-lg font-medium">{previous.title}</span>
+        </a>
+      )
+    }
+    {
+      next && (
+        <a
+          href={localePath(locale, next.path)}
+          class="flex-[1_1_200px] py-4 text-right"
+        >
+          <span class="block text-sm text-muted-foreground">{t.next}</span>
+          <span class="text-lg font-medium">{next.title}</span>
+        </a>
+      )
+    }
+  </nav>
+</DocsLayout>

@@ -1,0 +1,48 @@
+---
+import { getStrings, localePath, type Locale } from '@site/i18n';
+import { GUIDE_GROUPS } from '@site/lib/guide-groups';
+import { getGuides } from '@site/lib/guides';
+
+interface Props {
+  locale: Locale;
+  path: string;
+  class?: string;
+}
+
+const { locale, path, class: className } = Astro.props;
+const t = getStrings(locale);
+const guides = await getGuides(locale);
+
+const groups = GUIDE_GROUPS.map((group) => ({
+  name: t.guideGroups[group],
+  pages: [
+    ...(group === 'start' ? [{ path: '/docs', title: t.docsHome }] : []),
+    ...guides.filter((guide) => guide.group === group),
+  ],
+}));
+---
+
+<nav aria-label={t.docs} class={className}>
+  {
+    groups.map(({ name, pages }) => (
+      <>
+        <p class="px-3 pb-1.5 text-[13px] font-medium text-muted-foreground">
+          {name}
+        </p>
+        <ul class="mb-[26px] flex flex-col gap-0.5">
+          {pages.map((page) => (
+            <li>
+              <a
+                href={localePath(locale, page.path)}
+                aria-current={page.path === path ? 'page' : undefined}
+                class="block rounded-md px-3 py-2 text-[15px] leading-[1.4] hover:bg-sidebar-accent aria-[current]:bg-sidebar-accent aria-[current]:font-medium"
+              >
+                {page.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+    ))
+  }
+</nav>

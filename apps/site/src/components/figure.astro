@@ -1,0 +1,39 @@
+---
+import Media from '@site/components/media.astro';
+import type { Locale } from '@site/i18n';
+import { presentationOf } from '@site/lib/media';
+
+interface Props {
+  /** Path as written in the guide. Only the file name counts. */
+  src: string;
+  alt: string;
+  caption?: string | undefined;
+  locale: Locale;
+}
+
+const COLUMN_WIDTH = 780;
+const PLACEHOLDER = 'placeholder';
+
+const { src, alt, caption, locale } = Astro.props;
+const name = src.split('/').at(-1)!;
+const maxWidth = presentationOf(name).maxWidth ?? COLUMN_WIDTH;
+---
+
+<figure class="mt-6" style={`max-width: ${maxWidth}px`}>
+  {
+    name === PLACEHOLDER ? (
+      <div class="grid aspect-video place-items-center rounded-[10px] bg-secondary p-6 text-center text-[15px] font-medium text-prose">
+        {alt}
+      </div>
+    ) : (
+      <Media name={name} alt={alt} locale={locale} width={maxWidth} />
+    )
+  }
+  {
+    caption && (
+      <figcaption class="mt-2.5 text-sm text-muted-foreground">
+        {caption}
+      </figcaption>
+    )
+  }
+</figure>

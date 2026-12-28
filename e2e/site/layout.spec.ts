@@ -10,6 +10,18 @@ test('the first Tab stop skips to the content', async ({ page }) => {
   await expect(page.getByRole('main')).toBeFocused();
 });
 
+test('the header spans the content on a wide screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/docs');
+  const header = page.getByRole('banner');
+  const logo = await header.getByRole('link').first().boundingBox();
+  const login = await header
+    .getByRole('link', { name: 'Log in' })
+    .boundingBox();
+  expect(logo!.x).toBe(112);
+  expect(login!.x + login!.width).toBeCloseTo(1440 - 112, 0);
+});
+
 test('the header leads home, to the docs and to the login page', async ({
   page,
 }) => {

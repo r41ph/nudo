@@ -6,6 +6,23 @@ export const es: Strings = {
   logoLabel: 'Inicio de Nudo',
   mainNav: 'Principal',
   docs: 'Guías',
+  docsHome: 'Todas las guías',
+  docsTitle: 'Guías de Nudo',
+  allTopics: 'Todos los temas',
+  guideGroups: {
+    start: 'Empieza aquí',
+    write: 'Escribe',
+    plan: 'Planifica',
+    inDevelopment: 'En desarrollo',
+  },
+  inDevelopment: 'En desarrollo',
+  previousAndNext: 'Anterior y siguiente',
+  previous: 'Anterior',
+  next: 'Siguiente',
+  play: 'Reproducir',
+  pause: 'Pausar',
+  scrollableBoard:
+    'Tablero del argumento; se desplaza a los lados en pantallas pequeñas',
   logIn: 'Iniciar sesión',
   language: 'Idioma',
   notFound: {

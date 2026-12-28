@@ -1,0 +1,10 @@
+title: How to use Nudo
+description: Short guides with a picture or a clip for every step.
+start:
+  heading: New here?
+  text: Create your account, find your way around and write your first paragraph.
+  cta: Getting started
+  clip:
+    src: clip-writing.mp4
+    alt: A paragraph being typed and saved in Nudo
+guidesHeading: Guides
