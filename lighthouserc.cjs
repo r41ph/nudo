@@ -1,7 +1,9 @@
 const { createRequire } = require('node:module');
 
-const PORT = 4273;
-const ORIGIN = `http://localhost:${PORT}`;
+const APP_PORT = 4273;
+const SITE_PORT = 4274;
+const APP_ORIGIN = `http://localhost:${APP_PORT}`;
+const SITE_ORIGIN = `http://localhost:${SITE_PORT}`;
 
 // Neither is a direct root dependency, so resolve each from the package that
 // has it.
@@ -21,12 +23,24 @@ const unweightedAudits = Object.fromEntries(
     .map(({ id }) => [id, ['error', { minScore: 1 }]])
 );
 
+const PAGES = [
+  `${APP_ORIGIN}/login`,
+  `${APP_ORIGIN}/register`,
+  `${SITE_ORIGIN}/`,
+  `${SITE_ORIGIN}/docs/plot-board`,
+];
+
 module.exports = {
   ci: {
     collect: {
-      startServerCommand: `pnpm --filter @nudo/web preview --port ${PORT} --strictPort`,
-      startServerReadyPattern: 'Local',
-      url: [`${ORIGIN}/login`, `${ORIGIN}/register`],
+      // --ignore-lock keeps Astro in the foreground when an agent runs it.
+      startServerCommand: [
+        `pnpm --filter @nudo/site preview --port ${SITE_PORT} --ignore-lock`,
+        `pnpm --filter @nudo/web preview --port ${APP_PORT} --strictPort`,
+      ].join(' & '),
+      // Only Vite prints this arrow, and its pages are the first to be tested.
+      startServerReadyPattern: '➜',
+      url: PAGES,
       numberOfRuns: 1,
       chromePath: chromium.executablePath(),
       settings: {

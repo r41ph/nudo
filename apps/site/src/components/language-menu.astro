@@ -18,7 +18,7 @@ const t = getStrings(locale);
 
 <details class="relative">
   <summary
-    aria-label={`${t.language}: ${LOCALE_NAMES[locale]}`}
+    aria-label={`${t.language}: ${locale.toUpperCase()}, ${LOCALE_NAMES[locale]}`}
     class="flex cursor-pointer items-center gap-1.5 px-[clamp(8px,1vw,14px)] py-[11px]"
   >
     {locale.toUpperCase()}
