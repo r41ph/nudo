@@ -204,23 +204,23 @@ export function DocumentPage() {
 
   if (isLoading) {
     return (
-      <div className="flex h-64 flex-1 items-center justify-center text-gray-500">
+      <main className="flex h-64 flex-1 items-center justify-center text-gray-500">
         {t('document.loading')}
-      </div>
+      </main>
     );
   }
 
   if (error) {
     return (
-      <div className="flex h-64 flex-1 items-center justify-center text-red-500">
+      <main className="flex h-64 flex-1 items-center justify-center text-red-500">
         {t('document.loadError')}
-      </div>
+      </main>
     );
   }
 
   if (!doc) {
     return (
-      <div className="flex h-64 flex-1 flex-col items-center justify-center gap-4">
+      <main className="flex h-64 flex-1 flex-col items-center justify-center gap-4">
         <p className="text-gray-500">{t('document.notFound')}</p>
         <Button onClick={handleCreateDocument} disabled={creating}>
           <PlusIcon className="h-4 w-4 mr-2" />
@@ -231,7 +231,7 @@ export function DocumentPage() {
             {t('document.createError')}
           </p>
         )}
-      </div>
+      </main>
     );
   }
 

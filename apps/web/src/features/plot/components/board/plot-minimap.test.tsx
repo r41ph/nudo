@@ -451,8 +451,8 @@ const KEYS = { width: 400, height: 200 };
 describe('PlotMinimap — keyboard and position', () => {
   afterEach(() => vi.useRealTimers());
 
-  const control = () => screen.getByRole('group', { name: 'Board position' });
-  const status = () => within(minimap()!).getByRole('status');
+  const control = () => screen.getByRole('slider', { name: 'Board position' });
+  const position = () => control().getAttribute('aria-valuetext');
   const scroll = () => ({
     left: scrollContainer().scrollLeft,
     top: scrollContainer().scrollTop,
@@ -522,8 +522,10 @@ describe('PlotMinimap — keyboard and position', () => {
     expect(fireEvent.keyDown(control(), { key: 'a' })).toBe(true);
   });
 
-  it('announces the position 300ms after the last key move', async () => {
+  it('changes its value once, 300ms after the last key move', async () => {
     await renderAt();
+    expect(position()).toBe('Beat 1 of 3 · Plotline 1 of 2');
+    expect(control()).toHaveAttribute('aria-valuenow', '0');
     control().focus();
     vi.useFakeTimers();
 
@@ -531,20 +533,22 @@ describe('PlotMinimap — keyboard and position', () => {
     act(() => vi.advanceTimersByTime(200));
     fireEvent.keyDown(control(), { key: 'ArrowRight' });
     act(() => vi.advanceTimersByTime(299));
-    expect(status()).toHaveTextContent('');
+    expect(position()).toBe('Beat 1 of 3 · Plotline 1 of 2');
 
     act(() => vi.advanceTimersByTime(1));
-    expect(status()).toHaveTextContent('Beat 3 of 3 · Plotline 1 of 2');
+    expect(position()).toBe('Beat 3 of 3 · Plotline 1 of 2');
+    expect(control()).toHaveAttribute('aria-valuenow', '59');
   });
 
-  it('does not announce ordinary scrolling', async () => {
+  it('keeps its value up to date when the board is scrolled another way', async () => {
     await renderAt();
     vi.useFakeTimers();
 
-    scrollBoard(280, 160);
-    act(() => vi.advanceTimersByTime(1000));
+    scrollBoard(580, 240);
+    act(() => vi.advanceTimersByTime(300));
 
-    expect(status()).toHaveTextContent('');
+    expect(position()).toBe('Beat 3 of 3 · Plotline 2 of 2');
+    expect(control()).toHaveAttribute('aria-valuenow', '100');
   });
 
   it('counts and steps through visible beats and plotlines only', async () => {
@@ -561,6 +565,6 @@ describe('PlotMinimap — keyboard and position', () => {
 
     // The end beat's column now starts at 240, where the middle one was.
     expect(scroll().left).toBe(240);
-    expect(status()).toHaveTextContent('Beat 2 of 2 · Plotline 1 of 1');
+    expect(position()).toBe('Beat 2 of 2 · Plotline 1 of 1');
   });
 });

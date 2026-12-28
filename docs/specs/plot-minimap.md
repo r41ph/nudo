@@ -103,7 +103,7 @@ All navigation sets `scrollLeft` and `scrollTop` on the board's scroll container
 ## 8. Keyboard and screen readers
 
 - **Focusable frame:** the frame is the minimap's only focusable element (`tabIndex={0}`). It comes after the board in the tab order.
-  - It uses `role="group"`, `aria-roledescription="minimap"` and `aria-label="Board position"`, with `aria-controls` pointing to the scroll container's id.
+  - It uses `role="slider"`, `aria-roledescription="minimap"` and `aria-label="Board position"`, with `aria-controls` pointing to the scroll container's id. A slider, so that screen readers pass it the arrow keys and announce its value.
   - No shadcn component fits a two-axis scroll control, so this is a styled `div`. The no-raw-element rule doesn't apply here.
 - **Keys** (when the frame is focused; each key also stops the page from scrolling):
 
@@ -118,7 +118,7 @@ All navigation sets `scrollLeft` and `scrollTop` on the board's scroll container
 
 - **Position text:** "Beats 2–4 of 15 · Plotlines 1–3 of 4".
   - It counts only visible beats and plotlines, and includes any that are at least partly on screen.
-  - It is announced through a visually hidden `role="status"` region after keyboard moves, debounced by 300ms. It isn't announced on ordinary scrolling.
+  - It is the slider's `aria-valuetext`, updated 300ms after the board stops scrolling, so it is only announced while the frame is focused. `aria-valuenow` is how far the board is scrolled, both axes together, from 0 to 100.
 
 ## 9. Constants
 
@@ -158,7 +158,7 @@ apps/web/src/features/plot/
 ├── hooks/use-plot-minimap.ts              ← measuring, scroll sync, pointer/wheel/keys
 └── components/board/
     ├── plot-board.tsx                     ← wrapper + refs + renders <PlotMinimap>
-    └── plot-minimap.tsx (+ .test.tsx)     ← box, marks, frame, status
+    └── plot-minimap.tsx (+ .test.tsx)     ← box, marks, frame
 packages/ui/stories/plot-minimap.stories.tsx
 e2e/tests/plot.spec.ts                     ← extended (§14)
 ```
@@ -238,7 +238,7 @@ Following `.claude/rules/testing.md`:
   - Not rendered without overflow; rendered with overflow on either axis.
   - One mark per visible card, and hidden plotlines and beats produce no marks.
   - Each key in §8 sets the expected `scrollLeft`/`scrollTop`.
-  - The `role="status"` text after a key move.
+  - The slider's value after a key move.
   - `pointer-events-none` while a drag is in progress.
 - **Storybook** (`plot-minimap.stories.tsx`), light and dark for each:
   - wide board;

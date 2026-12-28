@@ -174,6 +174,8 @@ export function DocumentInspector({ details }: DocumentInspectorProps) {
     [close]
   );
 
+  // role="presentation" on the panels: they aren't controls, they only catch
+  // Escape bubbling up from the fields inside.
   const closeButton = (
     <Button
       variant="ghost"
@@ -190,6 +192,7 @@ export function DocumentInspector({ details }: DocumentInspectorProps) {
     return (
       <div
         ref={panelRef}
+        role="presentation"
         onKeyDown={handleKeyDown}
         className="flex h-full flex-col"
       >
@@ -205,7 +208,12 @@ export function DocumentInspector({ details }: DocumentInspectorProps) {
   }
 
   return (
-    <div ref={panelRef} onKeyDown={handleKeyDown} className="flex h-full">
+    <div
+      ref={panelRef}
+      role="presentation"
+      onKeyDown={handleKeyDown}
+      className="flex h-full"
+    >
       <InspectorTabs details={details} closeButton={closeButton} />
     </div>
   );

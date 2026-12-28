@@ -377,18 +377,56 @@ export function positionText(
   );
 }
 
+// The slider's value. Only updated once the board stops scrolling: a screen
+// reader announces every change while the slider is focused.
+export function usePlotMinimapValue(
+  containerRef: RefObject<HTMLElement | null>,
+  snapshot: MinimapSnapshot | null
+) {
+  const { t } = useTranslation();
+  const [value, setValue] = useState({ percent: 0, text: '' });
+
+  const update = useCallback(() => {
+    const container = containerRef.current;
+    if (!container || !snapshot) return;
+    const { scrollLeft, scrollTop } = container;
+    const { maxScrollLeft, maxScrollTop } = snapshot.layout;
+    setValue({
+      // Both axes in one number, so that a move on either changes it.
+      percent: Math.round(
+        (100 * (scrollLeft + scrollTop)) / (maxScrollLeft + maxScrollTop)
+      ),
+      text: positionText(t, snapshot, scrollLeft, scrollTop),
+    });
+  }, [containerRef, snapshot, t]);
+
+  useLayoutEffect(update, [update]);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    let timer: ReturnType<typeof setTimeout>;
+    const onScroll = () => {
+      clearTimeout(timer);
+      timer = setTimeout(update, PLOT_MINIMAP_ANNOUNCE_DELAY);
+    };
+    container.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      container.removeEventListener('scroll', onScroll);
+      clearTimeout(timer);
+    };
+  }, [containerRef, update]);
+
+  return value;
+}
+
 const isMac = () => /Mac|iPhone|iPad/.test(navigator.platform);
 
 export function usePlotMinimapKeys(
   containerRef: RefObject<HTMLElement | null>,
   snapshot: MinimapSnapshot | null
 ) {
-  const { t } = useTranslation();
-  const [announcement, setAnnouncement] = useState('');
-  const timerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
-  useEffect(() => () => clearTimeout(timerRef.current), []);
-
-  const onKeyDown = (event: ReactKeyboardEvent<HTMLElement>) => {
+  return (event: ReactKeyboardEvent<HTMLElement>) => {
     const container = containerRef.current;
     if (!container || !snapshot) return;
     const target = keyTarget(
@@ -408,15 +446,5 @@ export function usePlotMinimapKeys(
     if (!target) return;
     event.preventDefault();
     container.scrollTo({ ...target, behavior: jumpBehavior() });
-    // Taken from the target: a smooth scroll may still be moving when the
-    // announcement is made.
-    const text = positionText(t, snapshot, target.left, target.top);
-    clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(
-      () => setAnnouncement(text),
-      PLOT_MINIMAP_ANNOUNCE_DELAY
-    );
   };
-
-  return { onKeyDown, announcement };
 }

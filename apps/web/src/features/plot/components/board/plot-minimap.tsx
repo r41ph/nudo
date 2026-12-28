@@ -15,6 +15,7 @@ import {
   usePlotMinimapFrame,
   usePlotMinimapKeys,
   usePlotMinimapPointer,
+  usePlotMinimapValue,
   usePlotMinimapWheel,
 } from '@web/features/plot/hooks/use-plot-minimap';
 import { markRect, minimapScale } from '@web/features/plot/lib/plot-minimap';
@@ -57,7 +58,8 @@ export function PlotMinimap({
   usePlotMinimapFrame(containerRef, frameRef, layout, scale);
   const pointer = usePlotMinimapPointer(containerRef, frameRef, layout, scale);
   usePlotMinimapWheel(containerRef, boxRef, layout !== null);
-  const keys = usePlotMinimapKeys(containerRef, snapshot);
+  const onKeyDown = usePlotMinimapKeys(containerRef, snapshot);
+  const value = usePlotMinimapValue(containerRef, snapshot);
   if (!snapshot || !layout) return null;
 
   const plotlineColors = new Map(plot.plotlines.map((p) => [p.id, p.color]));
@@ -117,21 +119,24 @@ export function PlotMinimap({
         </div>
         {/* Not inside the aria-hidden miniature: the frame is the accessible
             control. */}
-        {/* A styled div: no UI component is a two-axis scroll control. */}
+        {/* A styled div: no UI component is a two-axis scroll control. A
+            slider, so that screen readers pass it the arrow keys and announce
+            each new value; the text gives both axes. */}
         <div
           ref={frameRef}
           data-testid="plot-minimap-frame"
           tabIndex={0}
-          role="group"
+          role="slider"
           aria-roledescription={t('plot.minimap.role')}
           aria-label={t('plot.minimap.label')}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={value.percent}
+          aria-valuetext={value.text}
           aria-controls={scrollContainerId}
-          onKeyDown={keys.onKeyDown}
+          onKeyDown={onKeyDown}
           className="absolute top-0 left-0 cursor-grab rounded-[3px] bg-foreground/8 outline-foreground/60 hover:outline-[1.5px] focus-visible:outline-[1.5px] data-dragging:cursor-grabbing data-dragging:outline-[1.5px] dark:bg-foreground/10"
         />
-      </div>
-      <div role="status" className="sr-only">
-        {keys.announcement}
       </div>
     </div>
   );

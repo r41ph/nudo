@@ -4,7 +4,9 @@
 > Task 2: PR #83 — https://github.com/r41ph/nudo/pull/83;
 > Task 3: PR #84 — https://github.com/r41ph/nudo/pull/84;
 > Task 4: PR #86 — https://github.com/r41ph/nudo/pull/86;
-> Task 5, outline: PR #87 — https://github.com/r41ph/nudo/pull/87)
+> Task 5, outline: PR #87 — https://github.com/r41ph/nudo/pull/87,
+> with a fix in PR #88 — https://github.com/r41ph/nudo/pull/88;
+> Task 5, remaining gaps: PR #89 — https://github.com/r41ph/nudo/pull/89)
 > Depends on: `docs/specs/quality-constraints-accessibility.md` (merged first)
 
 ## Objective

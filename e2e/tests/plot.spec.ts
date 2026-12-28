@@ -179,7 +179,7 @@ test('the minimap moves the board, and follows it', async ({
   request,
 }) => {
   const board = await startPlotOfSize(page, request, 10, 8);
-  const frame = page.getByRole('group', { name: 'Board position' });
+  const frame = page.getByRole('slider', { name: 'Board position' });
   const miniature = page.getByTestId('plot-minimap-miniature');
   await expect(frame).toBeVisible();
   const { maxLeft, maxTop } = await boardScroll(board);
@@ -222,6 +222,10 @@ test('the minimap moves the board, and follows it', async ({
       return column.x - (labels.x + labels.width);
     })
     .toBeCloseTo(0, 0);
+  await expect(frame).toHaveAttribute(
+    'aria-valuetext',
+    /^Beats 2–\d+ of 10 · Plotlines 1–/
+  );
   await page.keyboard.press('ArrowDown');
   await expect
     .poll(async () => {
@@ -273,7 +277,7 @@ test('the minimap goes away when hidden beats make the board fit', async ({
     .toBe(maxLeft);
 
   // The scroll went back to the start while the board fitted.
-  const frame = page.getByRole('group', { name: 'Board position' });
+  const frame = page.getByRole('slider', { name: 'Board position' });
   const miniature = await box(page.getByTestId('plot-minimap-miniature'));
   expect((await boardScroll(board)).left).toBe(0);
   await expect

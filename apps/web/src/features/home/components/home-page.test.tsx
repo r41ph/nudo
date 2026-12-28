@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import { graphql, HttpResponse } from 'msw';
 import userEvent from '@testing-library/user-event';
 import { Link, Routes, Route, useNavigate } from 'react-router-dom';
@@ -26,6 +26,12 @@ function renderHome() {
 }
 
 describe('HomePage', () => {
+  it('shows it is loading in the main landmark', () => {
+    renderHome();
+
+    expect(screen.getByRole('main')).toHaveTextContent('Loading...');
+  });
+
   it('redirects to the first document when documents exist', async () => {
     renderHome();
 
@@ -45,7 +51,9 @@ describe('HomePage', () => {
 
     expect(await screen.findByText(/no documents yet/i)).toBeInTheDocument();
     expect(
-      screen.getByRole('button', { name: /create your first document/i })
+      within(screen.getByRole('main')).getByRole('button', {
+        name: /create your first document/i,
+      })
     ).toBeInTheDocument();
   });
 
@@ -85,6 +93,7 @@ describe('HomePage', () => {
     renderHome();
 
     const alert = await screen.findByRole('alert');
+    expect(screen.getByRole('main')).toContainElement(alert);
     expect(alert).toHaveTextContent(/couldn't load your documents/i);
     expect(alert).not.toHaveTextContent(/boom/);
     expect(screen.getByRole('button', { name: /retry/i })).toBeInTheDocument();
