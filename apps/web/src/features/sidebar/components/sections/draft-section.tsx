@@ -46,7 +46,9 @@ export function DraftSection() {
   const projectId = useProjectId();
   const navigate = useNavigate();
   const treeRef = useRef<OutlineTreeHandle>(null);
-  const { moveNode } = useSidebarDnd();
+  const { moveNode } = useSidebarDnd({
+    onMoveFailed: () => treeRef.current?.revertMoves(),
+  });
   const openInspector = useSetAtom(openInspectorAtom);
 
   const { data } = useQuery(outlineQueryOptions(projectId));

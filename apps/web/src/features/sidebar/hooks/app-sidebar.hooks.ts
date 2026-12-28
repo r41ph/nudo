@@ -8,7 +8,9 @@ import type { Positions } from '@web/features/outline/components/outline-tree.ty
 
 // headless-tree already shows the new order optimistically; this only persists
 // it and refetches.
-export function useSidebarDnd() {
+export function useSidebarDnd({
+  onMoveFailed,
+}: { onMoveFailed?: () => void } = {}) {
   const { t } = useTranslation();
   const { mutate: moveNode } = useMutation({
     mutationFn: (variables: {
@@ -16,9 +18,12 @@ export function useSidebarDnd() {
       targetParentId: string | null;
       nodePositions: Positions[];
     }) => graphqlClient.request(MOVE_AND_REORDER_NODE, variables),
-    // The refetch in onSettled snaps a rejected move back into place.
-    onError: () =>
-      toast.error(t('outline.moveError'), { id: 'outline-move-error' }),
+    // The refetch can't undo a rejected move: an unchanged outline keeps its
+    // reference, so nothing re-renders.
+    onError: () => {
+      onMoveFailed?.();
+      toast.error(t('outline.moveError'), { id: 'outline-move-error' });
+    },
     onSettled: () => queryClient.invalidateQueries({ queryKey: ['outline'] }),
   });
 
