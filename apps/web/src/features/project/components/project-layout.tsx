@@ -5,6 +5,7 @@ import { useAtomValue } from 'jotai';
 import { isAuthenticatedAtom } from '@web/features/auth/state/auth.store';
 import { useActiveProject } from '@web/shared/hooks/use-projects';
 import { writeLastProject } from '@web/shared/lib/last-project';
+import { APP_HOME } from '@web/shared/lib/routes';
 
 export function ProjectLayout({ children }: { children: ReactNode }) {
   const isAuthenticated = useAtomValue(isAuthenticatedAtom);
@@ -28,7 +29,7 @@ function ProjectGate({ children }: { children: ReactNode }) {
     return (
       <div className="flex h-64 flex-col items-center justify-center gap-4">
         <p className="text-muted-foreground">{t('project.notFound')}</p>
-        <Link to="/" className="text-sm underline underline-offset-4">
+        <Link to={APP_HOME} className="text-sm underline underline-offset-4">
           {t('project.goToProjects')}
         </Link>
       </div>

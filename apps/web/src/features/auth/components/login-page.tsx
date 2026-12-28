@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useMatch, useNavigate } from 'react-router-dom';
 import { useAtomValue } from 'jotai';
 import { useTranslation } from 'react-i18next';
 import { AuthError } from '@web/features/auth/api/auth.api';
 import { isAuthenticatedAtom } from '@web/features/auth/state/auth.store';
 import { useAuth } from '@web/features/auth/hooks/use-auth';
+import { APP_HOME } from '@web/shared/lib/routes';
 import { Button } from '@ui/components/ui/button';
 import { Input } from '@ui/components/ui/input';
 import { Label } from '@ui/components/ui/label';
@@ -21,13 +22,14 @@ export function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [displayName, setDisplayName] = useState('');
-  const [isRegister, setIsRegister] = useState(false);
+  const isRegister = useMatch('/register') !== null;
+  const navigate = useNavigate();
   const { login, register } = useAuth();
 
   const mutation = isRegister ? register : login;
   const { isPending, error } = mutation;
 
-  if (isAuthenticated) return <Navigate to="/" replace />;
+  if (isAuthenticated) return <Navigate to={APP_HOME} replace />;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -111,7 +113,7 @@ export function LoginPage() {
             {isRegister ? t('auth.hasAccount') : t('auth.noAccount')}{' '}
             <button
               type="button"
-              onClick={() => setIsRegister(!isRegister)}
+              onClick={() => navigate(isRegister ? '/login' : '/register')}
               className="text-primary hover:underline"
             >
               {isRegister ? t('auth.signIn') : t('auth.register')}

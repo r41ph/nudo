@@ -9,7 +9,7 @@ import {
 } from '@web/features/project/api/project.api';
 import { PROJECTS_QUERY_KEY } from '@web/shared/api/project.api';
 import { graphqlClient } from '@web/shared/lib/graphql-client';
-import { projectPath } from '@web/shared/lib/routes';
+import { APP_HOME, projectPath } from '@web/shared/lib/routes';
 import type { Project } from '@web/shared/types/project.types';
 
 type ProjectsData = { allProjects: { nodes: Project[] } };
@@ -84,7 +84,7 @@ export function useProjectMutations() {
         queryClient.getQueryData<ProjectsData>(PROJECTS_QUERY_KEY)?.allProjects
           .nodes ?? [];
       const next = neighbourOf(projects, id);
-      navigate(next ? projectPath(next.id) : '/');
+      navigate(next ? projectPath(next.id) : APP_HOME);
     },
     onError: () =>
       toast.error(t('project.deleteError'), {

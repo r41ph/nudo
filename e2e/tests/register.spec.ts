@@ -10,12 +10,9 @@ test('register lands the new user on their welcome document', async ({
 }) => {
   const { email, password } = uniqueUser();
 
-  await page.goto('/login');
-  // The login page starts in sign-in mode; toggle to registration.
-  await page.getByRole('button', { name: 'Register' }).click();
+  await page.goto('/register');
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password').fill(password);
-  // In registration mode the submit button now reads "Register".
   await page.getByRole('button', { name: 'Register' }).click();
 
   // The API seeds a welcome document on registration; HomePage redirects to it.

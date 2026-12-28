@@ -1,3 +1,6 @@
+// Not `/`: in production that is the marketing site, served outside this app.
+export const APP_HOME = '/app';
+
 export function projectPath(projectId: string): string {
   return `/project/${projectId}`;
 }
