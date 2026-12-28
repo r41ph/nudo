@@ -226,7 +226,7 @@ Rules for every strings task (4–7):
 - [x] By hand, every screen, dialog and menu in Spanish, at 1280 px and at mobile width: nothing cut off, no English left. Drag announcements checked with a screen reader or the live region's text.
 - [x] `.claude/rules/frontend.md` lists the steps to add a language.
 - [x] `/security-review` run, with findings fixed or recorded in the PR.
-- [ ] The spec's success criteria are ticked and its status line links the PR.
+- [x] The spec's success criteria are ticked and its status line links the PR.
 
 **Verification:**
 - [x] `pnpm test:e2e`, `pnpm test:lighthouse`, `pnpm lint`

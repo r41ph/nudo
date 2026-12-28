@@ -1,7 +1,7 @@
 # Spec: Internationalisation
 
-> Status: In progress — moving the strings (PR #85 — https://github.com/r41ph/nudo/pull/85); Spanish follows in a second PR
-> Branch: `feat/i18n`
+> Status: In review — Spanish (PR #91 — https://github.com/r41ph/nudo/pull/91); moving the strings is merged (PR #85 — https://github.com/r41ph/nudo/pull/85)
+> Branch: `feat/i18n-spanish`
 > Source: Deck board 6, stack 23, card 128
 
 ## Objective
@@ -31,22 +31,22 @@ never translates what the writer wrote.
 
 ### Success criteria
 
-- [ ] Every string nudo shows or exposes to assistive technology comes from
+- [x] Every string nudo shows or exposes to assistive technology comes from
       the language files, except those listed under "Out of scope".
-- [ ] A browser set to `es`, `es-ES` or `es-MX` gets Spanish. One set to a
+- [x] A browser set to `es`, `es-ES` or `es-MX` gets Spanish. One set to a
       language nudo doesn't support gets the next supported language in its
       list, then English.
-- [ ] A saved choice wins over the browser, and is there after signing in on
+- [x] A saved choice wins over the browser, and is there after signing in on
       another device. **Browser default** clears it.
-- [ ] Switching language while a document has unsaved text loses nothing.
-- [ ] Reloading with a saved choice never shows the other language first.
-- [ ] `<html lang>` always matches the interface language.
-- [ ] Dates, times and numbers follow the interface language.
-- [ ] New accounts, projects and plots get starter content in the interface
+- [x] Switching language while a document has unsaved text loses nothing.
+- [x] Reloading with a saved choice never shows the other language first.
+- [x] `<html lang>` always matches the interface language.
+- [x] Dates, times and numbers follow the interface language.
+- [x] New accounts, projects and plots get starter content in the interface
       language. Changing language later doesn't change content that exists.
-- [ ] A failed save of the choice tells the user and restores the previous
+- [x] A failed save of the choice tells the user and restores the previous
       language.
-- [ ] CI fails if the language files don't match, or if a hard-coded string is
+- [x] CI fails if the language files don't match, or if a hard-coded string is
       added to JSX in `apps/web`.
 
 ## Repository facts this spec builds on
