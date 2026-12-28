@@ -1,0 +1,90 @@
+---
+import { getStrings, type Locale } from '@site/i18n';
+import { findClip } from '@site/lib/media';
+
+interface Props {
+  name: string;
+  alt: string;
+  locale: Locale;
+  class?: string | undefined;
+}
+
+const { name, alt, locale, class: className } = Astro.props;
+const { src, poster } = findClip(name);
+const t = getStrings(locale);
+---
+
+{/* Without JavaScript the browser's own controls stay, and the button hidden. */}
+<div class="relative" data-clip>
+  <video
+    src={src}
+    poster={poster.src}
+    width={poster.width}
+    height={poster.height}
+    aria-label={alt}
+    muted
+    loop
+    playsinline
+    preload="none"
+    controls
+    class:list={['block h-auto w-full', className]}></video>
+  <button
+    type="button"
+    hidden
+    aria-label={`${t.play}: ${alt}`}
+    data-play-label={`${t.play}: ${alt}`}
+    data-pause-label={`${t.pause}: ${alt}`}
+    class="group absolute right-3 bottom-3 grid size-10 cursor-pointer place-items-center rounded-full border bg-card text-foreground shadow-sm hover:bg-secondary [&[hidden]]:hidden"
+  >
+    <svg
+      aria-hidden="true"
+      class="size-4 fill-current"
+      viewBox="0 0 16 16"
+    >
+      <path class="group-data-[playing]:hidden" d="M4 2.5v11l9.5-5.5z"></path>
+      <path
+        class="hidden group-data-[playing]:block"
+        d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"></path>
+    </svg>
+  </button>
+</div>
+
+<script>
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  for (const clip of document.querySelectorAll('[data-clip]')) {
+    const video = clip.querySelector('video')!;
+    const button = clip.querySelector('button')!;
+    let wantsToPlay = !reducedMotion;
+
+    // The browser may refuse to play, or be told to pause first. Either way the
+    // button follows the video's own events, so it stays right.
+    const play = () => video.play().catch(() => {});
+
+    const showState = () => {
+      button.toggleAttribute('data-playing', !video.paused);
+      button.ariaLabel = video.paused
+        ? button.dataset['playLabel']!
+        : button.dataset['pauseLabel']!;
+    };
+    video.addEventListener('play', showState);
+    video.addEventListener('pause', showState);
+
+    button.addEventListener('click', () => {
+      wantsToPlay = video.paused;
+      if (wantsToPlay) play();
+      else video.pause();
+    });
+
+    new IntersectionObserver(
+      ([entry]) => {
+        if (!entry!.isIntersecting) video.pause();
+        else if (wantsToPlay) play();
+      },
+      { threshold: 0.5 }
+    ).observe(clip);
+
+    video.controls = false;
+    button.hidden = false;
+  }
+</script>
