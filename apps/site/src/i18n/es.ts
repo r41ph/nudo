@@ -24,6 +24,7 @@ export const es: Strings = {
   scrollableBoard:
     'Tablero del argumento; se desplaza a los lados en pantallas pequeñas',
   logIn: 'Entrar',
+  openNudo: 'Abrir Nudo',
   language: 'Idioma',
   notFound: {
     title: 'Página no encontrada',

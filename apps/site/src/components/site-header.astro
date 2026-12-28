@@ -10,6 +10,8 @@ interface Props {
 
 const { locale, path } = Astro.props;
 const t = getStrings(locale);
+const buttonClass =
+  'ml-1.5 rounded-md border border-status-empty px-[clamp(14px,1.6vw,20px)] py-[11px] whitespace-nowrap';
 ---
 
 <header
@@ -27,10 +29,9 @@ const t = getStrings(locale);
       class="px-[clamp(8px,1vw,14px)] py-[11px]">{t.docs}</a
     >
     <LanguageMenu locale={locale} path={path} />
-    <a
-      href="/login"
-      class="ml-1.5 rounded-md border border-status-empty px-[clamp(14px,1.6vw,20px)] py-[11px] whitespace-nowrap"
-      >{t.logIn}</a
+    <a href="/login" class:list={[buttonClass, 'signed-in:hidden']}>{t.logIn}</a>
+    <a href="/app" class:list={[buttonClass, 'hidden signed-in:block']}
+      >{t.openNudo}</a
     >
   </nav>
 </header>

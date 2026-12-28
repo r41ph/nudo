@@ -1,5 +1,7 @@
 @import '@ui/tailwind.css';
 
+@custom-variant signed-in (:root[data-signed-in] &);
+
 @theme inline {
   --font-sans: var(--face-inter);
   --font-heading: var(--face-geist);

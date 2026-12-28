@@ -21,6 +21,7 @@ export const en = {
   pause: 'Pause',
   scrollableBoard: 'Plot board, scrolls sideways on small screens',
   logIn: 'Log in',
+  openNudo: 'Open Nudo',
   language: 'Language',
   notFound: {
     title: 'Page not found',

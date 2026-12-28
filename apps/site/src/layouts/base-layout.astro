@@ -26,6 +26,17 @@ const t = getStrings(locale);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {/* Runs before the header paints, so its button never changes in view. It only
+        asks whether the app's token exists: an expired one still ends at /login. */}
+    <script is:inline>
+      try {
+        if ('nudo_token' in localStorage) {
+          document.documentElement.dataset.signedIn = '';
+        }
+      } catch {
+        // Blocked storage counts as signed out.
+      }
+    </script>
     <Font cssVariable="--face-geist" preload />
     <Font cssVariable="--face-inter" preload />
     <Font cssVariable="--face-newsreader" />
