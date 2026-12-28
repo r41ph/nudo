@@ -1,6 +1,6 @@
 # Spec: Marketing site and docs
 
-> Status: Approved, in progress
+> Status: Implemented, awaiting review and PR
 > Branch: `feat/marketing-site`
 > Depends on: `docs/specs/plot-beat-names.md` (must be live before this site is, see §13)
 > Design handoff: `docs/design-handoffs/marketing-site/README.md`
@@ -190,13 +190,13 @@ Budgets for the home page, on the production build:
 Per `.claude/rules/testing.md`:
 
 - **Web:** update the tests that expect `/` (`use-auth.test.ts`, `use-project-mutations.test.ts`, `app.test.tsx`). Add: `/register` opens the register form; `/login` opens the sign-in form; `/app` behaves as `/` did; `/` redirects to `/app`.
-- **E2E (`e2e/tests/marketing.spec.ts`), against the built site:**
+- **E2E (`e2e/site/`, run by `pnpm test:site`), against both builds behind the production `nginx.conf`.** It has its own Playwright config, so the app's suite doesn't build the site:
   - home → Start writing → register form; home → Log in → sign-in form;
   - a visitor with a session who opens `/` stays there, and **Open Nudo** takes them to their manuscript;
   - the language menu on a guide opens the same guide in Spanish, and back;
   - every internal link on every page resolves (crawl them, no hand-written list);
   - a clip can be paused, and doesn't start with reduced motion.
-- **Accessibility:** every page scanned with axe in `e2e/tests/a11y.spec.ts`, at 1440px and 390px. Add `/` and `/docs/plot-board` to `lighthouserc.cjs`.
+- **Accessibility:** every page scanned with axe in `e2e/site/a11y.spec.ts`, at 1440px and 390px. Add `/` and `/docs/plot-board` to `lighthouserc.cjs`.
 - **Container:** build the image and check with `curl -I`: `/`, `/docs/plot-board`, `/es`, `/es/docs/plot-board`, `/login`, `/register`, `/app`, `/project/x/plot` return `200`; `/nope` and `/assets/nope.js` return `404`; `/_astro/*` and `/assets/*` are immutable; HTML is `no-cache`.
 - **By eye:** compare with `screenshots/` at 1440px and 390px; check 320px and 200% zoom.
 

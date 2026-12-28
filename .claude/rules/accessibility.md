@@ -2,6 +2,7 @@
 description: Accessibility constraints — WCAG 2.2 AA, always/ask/never boundaries, gates, exceptions
 paths:
   - 'apps/web/src/**'
+  - 'apps/site/src/**'
   - 'packages/ui/src/**'
   - 'packages/ui/stories/**'
 ---
@@ -59,11 +60,13 @@ Run the gates locally instead of leaving them to CI:
 pnpm lint
 pnpm test:storybook <partial-filename>       # the stories you changed
 pnpm test:e2e a11y                           # a page, route or dialog changed
-pnpm --filter @nudo/web build && pnpm test:lighthouse   # /login or /register changed
+pnpm test:site a11y                          # the marketing site changed
+pnpm --filter @nudo/web --filter @nudo/site build && pnpm test:lighthouse   # a public page changed
 ```
 
-A new page, route or modal dialog also gets its own test in
-`e2e/tests/a11y.spec.ts`.
+A new page, route or modal dialog in the app also gets its own test in
+`e2e/tests/a11y.spec.ts`. The marketing site's pages are scanned from its
+sitemap, so a new one is covered already.
 
 Then check by hand: tab through the changed UI with the keyboard only, view it
 at 200% zoom and at 320 px wide, and spot-check names and roles in the

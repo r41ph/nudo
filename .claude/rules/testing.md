@@ -27,6 +27,7 @@ Every change brings the test layer(s) for its type. This is not optional.
 | New web feature (component + hook + state) | Web integration (`renderWithProviders` + MSW); unit for pure helpers          |
 | New/changed UI component                   | Storybook story (`*.stories.tsx`) covering its meaningful states, passing axe |
 | New/changed page, route or dialog          | An entry in `e2e/tests/a11y.spec.ts` that scans it                            |
+| Marketing site (`apps/site`)               | Playwright in `e2e/site/` (`pnpm test:site`); no Storybook for `.astro` files |
 | New cross-cutting user journey             | Add/extend one e2e happy path                                                 |
 | Bug fix                                    | Failing regression test at the lowest reproducing layer, **then** fix         |
 
