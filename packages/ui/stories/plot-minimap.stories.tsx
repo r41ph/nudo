@@ -104,7 +104,7 @@ export const FrameScrolledToMiddleDark: Story = {
 export const FrameFocused: Story = {
   args: { plot: makePlot(8, 15) },
   play: async ({ canvas }) => {
-    (await canvas.findByRole('group', { name: 'Board position' })).focus();
+    (await canvas.findByRole('slider', { name: 'Board position' })).focus();
   },
 };
 export const FrameFocusedDark: Story = {

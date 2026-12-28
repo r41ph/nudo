@@ -71,7 +71,7 @@ describe('DocumentPage', () => {
     store.set(userAtom, MOCK_USER);
 
     renderWithProviders(<DocumentPage />, { store });
-    expect(screen.getByText('Loading document...')).toBeInTheDocument();
+    expect(screen.getByRole('main')).toHaveTextContent('Loading document...');
   });
 
   it('renders the editor when document is loaded', async () => {
@@ -124,7 +124,7 @@ describe('DocumentPage', () => {
     renderWithProviders(<DocumentPage />, { store });
 
     await waitFor(() => {
-      expect(screen.getByText('Document not found')).toBeInTheDocument();
+      expect(screen.getByRole('main')).toHaveTextContent('Document not found');
     });
   });
 
@@ -143,6 +143,9 @@ describe('DocumentPage', () => {
     expect(
       await screen.findByText('Failed to load document')
     ).toBeInTheDocument();
+    expect(screen.getByRole('main')).toHaveTextContent(
+      'Failed to load document'
+    );
     expect(screen.queryByText(/boom/)).not.toBeInTheDocument();
   });
 

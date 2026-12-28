@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { screen } from '@testing-library/react';
+import { act, screen } from '@testing-library/react';
 import { SaveBar } from '@web/shared/components/save-bar';
 import { renderWithProviders, createStore } from '@web/test/test-utils';
 import {
@@ -39,6 +39,20 @@ describe('SaveBar', () => {
     store.set(saveStatusAtom, 'error');
     renderWithProviders(<SaveBar />, { store });
     expect(screen.getByText('Save failed')).toBeInTheDocument();
+  });
+
+  it('announces the state through a live region that is there from the start', () => {
+    const store = createStore();
+    store.set(lastSavedAtom, new Date('2026-01-01T12:30:00'));
+    renderWithProviders(<SaveBar />, { store });
+    const region = screen.getByRole('status');
+    expect(region).toBeEmptyDOMElement();
+
+    act(() => store.set(saveStatusAtom, 'error'));
+
+    expect(screen.getByRole('status')).toBe(region);
+    expect(region).toHaveTextContent(/^Save failed$/);
+    expect(screen.queryByLabelText('cloud')).not.toBeInTheDocument();
   });
 
   it('shows last saved time when available', () => {

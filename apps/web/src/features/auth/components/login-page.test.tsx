@@ -70,7 +70,7 @@ describe('LoginPage', () => {
 
     await submit('Sign In');
 
-    expect(await screen.findByText(message)).toBeInTheDocument();
+    expect(await screen.findByRole('alert')).toHaveTextContent(message);
   });
 
   it('says so when the email is already registered', async () => {

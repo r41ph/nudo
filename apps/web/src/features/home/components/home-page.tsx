@@ -68,24 +68,26 @@ export function HomePage() {
 
   if (isLoading) {
     return (
-      <div className="flex h-64 items-center justify-center text-gray-500">
+      <main className="flex h-64 items-center justify-center text-gray-500">
         {t('common.loading')}
-      </div>
+      </main>
     );
   }
 
   // Falling through to the empty state would wrongly say "no documents".
   if (isError) {
     return (
-      <div
-        role="alert"
-        className="flex flex-col h-64 items-center justify-center gap-4"
-      >
-        <p className="text-destructive">{t('home.loadError')}</p>
-        <Button variant="outline" onClick={() => refetch()}>
-          {t('common.retry')}
-        </Button>
-      </div>
+      <main>
+        <div
+          role="alert"
+          className="flex flex-col h-64 items-center justify-center gap-4"
+        >
+          <p className="text-destructive">{t('home.loadError')}</p>
+          <Button variant="outline" onClick={() => refetch()}>
+            {t('common.retry')}
+          </Button>
+        </div>
+      </main>
     );
   }
 
@@ -95,7 +97,7 @@ export function HomePage() {
   }
 
   return (
-    <div className="flex flex-col h-64 items-center justify-center gap-4 w-full">
+    <main className="flex flex-col h-64 items-center justify-center gap-4 w-full">
       <p className="text-gray-500">{t('home.empty')}</p>
       <Button onClick={handleCreateDocument} disabled={creating}>
         <PlusIcon className="h-4 w-4 mr-2" />
@@ -106,6 +108,6 @@ export function HomePage() {
           {t('document.createError')}
         </p>
       )}
-    </div>
+    </main>
   );
 }

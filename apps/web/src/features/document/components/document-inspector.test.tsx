@@ -22,6 +22,9 @@ const DOC: DocumentDetails = {
   updatedAt: '2025-09-15T14:03:00Z',
 };
 
+// Not defined inline: a new function each render would focus it again.
+const focusOnMount = (button: HTMLButtonElement | null) => button?.focus();
+
 function Harness({
   details,
   showTrigger = true,
@@ -29,12 +32,12 @@ function Harness({
   details: DocumentDetails;
   showTrigger?: boolean;
 }) {
-  // autoFocus: focus is on the row menu before the panel mounts, as it is
-  // after the menu closes in the app.
+  // Focus is on the row menu before the panel's effects run, as it is after
+  // the menu closes in the app.
   return (
     <>
       {showTrigger && (
-        <button type="button" autoFocus>
+        <button type="button" ref={focusOnMount}>
           Actions for The Arrival
         </button>
       )}

@@ -222,6 +222,7 @@ export function stubBoardLayout(initial: Viewport) {
       scrollToCalls(options);
       const current = scrollOf(this);
       setScroll(this, options.left ?? current.left, options.top ?? current.top);
+      this.dispatchEvent(new Event('scroll'));
     },
   });
 

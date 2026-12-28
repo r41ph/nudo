@@ -54,7 +54,10 @@ export function LoginPage() {
         </CardHeader>
         <CardContent>
           {error && (
-            <div className="mb-4 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+            <div
+              role="alert"
+              className="mb-4 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700"
+            >
               {t(`errors.${errorReason}`)}
             </div>
           )}

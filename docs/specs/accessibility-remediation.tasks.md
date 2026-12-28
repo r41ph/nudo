@@ -77,9 +77,9 @@ Two PRs: the outline (first three criteria), then the remaining gaps.
 - [x] Tests first: keyboard reorder and the menu actions persist the new order; Enter on a focused outline row opens its document.
 - [x] Outline rows can be reordered with the keyboard (headless-tree's keyboard drag-and-drop), and a row menu offers move up / move down as the single-pointer alternative. (Separators get the row menu too, replacing their rename and delete buttons.)
 - [x] A focused outline row can be opened (document, folder) or folded (separator) with the keyboard, and the `outline-tree.tsx` lint suppressions are removed.
-- [ ] The login error and the SaveBar's status are announced through a live region.
-- [ ] The document page has one `<main>` landmark while loading, on error and when the document isn't found.
-- [ ] The `document-inspector` (component and test) and `plot-minimap` lint suppressions are fixed and removed.
+- [x] The login error and the SaveBar's status are announced through a live region.
+- [x] The document page has one `<main>` landmark while loading, on error and when the document isn't found. So does the empty project page, in all its states.
+- [x] The `document-inspector` (component and test) and `plot-minimap` lint suppressions are fixed and removed. (The minimap's frame became a slider, which screen readers pass the arrow keys to.)
 
 **Verification:**
 - [ ] `pnpm test:web outline login save-bar document-page document-inspector plot-minimap`
