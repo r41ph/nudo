@@ -1,0 +1,98 @@
+# *text* marks the words shown in italics.
+meta:
+  title: 'Nudo: tu novela, sin enredos'
+  description: Nudo guarda tu manuscrito y tu argumento en un mismo lugar tranquilo, del planteamiento al desenlace.
+
+hero:
+  # The page adds the terracotta full stop.
+  heading: ['Tu novela,', sin enredos]
+  tagline: [Que se enrede la trama., 'Tú, no.']
+  text: Nudo guarda tu manuscrito y tu argumento en un mismo lugar tranquilo, del planteamiento al desenlace.
+  cta: Empieza a escribir
+  drawing: 'Una maraña de tres hilos de colores se abre en tres líneas claras: planteamiento, nudo y desenlace'
+  stages: [Planteamiento, Nudo, Desenlace]
+
+name: >-
+  Toda historia tiene un *planteamiento*, un *nudo* y un *desenlace*. El *nudo* es
+  la parte larga del medio, donde todo se enreda. Es la más difícil de escribir,
+  y por eso la aplicación se llama así.
+
+board:
+  heading: Toda la historia, en un tablero.
+  text: Los hitos son las columnas. Las tramas son las filas. Cada tarjeta es algo que ocurre, y una casilla vacía es algo que aún no has resuelto.
+  image:
+    src: plot-board.webp
+    alt: El tablero del argumento de Nudo, con tres tramas como filas y tres hitos como columnas
+  points:
+    - title: Mueve una escena
+      text: Arrastra una tarjeta a otro hito y mira cómo afecta al resto.
+      color: blue
+    - title: Sigue una sola trama
+      text: Oculta las demás y lee una sola de principio a fin.
+      color: pink
+    - title: Usa tus propios hitos
+      text: Empieza con tres. Cámbiales el nombre, añade más o trae una estructura en la que ya confíes.
+      color: orange
+
+focus:
+  heading: Y todo lo demás desaparece.
+  text: Un clic oculta el esquema y los paneles. Lo que queda es tu texto, compuesto como la página de un libro.
+  image:
+    src: clip-focus-mode.mp4
+    alt: Cómo se entra en el modo concentración del editor y se sale de él
+  facts:
+    - Guarda mientras escribes
+    - Claro y oscuro
+    - Palabras de hoy, del capítulo y del libro
+
+toolbar:
+  heading: Quédate con lo que usas. Quita el resto.
+  text: Tu barra de herramientas solo tiene lo que eliges. Si nunca cambias el tamaño de letra, no tienes por qué verlo.
+  image:
+    src: clip-toolbar.mp4
+    alt: Cómo se eligen las herramientas que aparecen en la barra
+
+details:
+  heading: Cada capítulo tiene memoria
+  text: Un estado, un resumen, un punto de vista y notas que nunca cuentan como palabras.
+  images:
+    - src: details-panel.webp
+      alt: El panel de detalles, con título, estado, resumen y punto de vista
+    - src: notes-panel.webp
+      alt: El panel de notas, con recordatorios sobre el capítulo
+
+comments:
+  heading: Discute con tu borrador
+  text: Deja un comentario en una frase, o sugiere un cambio y conserva el original hasta que decidas.
+  image:
+    src: comment.webp
+    alt: Un comentario abierto sobre una frase resaltada
+
+next:
+  heading: Lo próximo en nuestra mesa
+  characters:
+    title: Personajes
+    text: Crea a las personas de tu historia y mira a qué tramas pertenece cada una.
+    examples:
+      - name: Nell Ashby
+        text: Volvió por un funeral. Se quedó por un cuaderno de bitácora.
+        plotlines: [blue, pink, orange]
+      - name: Tomas
+        text: Capitán del puerto. Sabe más de lo que dice.
+        plotlines: [blue, pink]
+      - name: Harlan Voss
+        text: Quiere el faro. No dirá por qué.
+        plotlines: [red, blue]
+  editor:
+    title: Invita a tu editor
+    text: Da acceso a tu historia a alguien de confianza, para que deje comentarios y sugerencias justo donde corresponden.
+    writer: { name: Tú, role: Escribe, initial: 'N' }
+    editor: { name: Marta, role: Edita, initial: M }
+    comment:
+      where: En el capítulo 9
+      text: Aquí cuenta demasiado. ¿Y si Nell encuentra antes el uniforme?
+
+close:
+  heading: Empieza por el planteamiento.
+  cta: Empieza a escribir
+  login: Ya tengo cuenta

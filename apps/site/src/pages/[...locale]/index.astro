@@ -1,6 +1,12 @@
 ---
+import { getEntry } from 'astro:content';
+import ButtonLink from '@site/components/button-link.astro';
+import Hero from '@site/components/hero.astro';
+import Media from '@site/components/media.astro';
+import NextFeatures from '@site/components/next-features.astro';
 import { localeRoutes, type Locale } from '@site/i18n';
 import BaseLayout from '@site/layouts/base-layout.astro';
+import { PLOT_BORDER } from '@site/lib/plot-colors';
 
 export const getStaticPaths = localeRoutes;
 
@@ -9,10 +15,165 @@ interface Props {
 }
 
 const { locale } = Astro.props;
+
+const page = await getEntry('home', `${locale}/home`);
+if (!page) throw new Error(`Missing home.yaml for "${locale}"`);
+const { meta, hero, name, board, focus, toolbar, details, comments, next, close } =
+  page.data;
+
+const nameParts = name
+  .split('*')
+  .map((text, index) => ({ text, isSpanish: index % 2 === 1 }));
+
+const h2 = 'font-heading font-bold text-balance';
+const h2Large = `${h2} max-w-[700px] flex-[999_1_460px] text-[clamp(34px,4.6vw,64px)] leading-[1.02] tracking-[-0.045em]`;
+const h2Medium = `${h2} text-[clamp(34px,4vw,54px)] leading-[1.02] tracking-[-0.045em]`;
+const h2Small = `${h2} text-[clamp(28px,2.8vw,38px)] leading-[1.08] tracking-[-0.035em]`;
+const intro = 'flex flex-wrap items-end justify-between gap-x-16 gap-y-5';
+const introText = 'max-w-[440px] flex-[1_1_320px] text-pretty text-prose';
+const smallText = 'mt-3 mb-7 max-w-[460px] text-pretty text-muted-foreground';
 ---
 
-<BaseLayout locale={locale} path="/" title="Nudo" description="Nudo" isHome>
-  <main id="content" tabindex="-1">
-    <h1 class="font-heading">Nudo</h1>
+<BaseLayout
+  locale={locale}
+  path="/"
+  title={meta.title}
+  description={meta.description}
+  isHome
+>
+  <main id="content" tabindex="-1" class="outline-none">
+    <Hero {...hero} />
+
+    <section class="mx-auto max-w-[1280px] px-8 pt-[120px]">
+      <p
+        class="max-w-[1000px] font-serif text-[clamp(27px,3.2vw,44px)] leading-[1.3] tracking-[-0.012em] text-pretty"
+      >
+        {
+          nameParts.map(({ text, isSpanish }) =>
+            isSpanish ? <em lang="es">{text}</em> : text
+          )
+        }
+      </p>
+    </section>
+
+    <section class="mx-auto max-w-[1280px] px-8 pt-[136px]">
+      <div class={intro}>
+        <h2 class={h2Large}>{board.heading}</h2>
+        <p class={introText}>{board.text}</p>
+      </div>
+      <Media
+        name={board.image.src}
+        alt={board.image.alt}
+        locale={locale}
+        width={1216}
+        class="mt-12"
+      />
+      <ul
+        class="mt-11 grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-x-10 gap-y-9"
+      >
+        {
+          board.points.map(({ title, text, color }) => (
+            <li>
+              <h3
+                class:list={[
+                  'border-b-3 pb-3 font-serif text-[25px] leading-tight font-medium',
+                  PLOT_BORDER[color],
+                ]}
+              >
+                {title}
+              </h3>
+              <p class="mt-3.5 text-base text-pretty text-muted-foreground">
+                {text}
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="mt-36 bg-secondary">
+      <div class="mx-auto max-w-[1280px] px-8 py-28">
+        <div class={intro}>
+          <h2 class={h2Large}>{focus.heading}</h2>
+          <p class={introText}>{focus.text}</p>
+        </div>
+        <Media
+          name={focus.image.src}
+          alt={focus.image.alt}
+          locale={locale}
+          width={1216}
+          class="mt-12 border-status-empty/50"
+        />
+        <ul
+          class="mt-7 flex flex-wrap gap-x-12 gap-y-2.5 text-base font-medium text-prose"
+        >
+          {focus.facts.map((fact) => <li>{fact}</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section
+      class="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-[72px] gap-y-10 px-8 pt-[136px]"
+    >
+      <div class="flex-[1_1_320px] max-sm:basis-full">
+        <h2 class={h2Medium}>{toolbar.heading}</h2>
+        <p class="mt-5 max-w-[420px] text-pretty text-prose">{toolbar.text}</p>
+      </div>
+      <Media
+        name={toolbar.image.src}
+        alt={toolbar.image.alt}
+        locale={locale}
+        width={740}
+        class="min-w-0 flex-[2_1_560px] max-sm:basis-full"
+      />
+    </section>
+
+    <section
+      class="mx-auto grid max-w-[1280px] grid-cols-[repeat(auto-fit,minmax(min(440px,100%),1fr))] items-start gap-x-16 gap-y-[72px] px-8 pt-[136px]"
+    >
+      <div>
+        <h2 class={h2Small}>{details.heading}</h2>
+        <p class={smallText}>{details.text}</p>
+        <div class="grid grid-cols-2 gap-4">
+          {
+            details.images.map(({ src, alt }) => (
+              <Media name={src} alt={alt} locale={locale} width={280} />
+            ))
+          }
+        </div>
+      </div>
+      <div>
+        <h2 class={h2Small}>{comments.heading}</h2>
+        <p class={smallText}>{comments.text}</p>
+        <Media
+          name={comments.image.src}
+          alt={comments.image.alt}
+          locale={locale}
+          width={576}
+        />
+      </div>
+    </section>
+
+    <NextFeatures locale={locale} next={next} />
+
+    <section class="mt-36 bg-primary text-primary-foreground">
+      <div
+        class="mx-auto flex max-w-[1280px] flex-wrap items-end justify-between gap-x-16 gap-y-9 px-8 pt-[104px] pb-24"
+      >
+        <h2
+          class="max-w-[760px] flex-[999_1_480px] font-heading text-[clamp(40px,6vw,84px)] leading-[0.98] font-bold tracking-[-0.05em] text-balance max-sm:basis-full"
+        >
+          {close.heading}
+        </h2>
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-3 font-medium">
+          <ButtonLink href="/register" tone="light">{close.cta}</ButtonLink>
+          <a
+            href="/login"
+            class="py-[15px] text-primary-foreground underline hover:text-primary-foreground"
+            >{close.login}</a
+          >
+        </div>
+      </div>
+    </section>
   </main>
 </BaseLayout>

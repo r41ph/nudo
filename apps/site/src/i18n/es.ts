@@ -23,7 +23,7 @@ export const es: Strings = {
   pause: 'Pausar',
   scrollableBoard:
     'Tablero del argumento; se desplaza a los lados en pantallas pequeñas',
-  logIn: 'Iniciar sesión',
+  logIn: 'Entrar',
   language: 'Idioma',
   notFound: {
     title: 'Página no encontrada',

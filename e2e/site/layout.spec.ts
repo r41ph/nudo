@@ -52,7 +52,7 @@ test('the language menu switches the page language and back', async ({
   await expect(page).toHaveURL('/es');
   await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   await expect(
-    page.getByRole('banner').getByRole('link', { name: 'Iniciar sesión' })
+    page.getByRole('banner').getByRole('link', { name: 'Entrar' })
   ).toBeVisible();
 
   await page.getByRole('banner').getByText('ES', { exact: true }).click();
