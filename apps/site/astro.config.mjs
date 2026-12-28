@@ -12,6 +12,24 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   integrations: [
+    {
+      // In production nginx sends these to the app. Here they go to its own dev
+      // server, which has its own storage, so the header never looks signed in.
+      name: 'app-redirects',
+      hooks: {
+        'astro:server:setup': ({ server }) => {
+          server.middlewares.use((request, response, next) => {
+            if (!/^\/(app|login|register|project)\b/.test(request.url ?? '')) {
+              return next();
+            }
+            response.writeHead(302, {
+              Location: `http://localhost:5173${request.url}`,
+            });
+            response.end();
+          });
+        },
+      },
+    },
     sitemap({
       i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } },
     }),

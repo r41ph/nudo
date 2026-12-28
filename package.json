@@ -6,6 +6,7 @@
   "scripts": {
     "dev:web": "pnpm --filter @nudo/web dev",
     "dev:api": "pnpm --filter @nudo/api dev",
+    "dev:site": "pnpm --filter @nudo/site dev",
     "dev": "pnpm docker:up && pnpm --parallel --filter './apps/*' dev",
     "storybook": "pnpm --filter @nudo/ui storybook",
     "lint": "eslint .",
@@ -20,6 +21,7 @@
     "test:coverage": "pnpm --filter @nudo/web test:coverage && pnpm --filter @nudo/api test:coverage",
     "test:storybook": "pnpm --filter @nudo/ui test",
     "test:e2e": "pnpm --filter @nudo/e2e test:e2e",
+    "test:site": "pnpm --filter @nudo/e2e test:site",
     "test:lighthouse": "lhci autorun",
     "test:db:setup": "pnpm --filter @nudo/api test:db:setup",
     "format": "prettier --write .",
