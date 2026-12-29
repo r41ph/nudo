@@ -1,6 +1,6 @@
 # Spec: Marketing site and docs
 
-> Status: Implemented, awaiting review and PR
+> Status: In review (PR #93 — https://github.com/r41ph/nudo/pull/93)
 > Branch: `feat/marketing-site`
 > Depends on: `docs/specs/plot-beat-names.md` (must be live before this site is, see §13)
 > Design handoff: `docs/design-handoffs/marketing-site/README.md`
