@@ -13,7 +13,7 @@ hero:
   stages: [Setup, Confrontation, Resolution]
 
 name: >-
-  In Spanish, a story has a *principio*, a *nudo* and a *desenlace*. The *nudo* is
+  In Spanish, a story has a *planteamiento*, a *nudo* and a *desenlace*. The *nudo* is
   the confrontation: the long middle, where everything tangles. It is the hardest
   part to write, so the app is named after it.
 

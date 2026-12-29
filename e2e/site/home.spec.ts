@@ -21,7 +21,7 @@ test('Start writing leads to the register form, and there is a way in for return
 test('the Spanish words are marked as Spanish', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('main em[lang="es"]')).toHaveText([
-    'principio',
+    'planteamiento',
     'nudo',
     'desenlace',
     'nudo',

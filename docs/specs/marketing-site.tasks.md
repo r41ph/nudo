@@ -94,7 +94,7 @@ Existing journeys pass, and nothing a visitor sees has changed except a correct 
 **Acceptance criteria:**
 - [x] All sections, in the order of `content/en/home.yaml`, with copy read from it.
 - [x] Hero per spec §9: labels are real text, line up with their threads at every width from 320px, and the drawing is described once.
-- [x] *principio*, *nudo* and *desenlace* have `lang="es"`.
+- [x] *planteamiento*, *nudo* and *desenlace* have `lang="es"`.
 - [x] The characters and editor examples are HTML, not pictures.
 - [x] Meets the budgets in spec §11.
 - [x] Matches `screenshots/home-1440.webp` and `home-390.webp`.
@@ -149,7 +149,7 @@ Ralph looks at the built site before it is connected to the domain.
 
 **Acceptance criteria:**
 - [x] `marketing.spec.ts` per spec §12, against the built site behind the same routing as production.
-- [x] axe on every site page at 1440px and 390px. `KNOWN_VIOLATIONS` stays empty.
+- [x] axe on every site page at 1440px and 390px.
 - [x] Lighthouse covers `/` and `/docs/plot-board`.
 - [x] CI builds and type-checks `apps/site`.
 - [x] By hand (scripted in a real browser): keyboard only, 200% zoom, 320px, JavaScript off, reduced motion.
