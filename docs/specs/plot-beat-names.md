@@ -1,6 +1,6 @@
 # Spec: Starter beats become Setup, Confrontation, Resolution
 
-> Status: Implemented
+> Status: Implemented (PR #94 — https://github.com/r41ph/nudo/pull/94)
 > Branch: `feat/plot-beat-names`
 > Depends on: `docs/specs/plot.md` (§7.2), `docs/specs/internationalisation.md` (Starter content)
 > Small enough for one PR, so the tasks are in this file.
