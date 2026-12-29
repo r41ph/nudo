@@ -181,6 +181,8 @@
     "moveInside": "Inside {{parent}}",
     "movePosition": "Position {{position}} of {{total}} in {{parent}}",
     "moveStarted": "Moving {{title}}. Use the up and down arrow keys, then press Enter to drop it or Escape to cancel.",
+    "moveTo": "Move to…",
+    "moveToNested": "{{title}}, in {{parent}}",
     "moveUp": "Move up",
     "moved": "{{title}} moved to position {{position}} of {{total}} in {{parent}}",
     "renameError": "Could not rename — try again.",

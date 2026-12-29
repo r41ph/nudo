@@ -1,4 +1,4 @@
-import { memo, useCallback, useRef } from 'react';
+import { memo, useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Icon, type IconName } from '@ui/components/icon/icon';
 import { Button } from '@ui/components/ui/button';
@@ -8,11 +8,13 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuSub,
-  DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from '@ui/components/ui/dropdown-menu';
+import { cn } from '@ui/lib/utils';
+import type { MoveDestination } from '@web/features/outline/components/outline-tree.types';
 import { StatusMenuItems } from '@web/shared/components/status-menu';
+import { SubmenuContent } from '@web/shared/components/submenu-content';
 import type { NodeKind, NodeStatus } from '@web/shared/types/outline.types';
 
 const ITEM =
@@ -21,9 +23,6 @@ const ITEM =
 const TRIGGER =
   'h-6.5 w-6 shrink-0 rounded-md p-0 text-muted-foreground hover:cursor-pointer ' +
   'hover:text-accent-foreground data-[state=open]:text-accent-foreground [&_svg]:size-3.5';
-
-// Same fix as ACCOUNT_SUBMENU_SURFACE: this menu and submenu need 436px.
-const SUBMENU = 'w-40 rounded-lg p-[5px] max-[436px]:ml-[calc(100vw-436px)]';
 
 const ADD_KINDS: { kind: NodeKind; icon: IconName }[] = [
   { kind: 'document', icon: 'fileText' },
@@ -42,7 +41,59 @@ interface RowMenuProps {
   onSetStatus: (status: NodeStatus | null) => void;
   onAddChild: (kind: NodeKind) => void;
   onMove: (direction: -1 | 1) => void;
+  onMoveTo: (parentId: string) => void;
+  getMoveDestinations: () => MoveDestination[];
   onDelete: () => void;
+}
+
+const DESTINATION_PADDING = 9;
+const DESTINATION_INDENT = 12;
+
+function MoveToMenu({
+  getDestinations,
+  onSelect,
+}: {
+  getDestinations: () => MoveDestination[];
+  onSelect: (parentId: string) => void;
+}) {
+  const { t } = useTranslation();
+  // Mounted each time the row menu opens, so the list is up to date.
+  const [destinations] = useState(getDestinations);
+
+  return (
+    <DropdownMenuSub>
+      <DropdownMenuSubTrigger
+        disabled={destinations.length === 0}
+        className={cn(ITEM, 'data-disabled:opacity-50')}
+      >
+        <Icon name="folder" decorative />
+        {t('outline.moveTo')}
+      </DropdownMenuSubTrigger>
+      <SubmenuContent className="max-h-(--radix-dropdown-menu-content-available-height) w-52 overflow-y-auto rounded-lg p-[5px]">
+        {destinations.map(({ id, title, depth, parentTitle }) => (
+          <DropdownMenuItem
+            key={id}
+            onSelect={() => onSelect(id)}
+            // The indent only shows the nesting to people who can see it.
+            aria-label={
+              title !== null && parentTitle !== null
+                ? t('outline.moveToNested', { title, parent: parentTitle })
+                : undefined
+            }
+            style={{
+              paddingLeft: DESTINATION_PADDING + depth * DESTINATION_INDENT,
+            }}
+            className={ITEM}
+          >
+            <Icon name={title === null ? 'fileText' : 'folder'} decorative />
+            <span className="min-w-0 truncate">
+              {title ?? t('outline.draft')}
+            </span>
+          </DropdownMenuItem>
+        ))}
+      </SubmenuContent>
+    </DropdownMenuSub>
+  );
 }
 
 // Replaces the three hover-only icons that were unreachable by keyboard and
@@ -58,6 +109,8 @@ export const RowMenu = memo(function RowMenu({
   onSetStatus,
   onAddChild,
   onMove,
+  onMoveTo,
+  getMoveDestinations,
   onDelete,
 }: RowMenuProps) {
   const { t } = useTranslation();
@@ -70,7 +123,9 @@ export const RowMenu = memo(function RowMenu({
   //   - Moving suppresses it too: the tree focuses the moved row.
   //   - Details keeps it: the panel records the trigger as where to return
   //     focus on close, then moves focus into itself.
-  const pendingRef = useRef<'rename' | 'details' | -1 | 1 | null>(null);
+  const pendingRef = useRef<
+    'rename' | 'details' | -1 | 1 | { moveTo: string } | null
+  >(null);
 
   const handleRename = useCallback(() => {
     pendingRef.current = 'rename';
@@ -91,10 +146,11 @@ export const RowMenu = memo(function RowMenu({
         onOpenDetails();
       } else if (pending !== null) {
         event.preventDefault();
-        onMove(pending);
+        if (typeof pending === 'object') onMoveTo(pending.moveTo);
+        else onMove(pending);
       }
     },
-    [onRename, onOpenDetails, onMove]
+    [onRename, onOpenDetails, onMove, onMoveTo]
   );
 
   const isSeparator = kind === 'separator';
@@ -135,9 +191,9 @@ export const RowMenu = memo(function RowMenu({
                 <Icon name="circleDashed" decorative />
                 {t('status.set')}
               </DropdownMenuSubTrigger>
-              <DropdownMenuSubContent className={SUBMENU}>
+              <SubmenuContent className="w-40 rounded-lg p-[5px]">
                 <StatusMenuItems status={status} onChange={onSetStatus} />
-              </DropdownMenuSubContent>
+              </SubmenuContent>
             </DropdownMenuSub>
 
             {/* Documents too: adding inside one is how it becomes a container. */}
@@ -146,7 +202,7 @@ export const RowMenu = memo(function RowMenu({
                 <Icon name="plus" decorative />
                 {t('outline.menuNewInside')}
               </DropdownMenuSubTrigger>
-              <DropdownMenuSubContent className={SUBMENU}>
+              <SubmenuContent className="w-40 rounded-lg p-[5px]">
                 {ADD_KINDS.map(({ kind: childKind, icon }) => (
                   <DropdownMenuItem
                     key={childKind}
@@ -157,7 +213,7 @@ export const RowMenu = memo(function RowMenu({
                     {t(`outline.kind.${childKind}`)}
                   </DropdownMenuItem>
                 ))}
-              </DropdownMenuSubContent>
+              </SubmenuContent>
             </DropdownMenuSub>
           </>
         )}
@@ -183,6 +239,13 @@ export const RowMenu = memo(function RowMenu({
           <Icon name="arrowDown" decorative />
           {t('outline.moveDown')}
         </DropdownMenuItem>
+
+        <MoveToMenu
+          getDestinations={getMoveDestinations}
+          onSelect={(parentId) => {
+            pendingRef.current = { moveTo: parentId };
+          }}
+        />
 
         <DropdownMenuSeparator className="mx-1.5 my-1" />
 

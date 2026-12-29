@@ -4,12 +4,11 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuSub,
-  DropdownMenuSubContent,
   DropdownMenuSubTrigger,
 } from '@ui/components/ui/dropdown-menu';
 import { useSetLocale } from '@web/features/language/hooks/use-set-locale';
 import { useUserLocale } from '@web/features/language/hooks/use-user-locale';
-import { ACCOUNT_SUBMENU_SURFACE } from '@web/shared/constants/account-submenu.constants';
+import { SubmenuContent } from '@web/shared/components/submenu-content';
 import { SUPPORTED_LOCALES, type Locale } from '@web/shared/lib/locale';
 
 // Not translated: each language is named in itself, so its readers can find it.
@@ -52,7 +51,7 @@ export function LanguageSubmenuView({
         <Icon name="languages" decorative />
         {t('language.menuLabel')}
       </DropdownMenuSubTrigger>
-      <DropdownMenuSubContent className={ACCOUNT_SUBMENU_SURFACE}>
+      <SubmenuContent className="w-[240px] rounded-xl border-border bg-popover p-1.5">
         <DropdownMenuRadioGroup
           value={selected}
           onValueChange={(value) =>
@@ -77,7 +76,7 @@ export function LanguageSubmenuView({
             </DropdownMenuRadioItem>
           ))}
         </DropdownMenuRadioGroup>
-      </DropdownMenuSubContent>
+      </SubmenuContent>
     </DropdownMenuSub>
   );
 }

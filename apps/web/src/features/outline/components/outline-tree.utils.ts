@@ -1,5 +1,8 @@
 import type { OutlineNode } from '@web/shared/types/outline.types';
-import type { TreeMap } from '@web/features/outline/components/outline-tree.types';
+import type {
+  MoveDestination,
+  TreeMap,
+} from '@web/features/outline/components/outline-tree.types';
 
 export function buildTreeMap(nodes: OutlineNode[]): TreeMap {
   const byId = new Map(nodes.map((n) => [n.id, n]));
@@ -75,6 +78,55 @@ export function countDescendants(map: TreeMap, id: string): number {
 
 export function parentIdOf(map: TreeMap, id: string): string | undefined {
   return Object.keys(map).find((key) => map[key].children.includes(id));
+}
+
+export function isSeparatorId(map: TreeMap, id: string): boolean {
+  const item = map[id]?.item;
+  return item?.type === 'node' && item.kind === 'separator';
+}
+
+/** The row's parent, that one's parent, and so on, without the root. */
+export function foldersAround(map: TreeMap, id: string): string[] {
+  const folders: string[] = [];
+  let parentId = parentIdOf(map, id);
+  while (parentId && parentId !== 'root') {
+    folders.push(parentId);
+    parentId = parentIdOf(map, parentId);
+  }
+  return folders;
+}
+
+/** The separators that would hide the row if folded, or the row if it's one. */
+export function separatorsOver(map: TreeMap, id: string): string[] {
+  return [id, ...foldersAround(map, id)].flatMap((rowId) => {
+    const siblings = map[parentIdOf(map, rowId) ?? '']?.children ?? [];
+    return siblings
+      .slice(0, siblings.indexOf(rowId) + 1)
+      .filter((sibling) => isSeparatorId(map, sibling))
+      .slice(-1);
+  });
+}
+
+export function moveDestinations(map: TreeMap, id: string): MoveDestination[] {
+  const currentParentId = parentIdOf(map, id);
+  const destinations: MoveDestination[] = [];
+  const visit = (
+    folderId: string,
+    depth: number,
+    parentTitle: string | null
+  ) => {
+    const entry = map[folderId];
+    if (!entry || folderId === id) return;
+    const { item, children } = entry;
+    if (item.type === 'node' && item.kind !== 'folder') return;
+    const title = item.type === 'node' ? item.title : null;
+    if (folderId !== currentParentId) {
+      destinations.push({ id: folderId, title, depth, parentTitle });
+    }
+    for (const child of children) visit(child, depth + 1, title);
+  };
+  visit('root', 0, null);
+  return destinations;
 }
 
 /** `insertionIndex` counts only the rows shown, without the dragged one. */

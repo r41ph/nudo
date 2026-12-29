@@ -181,6 +181,8 @@
     "moveInside": "Dentro de «{{parent}}»",
     "movePosition": "Posición {{position}} de {{total}} en «{{parent}}»",
     "moveStarted": "Moviendo «{{title}}». Usa las teclas de flecha arriba y abajo y pulsa Intro para soltar o Escape para cancelar.",
+    "moveTo": "Mover a…",
+    "moveToNested": "{{title}}, en {{parent}}",
     "moveUp": "Mover hacia arriba",
     "moved": "«{{title}}» está ahora en la posición {{position}} de {{total}} en «{{parent}}»",
     "renameError": "No se ha podido cambiar el nombre. Inténtalo de nuevo.",
