@@ -16,11 +16,7 @@ type Screen =
   | 'delete project dialog'
   | 'plot card editor dialog';
 
-// Baseline, matched exactly: remove an entry with its fix, never add one.
-// See .claude/rules/accessibility.md.
-const KNOWN_VIOLATIONS: Partial<Record<Screen, string[]>> = {};
-
-async function expectOnlyKnownViolations(page: Page, screen: Screen) {
+async function expectNoViolations(page: Page, screen: Screen) {
   // Mid-fade colours would fail contrast. Endless animations never finish.
   await page.evaluate(() =>
     Promise.allSettled(
@@ -38,9 +34,9 @@ async function expectOnlyKnownViolations(page: Page, screen: Screen) {
     v.nodes.map((node) => `${v.id}: ${node.target.join(' ')}`)
   );
   expect(
-    violations.map((v) => v.id).sort(),
+    violations.map((v) => v.id),
     `axe on the ${screen}:\n${details.join('\n')}`
-  ).toEqual([...(KNOWN_VIOLATIONS[screen] ?? [])].sort());
+  ).toEqual([]);
 }
 
 async function expectWelcomeDocument(page: Page) {
@@ -75,20 +71,20 @@ test('document page', async ({ page }) => {
   await expect(
     page.getByRole('treeitem', { name: 'Welcome Document' })
   ).toBeVisible();
-  await expectOnlyKnownViolations(page, 'document page');
+  await expectNoViolations(page, 'document page');
 });
 
 test('project title dialog', async ({ page }) => {
   await openWelcomeDocument(page);
   await openProjectAction(page, /^New project/);
   await expect(page.getByRole('dialog', { name: 'New project' })).toBeVisible();
-  await expectOnlyKnownViolations(page, 'project title dialog');
+  await expectNoViolations(page, 'project title dialog');
 });
 
 test('delete document dialog', async ({ page }) => {
   await openWelcomeDocument(page);
   await openDeleteChapterOne(page);
-  await expectOnlyKnownViolations(page, 'delete document dialog');
+  await expectNoViolations(page, 'delete document dialog');
 });
 
 test('delete project dialog', async ({ page }) => {
@@ -97,7 +93,7 @@ test('delete project dialog', async ({ page }) => {
   await expect(
     page.getByRole('alertdialog', { name: /Untitled manuscript/ })
   ).toBeVisible();
-  await expectOnlyKnownViolations(page, 'delete project dialog');
+  await expectNoViolations(page, 'delete project dialog');
 });
 
 // WCAG 1.4.10. The plot's submenu is left out: the plot is view-only this narrow.
@@ -149,7 +145,7 @@ test.describe('with a fresh user', () => {
     await expect(
       page.getByRole('button', { name: 'Create Your First Document' })
     ).toBeVisible();
-    await expectOnlyKnownViolations(page, 'empty project page');
+    await expectNoViolations(page, 'empty project page');
   });
 
   test('plot page', async ({ page, request }) => {
@@ -164,13 +160,13 @@ test.describe('with a fresh user', () => {
     await expect(
       page.getByRole('button', { name: 'The lamp goes dark' })
     ).toBeVisible();
-    await expectOnlyKnownViolations(page, 'plot page');
+    await expectNoViolations(page, 'plot page');
   });
 
   test('plot card editor dialog', async ({ page, request }) => {
     await signInAndStartPlot(page, request);
     await page.getByRole('button', { name: 'Add card' }).first().click();
     await expect(page.getByRole('dialog', { name: 'Edit card' })).toBeVisible();
-    await expectOnlyKnownViolations(page, 'plot card editor dialog');
+    await expectNoViolations(page, 'plot card editor dialog');
   });
 });

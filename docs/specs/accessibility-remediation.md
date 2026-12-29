@@ -59,8 +59,9 @@ finding-by-finding contents, by gate, are in
 - **Removing the ratchet** once empty: `eslint-suppressions.json` deleted,
   `KNOWN_VIOLATIONS` and its exact-match helper reduced to a plain "no
   violations" check, Lighthouse switched to asserting
-  `categories:accessibility` `minScore: 1`, and the baseline part of the
-  rule's section 6 removed.
+  `categories:accessibility` `minScore: 1` (and, one by one, the audits that
+  score gives no weight), and the baseline part of the rule's section 6
+  removed.
 
 **Out of scope**
 
@@ -92,17 +93,18 @@ finding-by-finding contents, by gate, are in
 
 ## Success criteria
 
-- [ ] `eslint-suppressions.json` is gone and `pnpm lint` passes.
-- [ ] No story overrides `a11y.config.rules` beyond the rule's recorded
+- [x] `eslint-suppressions.json` is gone and `pnpm lint` passes.
+- [x] No story overrides `a11y.config.rules` beyond the rule's recorded
       exceptions, and `pnpm test:storybook`
       passes.
-- [ ] `KNOWN_VIOLATIONS` is gone; `pnpm test:e2e a11y` expects no
+- [x] `KNOWN_VIOLATIONS` is gone; `pnpm test:e2e a11y` expects no
       violations and passes.
-- [ ] `lighthouserc.cjs` asserts `categories:accessibility` `minScore: 1`
-      on `/login` and `/register`, and `pnpm test:lighthouse` passes.
+- [x] `lighthouserc.cjs` asserts `categories:accessibility` `minScore: 1`
+      on `/login` and `/register`, plus each audit the score gives no weight,
+      and `pnpm test:lighthouse` passes.
 - [x] Outline rows can be reordered without dragging.
 - [x] Outline rows can be moved into and out of folders from the row menu.
-- [ ] The rule's section 6 lists only permanent exceptions.
+- [x] The rule's section 6 lists only permanent exceptions.
 
 ## Delivery
 

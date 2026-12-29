@@ -43,8 +43,8 @@ A feature/PR is not done until:
 - [ ] Bug fixes ship with a regression test that failed before the fix.
 - [ ] New or changed UI components ship a `*.stories.tsx` covering their
       meaningful states (default, loading, error, empty…). API-only work skips.
-- [ ] UI changes meet `accessibility.md`: its gates are green with nothing added
-      to a baseline, and the by-hand checks are done.
+- [ ] UI changes meet `accessibility.md`: its gates are green with no new
+      exceptions, and the by-hand checks are done.
 - [ ] Errors are handled, not swallowed: web surfaces failures to the user
       (SaveBar / query error state); API returns correct status codes.
 - [ ] Unit tests stay DB-free so `pnpm test:api` remains fast.

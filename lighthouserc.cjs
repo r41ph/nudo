@@ -12,27 +12,21 @@ const { chromium } = createRequire(require.resolve('./e2e/package.json'))(
   '@playwright/test'
 );
 
-// Asserted one by one rather than as a category score, so a known violation
-// never hides a new one. Audits without a group are manual and have no score.
-const everyAudit = Object.fromEntries(
+// The category score ignores audits with no weight, such as
+// label-content-name-mismatch, so they are asserted one by one. Audits without
+// a group are manual and have no score.
+const unweightedAudits = Object.fromEntries(
   lighthouseConfig.categories.accessibility.auditRefs
-    .filter(({ group }) => group)
+    .filter(({ group, weight }) => group && weight === 0)
     .map(({ id }) => [id, ['error', { minScore: 1 }]])
 );
-
-// Baseline: remove an entry with its fix, never add one.
-// See .claude/rules/accessibility.md.
-const KNOWN_VIOLATIONS = {
-  '/login': [],
-  '/register': [],
-};
 
 module.exports = {
   ci: {
     collect: {
       startServerCommand: `pnpm --filter @nudo/web preview --port ${PORT} --strictPort`,
       startServerReadyPattern: 'Local',
-      url: Object.keys(KNOWN_VIOLATIONS).map((path) => ORIGIN + path),
+      url: [`${ORIGIN}/login`, `${ORIGIN}/register`],
       numberOfRuns: 1,
       chromePath: chromium.executablePath(),
       settings: {
@@ -42,13 +36,10 @@ module.exports = {
       },
     },
     assert: {
-      assertMatrix: Object.entries(KNOWN_VIOLATIONS).map(([path, known]) => ({
-        matchingUrlPattern: `${path}$`,
-        assertions: {
-          ...everyAudit,
-          ...Object.fromEntries(known.map((id) => [id, 'off'])),
-        },
-      })),
+      assertions: {
+        'categories:accessibility': ['error', { minScore: 1 }],
+        ...unweightedAudits,
+      },
     },
     upload: { target: 'filesystem', outputDir: '.lighthouseci/reports' },
   },
