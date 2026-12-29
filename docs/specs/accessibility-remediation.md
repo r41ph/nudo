@@ -1,13 +1,14 @@
 # Spec: Accessibility Remediation
 
-> Status: In progress (Task 1: PR #82 — https://github.com/r41ph/nudo/pull/82;
+> Status: Implemented (Task 1: PR #82 — https://github.com/r41ph/nudo/pull/82;
 > Task 2: PR #83 — https://github.com/r41ph/nudo/pull/83;
 > Task 3: PR #84 — https://github.com/r41ph/nudo/pull/84;
 > Task 4: PR #86 — https://github.com/r41ph/nudo/pull/86;
 > Task 5, outline: PR #87 — https://github.com/r41ph/nudo/pull/87,
 > with a fix in PR #88 — https://github.com/r41ph/nudo/pull/88;
 > Task 5, remaining gaps: PR #89 — https://github.com/r41ph/nudo/pull/89;
-> Task 6: PR #90 — https://github.com/r41ph/nudo/pull/90)
+> Task 6: PR #90 — https://github.com/r41ph/nudo/pull/90;
+> Task 7: PR #92 — https://github.com/r41ph/nudo/pull/92)
 > Depends on: `docs/specs/quality-constraints-accessibility.md` (merged first)
 
 ## Objective
@@ -59,8 +60,9 @@ finding-by-finding contents, by gate, are in
 - **Removing the ratchet** once empty: `eslint-suppressions.json` deleted,
   `KNOWN_VIOLATIONS` and its exact-match helper reduced to a plain "no
   violations" check, Lighthouse switched to asserting
-  `categories:accessibility` `minScore: 1`, and the baseline part of the
-  rule's section 6 removed.
+  `categories:accessibility` `minScore: 1` (and, one by one, the audits that
+  score gives no weight), and the baseline part of the rule's section 6
+  removed.
 
 **Out of scope**
 
@@ -92,17 +94,18 @@ finding-by-finding contents, by gate, are in
 
 ## Success criteria
 
-- [ ] `eslint-suppressions.json` is gone and `pnpm lint` passes.
-- [ ] No story overrides `a11y.config.rules` beyond the rule's recorded
+- [x] `eslint-suppressions.json` is gone and `pnpm lint` passes.
+- [x] No story overrides `a11y.config.rules` beyond the rule's recorded
       exceptions, and `pnpm test:storybook`
       passes.
-- [ ] `KNOWN_VIOLATIONS` is gone; `pnpm test:e2e a11y` expects no
+- [x] `KNOWN_VIOLATIONS` is gone; `pnpm test:e2e a11y` expects no
       violations and passes.
-- [ ] `lighthouserc.cjs` asserts `categories:accessibility` `minScore: 1`
-      on `/login` and `/register`, and `pnpm test:lighthouse` passes.
+- [x] `lighthouserc.cjs` asserts `categories:accessibility` `minScore: 1`
+      on `/login` and `/register`, plus each audit the score gives no weight,
+      and `pnpm test:lighthouse` passes.
 - [x] Outline rows can be reordered without dragging.
 - [x] Outline rows can be moved into and out of folders from the row menu.
-- [ ] The rule's section 6 lists only permanent exceptions.
+- [x] The rule's section 6 lists only permanent exceptions.
 
 ## Delivery
 

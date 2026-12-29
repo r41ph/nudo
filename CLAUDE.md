@@ -12,7 +12,6 @@ pnpm test:storybook        # Every story under axe (Vitest browser mode)
 pnpm test:e2e a11y         # Logged-in pages and dialogs under axe (needs docker:up + test:db:setup)
 pnpm --filter @nudo/web build && pnpm test:lighthouse   # /login and /register under Lighthouse
 pnpm lint                  # Lint entire monorepo (includes jsx-a11y)
-pnpm exec eslint . --prune-suppressions   # After fixing a violation listed in eslint-suppressions.json
 pnpm db:migrate            # Run pending migrations (requires docker:up)
 pnpm docker:up             # Start PostgreSQL and wait until it accepts connections
 pnpm audit --prod --audit-level=high   # Dependency gate (same as CI)

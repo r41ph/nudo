@@ -1,5 +1,5 @@
 ---
-description: Accessibility constraints — WCAG 2.2 AA, always/ask/never boundaries, gates, baseline
+description: Accessibility constraints — WCAG 2.2 AA, always/ask/never boundaries, gates, exceptions
 paths:
   - 'apps/web/src/**'
   - 'packages/ui/src/**'
@@ -27,7 +27,6 @@ that doesn't depend on colour, and sensible screen-reader output.
 - Respect `prefers-reduced-motion` for any animation beyond a short opacity or
   colour transition.
 - Make interactive targets at least 24×24 px.
-- When you fix a baselined violation, remove its entry in the same change.
 
 ## Ask first
 
@@ -47,10 +46,10 @@ that doesn't depend on colour, and sensible screen-reader output.
 - `aria-hidden` on focusable content.
 - Information conveyed by colour alone.
 - Raw hex or Tailwind palette colours (`text-gray-500`) in components.
-- `a11y: { test: 'off' }` or `'todo'`, `eslint-disable jsx-a11y/*`, or an axe
-  `disableRules`, without a reason under Exceptions below.
+- `a11y: { test: 'off' }` or `'todo'`, `eslint-disable jsx-a11y/*`, an ESLint
+  suppressions file, or an axe `disableRules`, without a reason under
+  Exceptions below.
 - Lowering a Lighthouse assertion or dropping axe tags to get green.
-- **Adding an entry to the baseline.** It only shrinks; new code meets the bar.
 
 ## Before calling UI work done
 
@@ -74,7 +73,7 @@ Stories that pick a menu item use `pickMenuItem` from
 `packages/ui/stories/helpers/menu.ts`. Storybook pauses CSS animations in test
 runs, so a closing Radix menu never unmounts and axe scans the wrong state.
 
-## Exceptions and baseline
+## Exceptions
 
 Accepted exceptions, each with its reason and follow-up:
 
@@ -92,13 +91,3 @@ Accepted exceptions, each with its reason and follow-up:
   contrast. Passing AA would take over 90% opacity, which no longer reads as
   faded. The rule skips only the ghost. Follow-up: drop it if the ghost is
   redesigned without text.
-
-The baseline lists the violations that existed when the gates landed. It is
-temporary: `docs/specs/accessibility-remediation.md` empties and deletes it.
-Don't fix baselined violations on the side of unrelated work.
-
-| Gate       | Baseline                                       | A fixed entry left in the list                                           |
-| ---------- | ---------------------------------------------- | ------------------------------------------------------------------------ |
-| jsx-a11y   | `eslint-suppressions.json`                     | Fails lint and pre-commit; run `pnpm exec eslint . --prune-suppressions` |
-| E2E axe    | `KNOWN_VIOLATIONS` in `e2e/tests/a11y.spec.ts` | Fails the test                                                           |
-| Lighthouse | `KNOWN_VIOLATIONS` in `lighthouserc.cjs`       | Not detected: re-run with the entry removed                              |

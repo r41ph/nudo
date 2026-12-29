@@ -13,7 +13,7 @@ Features are self-contained. Never import from another feature's internals.
 
 ## Accessibility
 
-UI meets WCAG 2.2 AA. The boundaries, gates and baseline are in
+UI meets WCAG 2.2 AA. The boundaries, gates and exceptions are in
 [`accessibility.md`](accessibility.md).
 
 ## Text and translations

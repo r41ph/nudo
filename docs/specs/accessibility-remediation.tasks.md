@@ -109,13 +109,13 @@ Move up / move down only reorders a row among its siblings, so moving one into o
 ### Task 7: Remove the ratchet
 
 **Acceptance criteria:**
-- [ ] Every baseline is empty before starting; anything left is fixed or moved to the rule's exceptions (ask first).
-- [ ] `eslint-suppressions.json` deleted; `KNOWN_VIOLATIONS` removed and the e2e helper expects no violations; `lighthouserc.cjs` asserts `categories:accessibility` `minScore: 1`.
-- [ ] The rule's section 6 lists only permanent exceptions; CLAUDE.md drops the `--prune-suppressions` command.
-- [ ] The spec's success criteria are ticked, and its status line records the PR.
+- [x] Every baseline is empty before starting; anything left is fixed or moved to the rule's exceptions (ask first).
+- [x] `eslint-suppressions.json` deleted; `KNOWN_VIOLATIONS` removed and the e2e helper expects no violations; `lighthouserc.cjs` asserts `categories:accessibility` `minScore: 1`, plus each audit that score gives no weight.
+- [x] The rule's section 6 lists only permanent exceptions; CLAUDE.md drops the `--prune-suppressions` command.
+- [x] The spec's success criteria are ticked, and its status line records the PR.
 
 **Verification:**
-- [ ] `pnpm lint`, `pnpm test:storybook`, `pnpm test:e2e a11y`, `pnpm test:lighthouse`, and both CI jobs green.
+- [x] `pnpm lint`, `pnpm test:storybook`, `pnpm test:e2e a11y`, `pnpm test:lighthouse`, and both CI jobs green.
 
 **Files:** `eslint-suppressions.json`, `e2e/tests/a11y.spec.ts`, `lighthouserc.cjs`, `.claude/rules/accessibility.md`, `CLAUDE.md`
 **Scope:** S
