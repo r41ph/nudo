@@ -222,7 +222,7 @@ Terms to use throughout:
 | Plotline / Main plot | Trama / Trama principal |
 | Beat | Hito |
 | POV | Punto de vista |
-| Planned / Drafting / Done | Planificado / En borrador / Terminado |
+| To write / Drafting / Done | Por escribir / En borrador / Terminado |
 | Chapter One | Capítulo uno |
 | Untitled | Sin título |
 
