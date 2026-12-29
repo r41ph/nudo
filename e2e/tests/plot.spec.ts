@@ -76,19 +76,19 @@ test('a plotline and a beat hidden from the sidebar stay hidden after a reload',
   ]);
 
   await page.getByRole('checkbox', { name: 'Show Untitled plotline' }).click();
-  await page.getByRole('checkbox', { name: 'Show Middle' }).click();
+  await page.getByRole('checkbox', { name: 'Show Confrontation' }).click();
 
   const expectFiltered = async () => {
     await expect(board.getByRole('rowheader')).toHaveText([/Main plot/]);
     await expect(board.getByRole('columnheader')).toHaveText([
-      'Beginning',
-      'End',
+      'Setup',
+      'Resolution',
     ]);
     await expect(
       page.getByRole('checkbox', { name: 'Show Untitled plotline' })
     ).not.toBeChecked();
     await expect(
-      page.getByRole('checkbox', { name: 'Show Middle' })
+      page.getByRole('checkbox', { name: 'Show Confrontation' })
     ).not.toBeChecked();
   };
   await expectFiltered();
@@ -259,7 +259,10 @@ test('the minimap goes away when hidden beats make the board fit', async ({
   const { maxLeft } = await boardScroll(board);
   await scrollBoardTo(board, maxLeft, 0);
 
-  const hide = ['Show Middle', ...Array<string>(5).fill('Show Untitled beat')];
+  const hide = [
+    'Show Confrontation',
+    ...Array<string>(5).fill('Show Untitled beat'),
+  ];
   for (const name of hide) {
     await page.getByRole('checkbox', { name, checked: true }).first().click();
   }

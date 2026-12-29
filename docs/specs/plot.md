@@ -31,7 +31,7 @@ a mind map or a world-building suite.
 | # | Old (`plot-timeline.md`) | New |
 | --- | --- | --- |
 | 1 | `plot-timeline` was the core domain. | **Plot** is the domain. Board, Timeline and Overview are **views** over one set of Plot data. Board ships first, and neither Board nor Timeline is the data model. |
-| 2 | A beat was "a chapter or story moment"; Start created "Chapter 1"; new beats were "Chapter N". | A **beat** is a position in the planning structure (Opening, Midpoint, Beginning, anything). It is not a chapter. Start plot creates **Beginning / Middle / End**, and new beats are "Untitled beat". No fake chapter list exists alongside the manuscript. |
+| 2 | A beat was "a chapter or story moment"; Start created "Chapter 1"; new beats were "Chapter N". | A **beat** is a position in the planning structure (Opening, Midpoint, Beginning, anything). It is not a chapter. Start plot creates **Setup / Confrontation / Resolution**, and new beats are "Untitled beat". No fake chapter list exists alongside the manuscript. |
 | 3 | Cards were independent copies until a later, vaguely defined linking module. | Cards stay independent entities. The architecture has **optional stable-ID links** from a card (and a beat) to real manuscript documents. Plot never stores a copy of a manuscript title. |
 | 4 | Deleting a populated plotline or beat silently cascaded its cards, and the mockup's dialog says "every card in its row will be removed". | Deletion is designed, not left to SQL cascades. Card → plotline/beat foreign keys are `RESTRICT`. Deleting a populated plotline or beat asks whether to **move its cards to Unassigned** (the default) or delete them. See §10. |
 | 5 | One plot per user; more than one plot was out of scope. | Plot belongs to a **project** (one book). The projects spec adds projects first. Each project has one Plot. `user_id` stays the RLS key; `project_id` is the domain owner. |
@@ -249,7 +249,7 @@ The first view, and the one V1 delivers.
 The title is "Lay out your story" and the body is "Plotlines run across,
 beats run down the page. Pin each idea where it belongs, like index cards on
 a desk." The single action is **Start plot**, which creates one plotline
-("Main plot", `color1`) and three beats (Beginning, Middle, End) in one
+("Main plot", `color1`) and three beats (Setup, Confrontation, Resolution) in one
 transaction, then shows the board. ("Scene" in the mockup copy is replaced
 with "idea": cards are not scenes.)
 
