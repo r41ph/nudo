@@ -108,6 +108,37 @@ test('reordered outline rows persist across a reload', async ({
   await expect
     .poll(() => rootOrder(page))
     .toEqual(['Chapter One', 'Untitled Folder', 'Untitled']);
+
+  const moveTo = async (destination: string) => {
+    saved = nextSave();
+    await added.hover();
+    await page
+      .getByRole('button', { name: 'Actions for Untitled', exact: true })
+      .click();
+    await page.getByRole('menuitem', { name: 'Move to…' }).click();
+    await page
+      .getByRole('menu', { name: 'Move to…' })
+      .getByRole('menuitem', { name: destination })
+      .click();
+    await saved;
+    await expect(added).toBeFocused();
+  };
+
+  await moveTo('Untitled Folder');
+  await expect(added).toHaveAttribute('aria-level', '2');
+
+  await page.reload();
+  await expect
+    .poll(() => rootOrder(page))
+    .toEqual(['Chapter One', 'Untitled Folder']);
+  // The open document's folder expands on load, so the row is there to move back.
+  await expect(added).toHaveAttribute('aria-level', '2');
+
+  await moveTo('Draft');
+  await page.reload();
+  await expect
+    .poll(() => rootOrder(page))
+    .toEqual(['Chapter One', 'Untitled Folder', 'Untitled']);
 });
 
 test('a plotline reordered in the plot sidebar keeps the board order after a reload', async ({

@@ -39,7 +39,11 @@ import {
   childrenAfterStep,
   countDescendants,
   createTreeStore,
+  foldersAround,
+  isSeparatorId,
+  moveDestinations,
   parentIdOf,
+  separatorsOver,
 } from '@web/features/outline/components/outline-tree.utils';
 import type { OutlineNode } from '@web/shared/types/outline.types';
 
@@ -84,11 +88,6 @@ function canDropInto(
   const target = map[targetId]?.item;
   if (target?.type === 'node' && target.kind === 'separator') return false;
   return !isDescendant(map, draggedId, targetId);
-}
-
-function isSeparatorId(map: TreeMap, id: string): boolean {
-  const item = map[id]?.item;
-  return item?.type === 'node' && item.kind === 'separator';
 }
 
 // A folded separator hides every same-level sibling after it up to the next
@@ -282,18 +281,13 @@ export function OutlineTree({
 
       // A move into a folded run, or of a folded separator, would make rows
       // vanish.
-      const run = children
-        .slice(0, children.indexOf(id) + 1)
-        .filter((child) => isSeparatorId(map, child))
-        .at(-1);
-      if (run) {
-        setFolded((prev) => {
-          if (!prev.has(run)) return prev;
-          const next = new Set(prev);
-          next.delete(run);
-          return next;
-        });
-      }
+      const separators = separatorsOver(store.getSnapshot(), id);
+      setFolded((prev) => {
+        if (!separators.some((separator) => prev.has(separator))) return prev;
+        const next = new Set(prev);
+        for (const separator of separators) next.delete(separator);
+        return next;
+      });
 
       setMoveResult(
         t('outline.moved', {
@@ -427,6 +421,32 @@ export function OutlineTree({
       applyMove(id, parentId, children);
       treeInstRef.current.getItemInstance(id).setFocused();
       treeInstRef.current.updateDomFocus();
+    },
+    [store, hidden, applyMove]
+  );
+
+  const getMoveDestinations = useCallback(
+    (id: string) => moveDestinations(store.getSnapshot(), id),
+    [store]
+  );
+
+  const handleMoveTo = useCallback(
+    (id: string, parentId: string) => {
+      const map = store.getSnapshot();
+      // The outline can change while the menu is open.
+      if (!map[id] || !map[parentId] || !canDropInto(map, id, parentId)) return;
+      applyMove(
+        id,
+        parentId,
+        childrenAfterDrop(map[parentId].children, hidden, id, undefined)
+      );
+      const inst = treeInstRef.current;
+      for (const folderId of foldersAround(store.getSnapshot(), id)) {
+        const folder = inst.getItemInstance(folderId);
+        if (!folder.isExpanded()) folder.expand();
+      }
+      inst.getItemInstance(id).setFocused();
+      inst.updateDomFocus();
     },
     [store, hidden, applyMove]
   );
@@ -577,6 +597,8 @@ export function OutlineTree({
                 onSetStatus={callbacks.onSetStatus}
                 onOpenDetails={callbacks.onOpenDetails}
                 onMove={handleMove}
+                onMoveTo={handleMoveTo}
+                getMoveDestinations={getMoveDestinations}
                 onToggle={handleRowToggle}
               />
             </div>

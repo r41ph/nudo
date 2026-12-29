@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithProviders } from '@web/test/test-utils';
 import { OutlineTree } from '@web/features/outline/components/outline-tree';
@@ -281,5 +281,106 @@ describe('OutlineTree — moving rows from the menu', () => {
       )
     );
     expect(rowNames()).toEqual(order);
+  });
+});
+
+describe('OutlineTree — moving rows to a folder from the menu', () => {
+  const NESTED = [
+    node('Outer', null, 0, 'folder'),
+    node('Middle', 'Outer', 0, 'folder'),
+    node('Deep', 'Middle', 0),
+    node('Part A', null, 1, 'separator'),
+    node('Other', null, 2, 'folder'),
+    node('Loose', null, 3),
+  ];
+
+  // By keyboard: elements have no size in jsdom, so Radix closes a submenu as
+  // soon as the pointer leaves its trigger. The e2e reorder test uses the mouse.
+  async function moveTo(
+    user: ReturnType<typeof userEvent.setup>,
+    name: string,
+    destination: string
+  ) {
+    screen.getByRole('button', { name: `Actions for ${name}` }).focus();
+    await user.keyboard('{Enter}');
+    await screen.findByRole('menu');
+    await user.keyboard('move to{ArrowRight}');
+    const menu = await screen.findByRole('menu', { name: 'Move to…' });
+    const target = within(menu).getByRole('menuitem', { name: destination });
+    for (let i = 0; i < 10 && document.activeElement !== target; i++) {
+      const before = document.activeElement;
+      await user.keyboard('{ArrowDown}');
+      await waitFor(() => expect(document.activeElement).not.toBe(before));
+    }
+    await user.keyboard('{Enter}');
+  }
+
+  it('moves the row to the end of a folder inside collapsed ones and focuses it', async () => {
+    const { user, callbacks } = renderTree(NESTED);
+    // Focused first, so the row the tree tracks is the one that disappears.
+    await focusRow(user, 'Loose');
+
+    await moveTo(user, 'Loose', 'Middle, in Outer');
+
+    await waitFor(() =>
+      expect(callbacks.onMoveNode).toHaveBeenCalledExactlyOnceWith(
+        'Loose',
+        'Middle',
+        positions('Deep', 'Loose')
+      )
+    );
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Loose moved to position 2 of 2 in Middle'
+    );
+    await waitFor(() => expect(row('Loose')).toHaveFocus());
+    expect(rowNames()).toEqual([
+      'Outer',
+      'Middle',
+      'Deep',
+      'Loose',
+      'Part A',
+      'Other',
+    ]);
+  });
+
+  it('moves a row out of its folder to the top level', async () => {
+    const { user, callbacks } = renderTree(NODES);
+    await user.click(screen.getByRole('button', { name: 'Expand' }));
+
+    await moveTo(user, 'Inside', 'Draft');
+
+    await waitFor(() =>
+      expect(callbacks.onMoveNode).toHaveBeenCalledWith(
+        'Inside',
+        null,
+        positions('One', 'Two', 'Folder', 'Inside')
+      )
+    );
+    await waitFor(() => expect(row('Inside')).toHaveFocus());
+  });
+
+  it('unfolds the run that hides the destination', async () => {
+    const { user } = renderTree([
+      node('Loose', null, 0),
+      node('Part A', null, 1, 'separator'),
+      node('Other', null, 2, 'folder'),
+    ]);
+    await user.click(row('Part A'));
+    expect(rowNames()).toEqual(['Loose', 'Part A']);
+
+    await moveTo(user, 'Loose', 'Other');
+
+    await waitFor(() => expect(row('Loose')).toHaveFocus());
+    expect(rowNames()).toEqual(['Part A', 'Other', 'Loose']);
+  });
+
+  it('disables the submenu when there is nowhere to move', async () => {
+    const { user } = renderTree([node('One', null, 0)]);
+
+    await user.click(screen.getByRole('button', { name: 'Actions for One' }));
+
+    expect(
+      await screen.findByRole('menuitem', { name: 'Move to…' })
+    ).toHaveAttribute('aria-disabled', 'true');
   });
 });

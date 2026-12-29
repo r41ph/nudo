@@ -11,6 +11,7 @@ import { RowMenu } from '@web/features/outline/components/row-menu';
 import { RowGrip } from '@web/features/outline/components/row-grip';
 import { useInlineRename } from '@web/features/outline/components/use-inline-rename';
 import { REVEAL } from '@web/features/outline/constants/row-chrome.constants';
+import type { MoveDestination } from '@web/features/outline/components/outline-tree.types';
 import type { NodeKind, NodeStatus } from '@web/shared/types/outline.types';
 
 interface OutlineRowProps {
@@ -32,6 +33,9 @@ interface OutlineRowProps {
   onSetStatus: (id: string, status: NodeStatus | null) => void;
   onOpenDetails: (id: string) => void;
   onMove: (id: string, direction: -1 | 1) => void;
+  onMoveTo: (id: string, parentId: string) => void;
+  /** A function, so a change elsewhere in the tree doesn't re-render the row. */
+  getMoveDestinations: (id: string) => MoveDestination[];
   /** Folder: expand/collapse. Separator: fold/unfold the run. */
   onToggle: (id: string, isSeparator: boolean) => void;
 }
@@ -113,6 +117,8 @@ export const OutlineRow = memo(function OutlineRow({
   onSetStatus,
   onOpenDetails,
   onMove,
+  onMoveTo,
+  getMoveDestinations,
   onToggle,
 }: OutlineRowProps) {
   const [confirmingDelete, setConfirmingDelete] = useState(false);
@@ -160,6 +166,14 @@ export const OutlineRow = memo(function OutlineRow({
     (direction: -1 | 1) => onMove(id, direction),
     [onMove, id]
   );
+  const handleMoveTo = useCallback(
+    (parentId: string) => onMoveTo(id, parentId),
+    [onMoveTo, id]
+  );
+  const handleGetMoveDestinations = useCallback(
+    () => getMoveDestinations(id),
+    [getMoveDestinations, id]
+  );
 
   const menu = (
     <RowMenu
@@ -173,6 +187,8 @@ export const OutlineRow = memo(function OutlineRow({
       onSetStatus={handleSetStatus}
       onAddChild={handleAdd}
       onMove={handleMove}
+      onMoveTo={handleMoveTo}
+      getMoveDestinations={handleGetMoveDestinations}
       onDelete={openDeleteDialog}
     />
   );

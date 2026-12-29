@@ -10,7 +10,6 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuSub,
-  DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from '@ui/components/ui/dropdown-menu';
@@ -27,6 +26,7 @@ import {
   PLOTLINE_COLOR_LABELS,
 } from '@web/features/plot/constants/plot.constants';
 import type { Plotline, PlotlineColor } from '@web/features/plot/plot.types';
+import { SubmenuContent } from '@web/shared/components/submenu-content';
 
 interface PlotlineLabelProps {
   plotline: Plotline;
@@ -153,7 +153,7 @@ export function PlotlineLabel({
                 <Icon name="palette" decorative />
                 {t('plot.color.label')}
               </DropdownMenuSubTrigger>
-              <DropdownMenuSubContent className="w-36">
+              <SubmenuContent className="w-36">
                 <DropdownMenuRadioGroup
                   value={plotline.color}
                   onValueChange={(color) =>
@@ -173,7 +173,7 @@ export function PlotlineLabel({
                     </DropdownMenuRadioItem>
                   ))}
                 </DropdownMenuRadioGroup>
-              </DropdownMenuSubContent>
+              </SubmenuContent>
             </DropdownMenuSub>
             <DropdownMenuItem disabled={isFirst} onSelect={() => onMove(-1)}>
               <Icon name="arrowUp" decorative />
