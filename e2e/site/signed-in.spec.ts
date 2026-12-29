@@ -12,7 +12,7 @@ for (const [path, logIn, open] of [
   ['/', 'Log in', 'Open Nudo'],
   ['/docs', 'Log in', 'Open Nudo'],
   ['/docs/plot-board', 'Log in', 'Open Nudo'],
-  ['/es', 'Entrar', 'Abrir Nudo'],
+  ['/es', 'Iniciar sesión', 'Abrir Nudo'],
   ['/nope', 'Log in', 'Open Nudo'],
 ] as const) {
   test(`a signed-in visitor on ${path} stays there and can open Nudo`, async ({

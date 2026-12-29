@@ -111,7 +111,7 @@ location / {
 ## 7. Languages
 
 - English is the default locale at the root (`/`, `/docs/...`). Spanish lives under `/es`. Both ship in the first release.
-- The Spanish copy is written for this site, as a draft for Ralph's review. It's Spanish from Spain, with "tú", and uses the app's own terms from `es-ES.json` on `feat/i18n-spanish` (Beat is "Hito", Plotline is "Trama").
+- The Spanish copy is written for this site. It's Spanish from Spain, with "tú", and uses the app's own terms from `es-ES.json` on `feat/i18n-spanish` (Beat is "Hito", Plotline is "Trama").
 - Use Astro's i18n routing with `prefixDefaultLocale: false`, and content under `content/<locale>/`.
 - UI strings (header, footer, "Previous", "Next", "In development") come from one file per locale, never from inside components.
 - The header's language menu is always shown. Each entry links to **the same page in the other language**, so every page must exist in both; a missing one fails the build.

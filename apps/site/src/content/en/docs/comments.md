@@ -20,6 +20,8 @@ Commented text has a yellow highlight. Click it to open the conversation, write 
 
 Select the text and press the speech bubble in the toolbar.
 
+If you don't see the speech bubble or the pencil, switch on **Comments** and **Suggestions** in the [toolbar settings](/docs/toolbar).
+
 ## Suggest a change
 
 Press the pencil in the toolbar to start suggesting. New words appear in green and removed words in red. The original stays until you decide.

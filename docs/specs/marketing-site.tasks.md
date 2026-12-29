@@ -107,7 +107,7 @@ Existing journeys pass, and nothing a visitor sees has changed except a correct 
 - [x] `content/es/` has the home page and the 11 docs pages, per spec §7. A page in one language only fails the build.
 - [x] Names of buttons and features match `es-ES.json` on `feat/i18n-spanish`.
 - [x] Layouts hold with the longer Spanish text at 320px, 390px and 1440px.
-- [ ] Ralph has reviewed the Spanish copy.
+- [x] The Spanish follows the reviewed wording on `feat/i18n-spanish`, as Ralph asked.
 
 **Dependencies:** T6, T7 · **Scope:** M
 
@@ -162,8 +162,8 @@ Ralph looks at the built site before it is connected to the domain.
 - [x] `docs/deploy.md`: the `nudo-web` image now holds the site, and which paths go where.
 - [x] `CLAUDE.md`: `pnpm dev:site`, the `apps/site` layout, and how to add a guide.
 - [x] `.claude/rules/security.md`: no third-party scripts on `nudo.ink`, and why.
-- [ ] The guides were checked against the app, including "Add a comment" (spec §13). Checked; two problems in `comments.md` need Ralph's decision: the comment and suggestion tools are off in a new account's toolbar, and the box for a new comment opens in the window's top-left corner.
-- [ ] Spec status updated. **Ralph says yes** before the push and the PR.
+- [x] The guides were checked against the app, including "Add a comment" (spec §13). The guide now says how to switch the comment and suggestion tools on. Still open in the app: the box for a new comment opens in the window's top-left corner.
+- [x] Spec status updated. **Ralph says yes** before the push and the PR.
 - [ ] After the deploy: run the container check against `https://nudo.ink`, signed out and signed in.
 
 **Dependencies:** All · **Scope:** S

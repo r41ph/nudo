@@ -20,6 +20,8 @@ El texto comentado está resaltado en amarillo. Haz clic en él para abrir la co
 
 Selecciona el texto y pulsa el bocadillo de la barra de herramientas.
 
+Si no ves el bocadillo o el lápiz, activa **Comentarios** y **Sugerencias** en los [ajustes de la barra de herramientas](/es/docs/toolbar).
+
 ## Sugiere un cambio
 
 Pulsa el lápiz de la barra de herramientas para empezar a sugerir. Las palabras nuevas aparecen en verde y las eliminadas, en rojo. El original se queda hasta que decidas.

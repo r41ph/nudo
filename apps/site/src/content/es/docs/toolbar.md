@@ -12,7 +12,7 @@ card:
 
 ## Abre los ajustes
 
-Selecciona cualquier texto. El último icono de la barra, el de los dos controles deslizantes, abre **Selecciona las herramientas del editor**.
+Selecciona cualquier texto. El último icono de la barra, el de los dos controles deslizantes, abre **Selecciona herramientas de edición**.
 
 ![Cómo se abren los ajustes de la barra y se activan dos herramientas](../../../assets/media/clip-toolbar.mp4 'Activa una herramienta y se une a la barra.')
 

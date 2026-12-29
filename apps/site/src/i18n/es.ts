@@ -26,7 +26,7 @@ export const es: Strings = {
   pause: 'Pausar',
   scrollableBoard:
     'Tablero del argumento; se desplaza a los lados en pantallas pequeñas',
-  logIn: 'Entrar',
+  logIn: 'Iniciar sesión',
   openNudo: 'Abrir Nudo',
   language: 'Idioma',
   notFound: {
