@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { LoginPage } from '@web/features/auth/components/login-page';
 import { renderWithProviders, createStore } from '@web/test/test-utils';
 import { tokenAtom, userAtom } from '@web/features/auth/state/auth.store';
@@ -24,12 +25,35 @@ describe('LoginPage', () => {
     ).toBeInTheDocument();
   });
 
-  it('toggles to register mode', async () => {
+  it('toggles between the forms through the address, keeping what was typed', async () => {
     const user = userEvent.setup();
-    renderWithProviders(<LoginPage />);
-    await user.click(screen.getByText('Register'));
+    function Address() {
+      const navigate = useNavigate();
+      return (
+        <>
+          <output>{useLocation().pathname}</output>
+          <button onClick={() => navigate(-1)}>Back</button>
+        </>
+      );
+    }
+    renderWithProviders(
+      <>
+        <LoginPage />
+        <Address />
+      </>,
+      { initialRoute: '/login' }
+    );
+    await user.type(screen.getByLabelText('Email'), 'test@example.com');
+
+    await user.click(screen.getByRole('button', { name: 'Register' }));
+    expect(screen.getByRole('status')).toHaveTextContent('/register');
     expect(screen.getByText('Create Account')).toBeInTheDocument();
     expect(screen.getByLabelText(/Display Name/)).toBeInTheDocument();
+    expect(screen.getByLabelText('Email')).toHaveValue('test@example.com');
+
+    await user.click(screen.getByRole('button', { name: 'Back' }));
+    expect(screen.getByRole('status')).toHaveTextContent('/login');
+    expect(screen.queryByText('Create Account')).not.toBeInTheDocument();
   });
 
   it('submits login and updates atoms on success', async () => {

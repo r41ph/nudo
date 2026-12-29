@@ -1,0 +1,10 @@
+title: Cómo usar Nudo
+description: Guías breves con una imagen o un clip para cada paso.
+start:
+  heading: ¿Acabas de llegar?
+  text: Crea tu cuenta, oriéntate y escribe tu primer párrafo.
+  cta: Primeros pasos
+  clip:
+    src: clip-writing.mp4
+    alt: Un párrafo que se escribe y se guarda en Nudo
+guidesHeading: Guías

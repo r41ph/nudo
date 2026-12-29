@@ -1,0 +1,63 @@
+---
+import type { HastNode } from 'satteri';
+import Figure from '@site/components/figure.astro';
+import type { Locale } from '@site/i18n';
+import { slugify, textOf } from '@site/lib/markdown';
+
+interface Props {
+  nodes: HastNode[];
+  locale: Locale;
+}
+
+const CLASSES: Record<string, string> = {
+  h2: 'mt-[60px] mb-3 font-heading text-[28px] leading-[1.15] font-bold tracking-[-0.03em] text-balance',
+  p: 'max-w-[660px] text-prose text-pretty [p+&]:mt-3',
+  a: 'text-foreground underline',
+  strong: 'font-semibold',
+  em: 'italic',
+};
+
+const { nodes, locale } = Astro.props;
+
+/** Markdown wraps a picture in a paragraph, which can't hold a figure. */
+function pictureIn(node: HastNode) {
+  if (node.type !== 'element' || node.tagName !== 'p') return undefined;
+  const [child] = node.children;
+  if (child?.type !== 'element' || child.tagName !== 'img') return undefined;
+  return {
+    src: String(child.properties['src']),
+    alt: String(child.properties['alt'] ?? ''),
+    caption: child.properties['title']
+      ? String(child.properties['title'])
+      : undefined,
+  };
+}
+---
+
+{
+  nodes.map((node) => {
+    if (node.type === 'text') return node.value;
+    if (node.type !== 'element') {
+      throw new Error(
+        'Guides can only use Markdown. HTML would run on the same origin as the app.'
+      );
+    }
+    const picture = pictureIn(node);
+    if (picture) return <Figure {...picture} locale={locale} />;
+
+    const Tag = node.tagName as 'div';
+    const className = CLASSES[node.tagName];
+    if (!className) {
+      throw new Error(`Guides have no style for <${node.tagName}> yet.`);
+    }
+    return (
+      <Tag
+        class={className}
+        id={node.tagName === 'h2' ? slugify(textOf(node)) : undefined}
+        {...(node.tagName === 'a' && { href: node.properties['href'] })}
+      >
+        <Astro.self nodes={node.children} locale={locale} />
+      </Tag>
+    );
+  })
+}

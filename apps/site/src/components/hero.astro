@@ -1,0 +1,61 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ButtonLink from '@site/components/button-link.astro';
+import { findImage } from '@site/lib/media';
+
+type Props = CollectionEntry<'home'>['data']['hero'];
+
+const { heading, tagline, text, cta, drawing, stages } = Astro.props;
+const ROWS = [
+  'min-[701px]:row-start-2',
+  'min-[701px]:row-start-3',
+  'min-[701px]:row-start-4',
+];
+const wide = findImage('hero-tangle-wide.svg');
+const phone = findImage('hero-tangle-phone.svg');
+---
+
+<section
+  class="mx-auto flex max-w-[1280px] flex-wrap items-end justify-between gap-x-14 gap-y-8 px-8 pt-16 pb-12"
+>
+  <h1
+    class="flex-[999_1_640px] font-heading text-[clamp(44px,8.4vw,122px)] leading-[0.95] font-bold tracking-[-0.055em]"
+  >
+    {heading[0]}<br />{heading[1]}<span class="text-brand">.</span>
+  </h1>
+  <div class="max-w-[380px] flex-[1_1_300px] pb-2">
+    <p
+      class="mb-2.5 text-[21px] leading-[1.35] font-medium tracking-[-0.01em] text-balance"
+    >
+      {tagline[0]}<br />{tagline[1]}
+    </p>
+    <p class="mb-6 text-pretty text-muted-foreground">{text}</p>
+    <ButtonLink href="/register">{cta}</ButtonLink>
+  </div>
+</section>
+
+{/* The rows match where each thread ends in the wide drawing, and the columns in the phone one. */}
+<section
+  class="flex items-stretch max-[701px]:mx-auto max-[701px]:max-w-[440px] max-[701px]:flex-col"
+>
+  <picture class="min-w-0 flex-1">
+    <source
+      media="(max-width: 700px)"
+      srcset={phone.src}
+      width={phone.width}
+      height={phone.height}
+    />
+    <img
+      src={wide.src}
+      width={wide.width}
+      height={wide.height}
+      alt={drawing}
+      class="block h-auto w-full"
+    />
+  </picture>
+  <ol
+    class="grid shrink-0 grid-rows-[15.5fr_23fr_23fr_23fr_15.5fr] items-center pr-[clamp(14px,7.8vw,112px)] pl-[clamp(8px,1.3vw,20px)] text-[clamp(15px,1.95vw,28px)] leading-[1.1] font-semibold tracking-[-0.015em] whitespace-nowrap max-[701px]:grid-cols-3 max-[701px]:grid-rows-none max-[701px]:px-[4.6%] max-[701px]:pt-3 max-[701px]:justify-items-center max-[701px]:text-[clamp(13px,3.9vw,15px)]"
+  >
+    {stages.map((stage, index) => <li class={ROWS[index]}>{stage}</li>)}
+  </ol>
+</section>

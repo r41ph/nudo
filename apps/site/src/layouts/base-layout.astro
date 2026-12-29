@@ -1,0 +1,78 @@
+---
+import '@site/styles/global.css';
+import { Font } from 'astro:assets';
+import PageMeta from '@site/components/page-meta.astro';
+import SiteFooter from '@site/components/site-footer.astro';
+import SiteHeader from '@site/components/site-header.astro';
+import { getStrings, type Locale } from '@site/i18n';
+
+interface Props {
+  locale: Locale;
+  /** The page's address in the default language, such as `/docs`. */
+  path: string;
+  title: string;
+  description: string;
+  isHome?: boolean;
+  isNotFound?: boolean;
+}
+
+const {
+  locale,
+  path,
+  title,
+  description,
+  isHome = false,
+  isNotFound = false,
+} = Astro.props;
+const t = getStrings(locale);
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {
+      isNotFound ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <PageMeta
+          locale={locale}
+          path={path}
+          title={title}
+          description={description}
+        />
+      )
+    }
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {/* Runs before the header paints, so its button never changes in view. It only
+        asks whether the app's token exists: an expired one still ends at /login. */}
+    <script is:inline>
+      try {
+        if ('nudo_token' in localStorage) {
+          document.documentElement.dataset.signedIn = '';
+        }
+      } catch {
+        // Blocked storage counts as signed out.
+      }
+    </script>
+    <Font cssVariable="--face-geist" preload />
+    <Font cssVariable="--face-inter" preload />
+    <Font cssVariable="--face-newsreader" />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#content"
+      class="fixed top-3 left-3 z-20 -translate-y-20 rounded-md bg-primary px-4 py-3 text-primary-foreground hover:text-primary-foreground focus:translate-y-0"
+      >{t.skipToContent}</a
+    >
+    <SiteHeader locale={locale} path={path} />
+    {/* The page brings its own <main id="content">, which may sit beside a nav. */}
+    <div class="grow">
+      <slot />
+    </div>
+    <SiteFooter locale={locale} isHome={isHome} />
+  </body>
+</html>

@@ -1,0 +1,55 @@
+---
+import {
+  getStrings,
+  LOCALE_NAMES,
+  LOCALES,
+  localePath,
+  type Locale,
+} from '@site/i18n';
+
+interface Props {
+  locale: Locale;
+  path: string;
+}
+
+const { locale, path } = Astro.props;
+const t = getStrings(locale);
+---
+
+<details class="relative">
+  <summary
+    aria-label={`${t.language}: ${locale.toUpperCase()}, ${LOCALE_NAMES[locale]}`}
+    class="flex cursor-pointer items-center gap-1.5 px-[clamp(8px,1vw,14px)] py-[11px]"
+  >
+    {locale.toUpperCase()}
+    <svg
+      aria-hidden="true"
+      class="size-3.5"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg
+    >
+  </summary>
+  <ul
+    class="absolute top-[46px] right-0 z-10 min-w-[150px] rounded-[10px] border bg-popover p-1.5 shadow-lg"
+  >
+    {
+      LOCALES.map((other) => (
+        <li>
+          <a
+            href={localePath(other, path)}
+            lang={other}
+            hreflang={other}
+            aria-current={other === locale ? 'true' : undefined}
+            class="block rounded-md px-3 py-[11px] aria-[current]:bg-sidebar-accent"
+          >
+            {LOCALE_NAMES[other]}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</details>

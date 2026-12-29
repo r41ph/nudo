@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:site": "playwright test --config playwright.site.config.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

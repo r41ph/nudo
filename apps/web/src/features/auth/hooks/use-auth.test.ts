@@ -30,7 +30,7 @@ describe('useAuth', () => {
       });
     });
 
-    await waitFor(() => expect(mockNavigate).toHaveBeenCalledWith('/'));
+    await waitFor(() => expect(mockNavigate).toHaveBeenCalledWith('/app'));
     expect(queryClient.getQueryData(['documents'])).toBeUndefined();
   });
 });

@@ -53,6 +53,11 @@ paths:
 - `dangerouslySetInnerHTML`, `eval`, `new Function`, or assigning to
   `innerHTML` / `outerHTML`. The JWT lives in `localStorage`, so any XSS is
   account takeover. Lint fails on these in `apps/**`.
+- Third-party scripts, embeds or analytics on `nudo.ink`, including the
+  marketing site (`apps/site`). It shares its origin with the app, so any
+  script there can read the JWT. For the same reason: no `set:html`, no raw
+  HTML in guides, and the site only checks that the token exists, never its
+  value.
 - String-built SQL. Use parameters:
 
   ```ts

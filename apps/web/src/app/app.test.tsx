@@ -40,30 +40,40 @@ vi.mock('@web/features/home/components/home-page', () => ({
 }));
 
 describe('App routing', () => {
-  it('renders login page at /login', () => {
+  it('opens the sign-in form at /login', () => {
     renderWithProviders(<App />, { initialRoute: '/login' });
-    expect(screen.getByLabelText('Email')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Sign In' })).toBeInTheDocument();
+    expect(screen.queryByText('Create Account')).not.toBeInTheDocument();
   });
 
-  it('renders login page at /register', () => {
+  it('opens the register form at /register', () => {
     renderWithProviders(<App />, { initialRoute: '/register' });
-    expect(screen.getByLabelText('Email')).toBeInTheDocument();
+    expect(screen.getByText('Create Account')).toBeInTheDocument();
+    expect(screen.getByLabelText(/Display Name/)).toBeInTheDocument();
   });
 
-  it('sends / to the active project, inside the app shell', async () => {
-    renderWithProviders(<App />, { store: signedInStore(), initialRoute: '/' });
+  it.each(['/app', '/', '/login', '/register'])(
+    'sends a signed-in user at %s to the active project, inside the app shell',
+    async (initialRoute) => {
+      renderWithProviders(<App />, { store: signedInStore(), initialRoute });
 
-    await waitFor(() =>
-      expect(screen.getByTestId('home-page')).toBeInTheDocument()
-    );
-    expect(screen.getByTestId('app-layout')).toBeInTheDocument();
-    expect(screen.getByTestId('workspace-layout')).toBeInTheDocument();
-  });
+      await waitFor(() =>
+        expect(screen.getByTestId('home-page')).toBeInTheDocument()
+      );
+      expect(screen.getByTestId('app-layout')).toBeInTheDocument();
+      expect(screen.getByTestId('workspace-layout')).toBeInTheDocument();
+    }
+  );
 
-  it('sends a signed-out visitor at / to the login page', () => {
-    renderWithProviders(<App />, { initialRoute: '/' });
-    expect(screen.getByLabelText('Email')).toBeInTheDocument();
-  });
+  it.each(['/app', '/'])(
+    'sends a signed-out visitor at %s to the sign-in form',
+    (initialRoute) => {
+      renderWithProviders(<App />, { initialRoute });
+      expect(
+        screen.getByRole('button', { name: 'Sign In' })
+      ).toBeInTheDocument();
+    }
+  );
 
   it('renders the document page at /project/:projectId/document/:documentId', async () => {
     renderWithProviders(<App />, {

@@ -203,13 +203,13 @@ describe('useProjectMutations: delete', () => {
     );
   });
 
-  it('goes to / when no project is left', async () => {
+  it('goes to /app when no project is left', async () => {
     serveProjects([LAMP]);
     const { result } = await renderMutations(`/project/${LAMP.id}`);
 
     act(() => result.current.mutations.deleteProject.mutate(LAMP.id));
 
-    await waitFor(() => expect(result.current.location.pathname).toBe('/'));
+    await waitFor(() => expect(result.current.location.pathname).toBe('/app'));
   });
 
   it('stays in the project and toasts when the delete fails', async () => {

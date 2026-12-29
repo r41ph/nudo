@@ -1,0 +1,37 @@
+---
+import LanguageMenu from '@site/components/language-menu.astro';
+import Logo from '@site/components/logo.astro';
+import { getStrings, localePath, type Locale } from '@site/i18n';
+
+interface Props {
+  locale: Locale;
+  path: string;
+}
+
+const { locale, path } = Astro.props;
+const t = getStrings(locale);
+const buttonClass =
+  'ml-1.5 rounded-md border border-status-empty px-[clamp(14px,1.6vw,20px)] py-[11px] whitespace-nowrap';
+---
+
+<header
+  class="mx-auto flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-x-4 gap-y-3 px-[clamp(16px,4vw,32px)] py-6"
+>
+  <a href={localePath(locale, '/')} aria-label={t.logoLabel}>
+    <Logo tone="light" class="h-8 w-auto" />
+  </a>
+  <nav
+    aria-label={t.mainNav}
+    class="flex items-center gap-[clamp(0px,0.4vw,4px)] text-[15px] font-medium"
+  >
+    <a
+      href={localePath(locale, '/docs')}
+      class="px-[clamp(8px,1vw,14px)] py-[11px]">{t.docs}</a
+    >
+    <LanguageMenu locale={locale} path={path} />
+    <a href="/login" class:list={[buttonClass, 'signed-in:hidden']}>{t.logIn}</a>
+    <a href="/app" class:list={[buttonClass, 'hidden signed-in:block']}
+      >{t.openNudo}</a
+    >
+  </nav>
+</header>

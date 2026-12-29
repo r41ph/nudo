@@ -3,6 +3,7 @@
 ```bash
 pnpm dev                   # Start PostgreSQL (waits for healthy), then web + api in parallel
 pnpm dev:web               # Web only — no Docker needed
+pnpm dev:site              # Marketing site and docs only (port 4321)
 pnpm test:web              # Run web tests (Vitest)
 pnpm test:api              # Run API unit tests (fast, DB-free)
 pnpm test:api:int          # Run API integration tests (needs docker:up + test:db:setup)
@@ -10,7 +11,8 @@ pnpm test:db:setup         # Create/migrate the nudo_test database
 pnpm storybook             # UI component explorer (port 6006)
 pnpm test:storybook        # Every story under axe (Vitest browser mode)
 pnpm test:e2e a11y         # Logged-in pages and dialogs under axe (needs docker:up + test:db:setup)
-pnpm --filter @nudo/web build && pnpm test:lighthouse   # /login and /register under Lighthouse
+pnpm test:site             # Marketing site behind the production nginx config (needs docker:up + test:db:setup)
+pnpm --filter @nudo/web --filter @nudo/site build && pnpm test:lighthouse   # Public pages under Lighthouse
 pnpm lint                  # Lint entire monorepo (includes jsx-a11y)
 pnpm db:migrate            # Run pending migrations (requires docker:up)
 pnpm docker:up             # Start PostgreSQL and wait until it accepts connections
@@ -32,6 +34,28 @@ runbook are in [`docs/deploy.md`](docs/deploy.md). Two things to keep in mind:
 - When an app starts depending on another workspace package, that package's
   `package.json` and source have to be added to the app's Dockerfile `COPY`
   lines too.
+
+- The web image holds two builds, the app and the marketing site. A new
+  top-level path in the app must be added to `apps/web/nginx.conf`, or the
+  site answers it with a 404.
+
+## Marketing site
+
+`apps/site` is a static Astro site: the home page and the docs, in English and
+Spanish. It shares only `packages/ui/src/tailwind.css` with the app.
+
+- **Copy** lives in `src/content/<locale>/`; short interface strings in
+  `src/i18n/`.
+- **To add a guide,** create `src/content/<locale>/docs/<slug>.md` in every
+  language, or the build fails. The sidebar, previous/next links, docs home and
+  sitemap pick it up. Guides are plain Markdown: raw HTML fails the build.
+- **Pictures** go in `src/assets/media/` and use normal Markdown image syntax,
+  with the title as the caption. An `.mp4` becomes a clip and needs a
+  `<name>.poster.webp` beside it. `src/lib/media.ts` sets how each one looks on
+  phones.
+- **In development,** links to the app redirect to port 5173. The two dev
+  servers don't share storage, so the header always says **Log in** there; use
+  `pnpm test:site` to see it signed in.
 
 ## Feature Workflow
 
@@ -113,6 +137,7 @@ is the _what/why_, the implementation is the _how_.
 
 - `#api/*` → `apps/api/src/*`
 - `@web/*` → `apps/web/src/*`
+- `@site/*` → `apps/site/src/*`
 - `@ui/*` → `packages/ui/src/*`
 
 Always use these; never use relative paths across packages.

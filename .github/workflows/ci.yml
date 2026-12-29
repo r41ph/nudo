@@ -167,6 +167,10 @@ jobs:
       - name: Logged-in pages and dialogs
         run: pnpm test:e2e a11y
 
+      # Builds both apps and serves them behind the production nginx config.
+      - name: Marketing site
+        run: pnpm test:site
+
   lighthouse:
     name: Accessibility (Lighthouse)
     runs-on: ubuntu-latest
@@ -191,8 +195,8 @@ jobs:
       - name: Install Chromium
         run: pnpm --filter @nudo/e2e exec playwright install --with-deps chromium
 
-      - name: Build web app
-        run: pnpm --filter @nudo/web build
+      - name: Build web app and marketing site
+        run: pnpm --filter @nudo/web --filter @nudo/site build
 
       - name: Public pages
         run: pnpm test:lighthouse

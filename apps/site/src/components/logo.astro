@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import logoDark from '@site/assets/media/logo-dark.svg';
+import logoLight from '@site/assets/media/logo-light.svg';
+
+interface Props {
+  tone: 'light' | 'dark';
+  alt?: string;
+  class?: string;
+}
+
+const { tone, alt = '', class: className } = Astro.props;
+---
+
+<Image
+  src={tone === 'light' ? logoLight : logoDark}
+  alt={alt}
+  loading="eager"
+  class={className}
+/>

@@ -1,0 +1,19 @@
+---
+interface Props {
+  href: string;
+  /** Light on the dark band, dark everywhere else. */
+  tone?: 'dark' | 'light';
+}
+
+const { href, tone = 'dark' } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={[
+    'inline-block rounded-md px-6 py-3.5 leading-[1.6] font-medium',
+    tone === 'dark'
+      ? 'bg-primary text-primary-foreground hover:bg-prose hover:text-primary-foreground'
+      : 'bg-background text-foreground hover:bg-secondary hover:text-foreground',
+  ]}><slot /></a
+>

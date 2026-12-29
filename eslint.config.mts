@@ -17,6 +17,7 @@ export default defineConfig([
       '**/.next/**',
       '**/coverage/**',
       '**/.cache/**',
+      '**/.astro/**',
       '**/storybook-static/**',
       // Design-handoff prototypes: visual reference only, not linted.
       'docs/**',

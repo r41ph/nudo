@@ -12,6 +12,14 @@ serves these domains:
 The Dokploy configuration lives in its UI, not in git. This file is the record
 of it. Background and decisions: [`docs/specs/deploy-dokploy.md`](specs/deploy-dokploy.md).
 
+The `nudo-web` image holds two static builds. `apps/web/nginx.conf` decides
+which one answers:
+
+| Path | Build |
+| --- | --- |
+| `/login`, `/register`, `/app`, `/project/*`, `/assets/*` | The app (`apps/web`) |
+| Everything else, including `404`s | The marketing site and docs (`apps/site`) |
+
 ## How a deploy behaves
 
 - **Auto-deploy:** a push to `main` rebuilds both apps.
@@ -21,6 +29,9 @@ of it. Background and decisions: [`docs/specs/deploy-dokploy.md`](specs/deploy-d
   failed. Check the `nudo-api` logs in Dokploy.
 - **API URL:** `VITE_API_URL` is baked into the web build. If the API domain
   changes, redeploy `nudo-web` after updating its build argument.
+- **Fonts:** the site's build downloads its fonts from Google and serves them
+  from our own domain. If Google Fonts can't be reached, the `nudo-web` build
+  fails and the running version stays up. Redeploy later.
 - **Data:** it lives in the Postgres service's volume, not in the app
   containers, so redeploying or rebuilding the apps never touches it.
 
@@ -96,6 +107,7 @@ reachable Postgres.
 ## Keeping the Dockerfiles in sync
 
 Each Dockerfile copies only the manifests and sources of its app and the
-workspace packages it depends on. The web image copies `packages/ui`. If an app
+workspace packages it depends on. The web image copies `apps/site` and
+`packages/ui`. If an app
 starts depending on another workspace package, add that package's
 `package.json` and source to the app's Dockerfile, or the image build fails.

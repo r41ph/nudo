@@ -1,0 +1,36 @@
+---
+import Logo from '@site/components/logo.astro';
+import { getStrings, localePath, type Locale } from '@site/i18n';
+
+interface Props {
+  locale: Locale;
+  isHome: boolean;
+}
+
+const { locale, isHome } = Astro.props;
+const t = getStrings(locale);
+---
+
+<footer
+  class:list={[
+    isHome ? 'bg-primary text-primary-foreground' : 'mt-28 text-muted-foreground',
+  ]}
+>
+  <div class="mx-auto max-w-[1280px] px-[clamp(16px,4vw,32px)] pb-8">
+    <div
+      class:list={[
+        'flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t pt-6 text-sm',
+        isHome && 'border-primary-foreground/15',
+      ]}
+    >
+      <Logo tone={isHome ? 'dark' : 'light'} alt="nudo" class="h-6 w-auto" />
+      <a
+        href={localePath(locale, isHome ? '/docs' : '/')}
+        class:list={[
+          'py-2.5 underline',
+          isHome && 'text-primary-foreground/75 hover:text-primary-foreground',
+        ]}>{isHome ? t.docs : t.home}</a
+      >
+    </div>
+  </div>
+</footer>
