@@ -4,7 +4,8 @@ import { toast } from 'sonner';
 import { afterAll, afterEach, beforeAll, beforeEach, vi } from 'vitest';
 import { server } from '@web/test/mocks/server';
 import { installMatchMedia } from '@web/test/media';
-import { DEFAULT_LOCALE, i18n } from '@web/shared/lib/i18n';
+import { i18n } from '@web/shared/lib/i18n';
+import { DEFAULT_LOCALE } from '@web/shared/lib/locale';
 
 // Typed keys can't catch a missing value: TypeScript reads JSON strings as
 // plain `string`, so it never sees their placeholders.

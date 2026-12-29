@@ -5,6 +5,7 @@ import { graphql, HttpResponse } from 'msw';
 import { toast } from 'sonner';
 import { useProjectMutations } from '@web/features/project/hooks/use-project-mutations';
 import { useProjects } from '@web/shared/hooks/use-projects';
+import { i18n } from '@web/shared/lib/i18n';
 import { server } from '@web/test/mocks/server';
 import { MOCK_NEW_PROJECT_ID, MOCK_PROJECT } from '@web/test/mocks/fixtures';
 import { renderHookWithProviders } from '@web/test/test-utils';
@@ -67,7 +68,11 @@ afterEach(() => {
 });
 
 describe('useProjectMutations: create', () => {
-  it('creates the project and opens it', async () => {
+  it.each([
+    ['en-GB', { chapterTitle: 'Chapter One', documentTitle: 'Untitled' }],
+    ['es-ES', { chapterTitle: 'Capítulo uno', documentTitle: 'Sin título' }],
+  ])('creates the project in %s and opens it', async (locale, titles) => {
+    await i18n.changeLanguage(locale);
     const variables = vi.fn();
     server.use(
       graphql.mutation('CreateProject', ({ variables: vars }) => {
@@ -90,7 +95,7 @@ describe('useProjectMutations: create', () => {
         `/project/${MOCK_NEW_PROJECT_ID}`
       )
     );
-    expect(variables).toHaveBeenCalledWith({ title: 'The Lamp' });
+    expect(variables).toHaveBeenCalledWith({ title: 'The Lamp', ...titles });
   });
 
   it('stays put and toasts when creation fails', async () => {

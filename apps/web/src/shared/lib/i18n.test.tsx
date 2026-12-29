@@ -1,5 +1,5 @@
 import { act, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   Dialog,
   DialogContent,
@@ -13,6 +13,33 @@ describe('i18n', () => {
   it('has its strings as soon as the module is imported', () => {
     expect(i18n.language).toBe('en-GB');
     expect(i18n.t('common.close')).toBe('Close');
+  });
+
+  describe('on load', () => {
+    beforeEach(() => vi.resetModules());
+    afterEach(() => vi.restoreAllMocks());
+
+    it.each([
+      ['the stored choice', 'es-ES', ['en-GB'], 'es-ES'],
+      ['the browser, without a choice', null, ['es-MX'], 'es-ES'],
+      ['the browser, for an old stored user', undefined, ['es-MX'], 'es-ES'],
+    ])('starts in the language of %s', async (_, locale, browser, expected) => {
+      vi.spyOn(navigator, 'languages', 'get').mockReturnValue(browser);
+      localStorage.setItem('nudo_user', JSON.stringify({ id: 'u1', locale }));
+
+      const loaded = await import('@web/shared/lib/i18n');
+
+      expect(loaded.i18n.language).toBe(expected);
+      expect(document.documentElement).toHaveAttribute('lang', expected);
+    });
+  });
+
+  it('keeps the lang of the page in step', async () => {
+    await i18n.changeLanguage('es-ES');
+    expect(document.documentElement).toHaveAttribute('lang', 'es-ES');
+
+    await i18n.changeLanguage('en-GB');
+    expect(document.documentElement).toHaveAttribute('lang', 'en-GB');
   });
 
   // Fails if packages/ui resolves its own copy of react-i18next.

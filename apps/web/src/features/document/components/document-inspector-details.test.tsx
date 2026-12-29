@@ -305,7 +305,7 @@ describe('DocumentInspector — save status', () => {
     const { user } = setup();
 
     await user.click(screen.getByRole('button', { name: 'Status: Drafting' }));
-    await user.click(await screen.findByRole('menuitem', { name: 'Planned' }));
+    await user.click(await screen.findByRole('menuitem', { name: 'To write' }));
 
     expect(await screen.findByRole('status')).toHaveTextContent('Saved');
   });

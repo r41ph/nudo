@@ -60,6 +60,20 @@ export const EmptyStatusDot = memo(function EmptyStatusDot() {
   );
 });
 
+function SelectedMark() {
+  const { t } = useTranslation();
+  return (
+    <>
+      <Icon
+        name="check"
+        decorative
+        className="size-3.5 text-accent-foreground"
+      />{' '}
+      <span className="sr-only">{t('status.selected')}</span>
+    </>
+  );
+}
+
 export const StatusMenuItems = memo(function StatusMenuItems({
   status,
   onChange,
@@ -79,17 +93,13 @@ export const StatusMenuItems = memo(function StatusMenuItems({
         >
           <StatusDot status={value} />
           <span className="flex-1">{t(STATUS_LABEL_KEYS[value])}</span>
-          {value === status && (
-            <Icon name="check" className="size-3.5 text-accent-foreground" />
-          )}
+          {value === status && <SelectedMark />}
         </DropdownMenuItem>
       ))}
       <DropdownMenuItem onSelect={() => onChange(null)} className="gap-2">
         <EmptyStatusDot />
         <span className="flex-1">{t('status.none')}</span>
-        {status === null && (
-          <Icon name="check" className="size-3.5 text-accent-foreground" />
-        )}
+        {status === null && <SelectedMark />}
       </DropdownMenuItem>
     </>
   );

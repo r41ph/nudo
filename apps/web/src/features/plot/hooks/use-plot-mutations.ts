@@ -125,9 +125,18 @@ export function usePlotMutations(projectId: string) {
   const queryKey = plotQueryKey(projectId);
   const currentPlot = () => queryClient.getQueryData<Plot>(queryKey);
 
-  // Pessimistic: it fills an empty board with rows only the server names.
+  // Pessimistic: only the server knows the ids of the rows it creates.
   const startPlot = useMutation({
-    mutationFn: () => graphqlClient.request(START_PLOT, { projectId }),
+    mutationFn: () =>
+      graphqlClient.request(START_PLOT, {
+        projectId,
+        plotlineName: i18n.t('starter.plotline'),
+        beatNames: [
+          i18n.t('starter.beats.beginning'),
+          i18n.t('starter.beats.middle'),
+          i18n.t('starter.beats.end'),
+        ],
+      }),
     onError: showSaveError,
     onSettled: () => queryClient.invalidateQueries({ queryKey }),
   });

@@ -42,7 +42,11 @@ export const AddNodeMenu = memo(function AddNodeMenu({
             onSelect={() => onAdd(kind)}
             className="gap-2.5"
           >
-            <Icon name={icon} className="size-4 text-muted-foreground" />
+            <Icon
+              name={icon}
+              decorative
+              className="size-4 text-muted-foreground"
+            />
             <span className="text-[13px]">{t(`outline.kind.${kind}`)}</span>
           </DropdownMenuItem>
         ))}

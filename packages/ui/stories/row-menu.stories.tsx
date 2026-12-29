@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { expect, within } from 'storybook/test';
+import { expect, waitFor, within } from 'storybook/test';
 import { RowMenu } from '@web/features/outline/components/row-menu';
 import { openMenuException } from './helpers/menu';
 
@@ -90,9 +90,9 @@ const openMoveTo: Story['play'] = async (context) => {
   await context.userEvent.click(
     await body.findByRole('menuitem', { name: 'Move to…' })
   );
-  await expect(
-    await body.findByRole('menu', { name: 'Move to…' })
-  ).toBeVisible();
+  const submenu = await body.findByRole('menu', { name: 'Move to…' });
+  // It starts its fade-in at opacity 0, which counts as not visible.
+  await waitFor(() => expect(submenu).toBeVisible());
 };
 
 export const MoveToOpen: Story = {

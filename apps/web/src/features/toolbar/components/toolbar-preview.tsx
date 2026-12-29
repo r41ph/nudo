@@ -10,7 +10,7 @@ interface ToolbarPreviewProps {
 
 export function ToolbarPreview({ enabledTools }: ToolbarPreviewProps) {
   return (
-    <div className="toolbar-preview flex justify-start gap-4 my-4 p-2 border border-border rounded-md shrink-0 shadow-md">
+    <div className="toolbar-preview flex flex-wrap justify-start gap-4 my-4 p-2 border border-border rounded-md shrink-0 shadow-md">
       {Object.keys(TOOLBAR_TOOLS)
         .filter((toolName) => enabledTools.includes(toolName))
         .map((toolName) => {
@@ -18,16 +18,17 @@ export function ToolbarPreview({ enabledTools }: ToolbarPreviewProps) {
             <Icon
               key={toolName}
               name={toolName as IconName}
-              className="my-auto"
+              decorative
+              className="my-auto shrink-0"
             />
           ) : (
             <div
               className="flex h-7 items-center gap-1 rounded-md bg-muted/60 p-0"
               key={toolName}
             >
-              <Icon name="minus" className="my-auto mr-1" />
+              <Icon name="minus" decorative className="my-auto mr-1" />
               <span className="mx-1">16</span>
-              <Icon name="plus" className="my-auto ml-1" />
+              <Icon name="plus" decorative className="my-auto ml-1" />
             </div>
           );
         })}

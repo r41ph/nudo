@@ -2,6 +2,7 @@
 // these values, so renaming one also means renaming its key in the locales.
 export const API_ERROR = {
   MISSING_CREDENTIALS: 'missing_credentials',
+  UNSUPPORTED_LOCALE: 'unsupported_locale',
   MALFORMED_JSON: 'malformed_json',
   INVALID_CREDENTIALS: 'invalid_credentials',
   MISSING_TOKEN: 'missing_token',

@@ -15,6 +15,7 @@ import {
 import { SidebarFooter } from '@ui/components/ui/sidebar';
 import { userAtom } from '@web/features/auth/state/auth.store';
 import { useLogout } from '@web/features/auth/hooks/use-logout';
+import { LanguageSubmenu } from '@web/features/language/components/language-submenu';
 import {
   ProjectDialogs,
   ProjectsSubmenu,
@@ -126,6 +127,7 @@ export function SidebarFooterActions() {
               onAction={(dialog) => (pendingDialog.current = dialog)}
               itemClassName={ACCOUNT_MENU_ITEM}
             />
+            <LanguageSubmenu itemClassName={ACCOUNT_MENU_ITEM} />
             {UNWIRED.map(({ labelKey, icon }) => (
               <DropdownMenuItem
                 key={labelKey}

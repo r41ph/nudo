@@ -89,8 +89,18 @@ const DELETE_BEAT = `
 `;
 
 const START_PLOT = `
-  mutation ($projectId: UUID!) {
-    startPlot(input: { plotProjectId: $projectId }) {
+  mutation (
+    $projectId: UUID!
+    $plotlineName: String = "Main plot"
+    $beatNames: [String] = ["Beginning", "Middle", "End"]
+  ) {
+    startPlot(
+      input: {
+        plotProjectId: $projectId
+        plotlineName: $plotlineName
+        beatNames: $beatNames
+      }
+    ) {
       clientMutationId
     }
   }
@@ -345,11 +355,19 @@ describe('plot beats: generic CRUD', () => {
 });
 
 describe('start_plot', () => {
-  it('creates "Main plot" and Beginning, Middle, End', async () => {
+  it('creates the plotline and the beats, in order, with the given names', async () => {
     const user = await createUser();
     const projectId = await getProjectId(user);
 
-    const res = await graphql(START_PLOT, { projectId }, user.token);
+    const res = await graphql(
+      START_PLOT,
+      {
+        projectId,
+        plotlineName: 'Trama principal',
+        beatNames: ['Planteamiento', 'Nudo', 'Desenlace'],
+      },
+      user.token
+    );
 
     expect(res.errors).toBeUndefined();
     const pool = getTestPool();
@@ -358,7 +376,12 @@ describe('start_plot', () => {
       [projectId]
     );
     expect(plotlines.rows).toEqual([
-      { name: 'Main plot', color: 'color1', position: 0, user_id: user.id },
+      {
+        name: 'Trama principal',
+        color: 'color1',
+        position: 0,
+        user_id: user.id,
+      },
     ]);
     const beats = await pool.query(
       `SELECT name, position FROM plot_beats
@@ -366,10 +389,27 @@ describe('start_plot', () => {
       [projectId]
     );
     expect(beats.rows).toEqual([
-      { name: 'Beginning', position: 0 },
-      { name: 'Middle', position: 1 },
-      { name: 'End', position: 2 },
+      { name: 'Planteamiento', position: 0 },
+      { name: 'Nudo', position: 1 },
+      { name: 'Desenlace', position: 2 },
     ]);
+  });
+
+  it.each([
+    ['an empty list of beats', { beatNames: [] }],
+    ['no list of beats', { beatNames: null }],
+    ['a beat without a name', { beatNames: ['Beginning', null] }],
+    ['a blank beat name', { beatNames: ['Beginning', ' '] }],
+    ['no plotline name', { plotlineName: null }],
+  ])('rejects %s and creates nothing', async (_, names) => {
+    const user = await createUser();
+    const projectId = await getProjectId(user);
+
+    const res = await graphql(START_PLOT, { projectId, ...names }, user.token);
+
+    expect(res.errors).toBeDefined();
+    expect(await countIn('plotlines', projectId)).toBe(0);
+    expect(await countIn('plot_beats', projectId)).toBe(0);
   });
 
   it('does nothing when the project already has a plotline', async () => {
@@ -704,7 +744,7 @@ describe('RLS: plotlines and beats', () => {
 
     const res = await graphql(START_PLOT, { projectId }, userB.token);
 
-    expect(res.errors).toBeDefined();
+    expect(res.errors?.[0].message).toBe('project not found');
     expect(await countIn('plotlines', projectId)).toBe(0);
     expect(await countIn('plot_beats', projectId)).toBe(0);
   });

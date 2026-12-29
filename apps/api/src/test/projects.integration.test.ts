@@ -7,8 +7,14 @@ import { graphql } from './graphql.js';
 import { createUser, type SeededUser } from './seed.js';
 
 const CREATE_PROJECT = `
-  mutation ($title: String!) {
-    createProject(input: { projectTitle: $title }) {
+  mutation ($title: String!, $chapterTitle: String, $documentTitle: String) {
+    createProject(
+      input: {
+        projectTitle: $title
+        chapterTitle: $chapterTitle
+        documentTitle: $documentTitle
+      }
+    ) {
       project {
         id
         title
@@ -104,12 +110,20 @@ async function projectIdOf(documentId: string): Promise<string | undefined> {
 }
 
 describe('create_project', () => {
-  it('returns the project and seeds "Chapter One" containing "Untitled"', async () => {
+  it('returns the project and seeds a chapter holding a document, with the given titles', async () => {
     const user = await createUser();
 
     const res = await graphql<{
       createProject: { project: { id: string; title: string } };
-    }>(CREATE_PROJECT, { title: 'The Lamp' }, user.token);
+    }>(
+      CREATE_PROJECT,
+      {
+        title: 'The Lamp',
+        chapterTitle: 'Capítulo uno',
+        documentTitle: 'Sin título',
+      },
+      user.token
+    );
 
     expect(res.errors).toBeUndefined();
     const project = res.data!.createProject.project;
@@ -130,16 +144,47 @@ describe('create_project', () => {
     const [chapter, doc] = rows;
     expect(chapter).toMatchObject({
       kind: 'folder',
-      title: 'Chapter One',
+      title: 'Capítulo uno',
       parent_id: null,
       user_id: user.id,
     });
     expect(doc).toMatchObject({
       kind: 'document',
-      title: 'Untitled',
+      title: 'Sin título',
       parent_id: chapter.id,
       user_id: user.id,
     });
+  });
+
+  it.each(['chapterTitle', 'documentTitle'])(
+    'creates nothing without %s',
+    async (missing) => {
+      const user = await createUser();
+      const titles = { chapterTitle: 'Chapter', documentTitle: 'Document' };
+
+      const res = await graphql(
+        CREATE_PROJECT,
+        { title: 'The Lamp', ...titles, [missing]: null },
+        user.token
+      );
+
+      expect(res.errors).toBeDefined();
+      const { rows } = await getTestPool().query<{ title: string }>(
+        'SELECT title FROM projects WHERE user_id = $1',
+        [user.id]
+      );
+      expect(rows.map((p) => p.title)).not.toContain('The Lamp');
+    }
+  );
+
+  it('fails when nobody is signed in', async () => {
+    const res = await graphql(CREATE_PROJECT, {
+      title: 'The Lamp',
+      chapterTitle: 'Chapter',
+      documentTitle: 'Document',
+    });
+
+    expect(res.errors?.[0].message).toBe('not authenticated');
   });
 });
 

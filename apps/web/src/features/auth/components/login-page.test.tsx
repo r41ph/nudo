@@ -1,10 +1,11 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
 import { LoginPage } from '@web/features/auth/components/login-page';
 import { renderWithProviders, createStore } from '@web/test/test-utils';
 import { tokenAtom, userAtom } from '@web/features/auth/state/auth.store';
+import { i18n } from '@web/shared/lib/i18n';
 import { server } from '@web/test/mocks/server';
 
 describe('LoginPage', () => {
@@ -85,6 +86,35 @@ describe('LoginPage', () => {
     expect(
       await screen.findByText('Email already registered')
     ).toBeInTheDocument();
+  });
+
+  it('registers with the language of the page', async () => {
+    await i18n.changeLanguage('es-ES');
+    const sent = vi.fn();
+    server.use(
+      http.post('*/auth/register', async ({ request }) => {
+        sent(await request.json());
+        return HttpResponse.json({ error: 'internal_error' }, { status: 500 });
+      })
+    );
+    const user = userEvent.setup();
+    renderWithProviders(<LoginPage />);
+
+    await user.click(screen.getByText('Registrarse'));
+    await user.type(
+      screen.getByLabelText('Correo electrónico'),
+      'nueva@example.com'
+    );
+    await user.type(screen.getByLabelText('Contraseña'), 'password123');
+    await user.click(screen.getByRole('button', { name: 'Registrarse' }));
+
+    await waitFor(() =>
+      expect(sent).toHaveBeenCalledWith({
+        email: 'nueva@example.com',
+        password: 'password123',
+        locale: 'es-ES',
+      })
+    );
   });
 
   it('shows the generic message when the response is not JSON', async () => {

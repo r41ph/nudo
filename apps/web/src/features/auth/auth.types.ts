@@ -7,11 +7,17 @@ export interface LoginParams {
 
 export interface RegisterParams extends LoginParams {
   displayName?: string;
+  locale: string;
 }
 
 export interface AuthResponse {
   token: string;
-  user: { id: string; email: string; displayName: string | null };
+  user: {
+    id: string;
+    email: string;
+    displayName: string | null;
+    locale: string | null;
+  };
 }
 
 export type AuthErrorReason =
