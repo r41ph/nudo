@@ -91,7 +91,10 @@ up, ask before removing it.
    `git fetch --prune`. `git push --delete` fails on the pre-push hook; don't
    work around it with `--no-verify`.
 6. `git pull --ff-only` on `main`.
-7. `pnpm install --frozen-lockfile`.
+7. `pnpm install --frozen-lockfile`, then `pnpm typecheck`. An install over an
+   older `node_modules` can leave a package out. If the typecheck can't find a
+   package, delete every workspace's `node_modules`, install again and recheck.
+   Report any other type error instead of fixing it.
 8. `pnpm docker:up` if Postgres isn't running, then `pnpm db:migrate` (`nudo`)
    and `pnpm test:db:setup` (`nudo_test`). Local databases only: production
    migrates itself on deploy.
