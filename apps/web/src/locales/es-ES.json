@@ -84,7 +84,7 @@
       "increase": "Aumentar tamaño de letra"
     },
     "label": "Contenido del documento",
-    "placeholder": "Escribe...",
+    "placeholder": "Puedes escribir aquí...",
     "tooltip": {
       "align": "Alinear",
       "blockquote": "Cita ({{shortcut}})",
@@ -338,7 +338,7 @@
     "title": "Título",
     "titleRequired": "Escribe un título.",
     "titleSaveError": "No se ha podido guardar el título. Inténtalo de nuevo.",
-    "typeTitleToConfirm": "Escribe el título para confirmar"
+    "typeTitleToConfirm": "Escribe el título para confirmar la eliminación"
   },
   "saveBar": {
     "error": "Error al guardar",
@@ -414,8 +414,8 @@
     "with": "por:"
   },
   "toolbar": {
-    "dialogDescription": "Selecciona las herramientas que quieres tener en la barra del editor.",
-    "dialogHeading": "Selecciona las herramientas del editor",
+    "dialogDescription": "Selecciona las herramientas que quieras tener en la barra de edición.",
+    "dialogHeading": "Selecciona herramientas de edición",
     "tools": {
       "blockquote": "Cita",
       "bold": "Negrita",
