@@ -408,7 +408,7 @@ describe('usePlotMutations: start plot', () => {
   });
 
   it.each([
-    ['en-GB', 'Main plot', ['Beginning', 'Middle', 'End']],
+    ['en-GB', 'Main plot', ['Setup', 'Confrontation', 'Resolution']],
     ['es-ES', 'Trama principal', ['Planteamiento', 'Nudo', 'Desenlace']],
   ])(
     'names the first plotline and beats in %s',

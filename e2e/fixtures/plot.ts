@@ -12,7 +12,7 @@ export function graphqlOperation(page: Page, operation: string) {
 
 /**
  * Sign in as a fresh user and start their plot, which seeds one plotline
- * ("Main plot") and three beats (Beginning, Middle, End).
+ * ("Main plot") and three beats (Setup, Confrontation, Resolution).
  */
 export async function signInAndStartPlot(
   page: Page,
@@ -31,9 +31,9 @@ export async function signInAndStartPlot(
   await page.getByRole('button', { name: 'Start plot' }).click();
   const board = page.getByRole('table', { name: 'Plot board' });
   await expect(board.getByRole('columnheader')).toHaveText([
-    'Beginning',
-    'Middle',
-    'End',
+    'Setup',
+    'Confrontation',
+    'Resolution',
   ]);
   return board;
 }
