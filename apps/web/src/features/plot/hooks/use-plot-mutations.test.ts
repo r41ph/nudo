@@ -7,6 +7,7 @@ import { usePlotMutations } from '@web/features/plot/hooks/use-plot-mutations';
 import { PLOT_SAVE_ERROR_ID } from '@web/features/plot/constants/plot.constants';
 import { cellKey, groupCardsByCell } from '@web/features/plot/lib/plot.utils';
 import type { PlotCard } from '@web/features/plot/plot.types';
+import { i18n } from '@web/shared/lib/i18n';
 import { server } from '@web/test/mocks/server';
 import {
   MOCK_PLOT_CARDS,
@@ -405,6 +406,32 @@ describe('usePlotMutations: start plot', () => {
       expect(result.current.plot.data!.beats).toHaveLength(3)
     );
   });
+
+  it.each([
+    ['en-GB', 'Main plot', ['Beginning', 'Middle', 'End']],
+    ['es-ES', 'Trama principal', ['Planteamiento', 'Nudo', 'Desenlace']],
+  ])(
+    'names the first plotline and beats in %s',
+    async (locale, plotlineName, beatNames) => {
+      await i18n.changeLanguage(locale);
+      const sent = vi.fn();
+      server.use(
+        graphql.mutation('StartPlot', ({ variables }) => {
+          sent(variables);
+          return HttpResponse.json({
+            data: { startPlot: { clientMutationId: null } },
+          });
+        })
+      );
+      const { result } = await renderPlot();
+
+      await act(() => result.current.mutations.startPlot.mutateAsync());
+
+      expect(sent).toHaveBeenCalledWith(
+        expect.objectContaining({ plotlineName, beatNames })
+      );
+    }
+  );
 
   it('shows the save error when it fails', async () => {
     server.use(failing('StartPlot'));

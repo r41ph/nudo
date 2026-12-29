@@ -2,6 +2,7 @@ export const MOCK_USER = {
   id: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
   email: 'test@example.com',
   displayName: 'Test User',
+  locale: null,
 };
 
 export const MOCK_TOKEN = 'fake-jwt-token-for-testing';

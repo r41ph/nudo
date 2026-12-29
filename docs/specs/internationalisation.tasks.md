@@ -144,13 +144,13 @@ Rules for every strings task (4–7):
 ### Task 9: Spanish file
 
 **Acceptance criteria:**
-- [ ] The language files test comes first and fails for a missing key, an extra key, a different placeholder and an empty value.
-- [ ] `es-ES.json` is complete, uses "tú" and follows the spec's terms.
-- [ ] Storybook has a toolbar control to view any story in Spanish. The axe run stays in English.
+- [x] The language files test comes first and fails for a missing key, an extra key, a different placeholder and an empty value.
+- [x] `es-ES.json` is complete, uses "tú" and follows the spec's terms.
+- [x] Storybook has a toolbar control to view any story in Spanish. The axe run stays in English.
 - [ ] **The user reviews the Spanish text before the PR is opened.**
 
 **Verification:**
-- [ ] `pnpm test:web locales`
+- [x] `pnpm test:web locales`
 
 **Files:** `apps/web/src/locales/es-ES.json`, a test beside it, `shared/lib/i18n.ts`, `packages/ui/.storybook/preview.js`
 **Scope:** M
@@ -158,14 +158,14 @@ Rules for every strings task (4–7):
 ### Task 10: `users.locale` and `set_locale`
 
 **Acceptance criteria:**
-- [ ] Integration tests first: `set_locale` sets a value, clears it with null, rejects a malformed one, and fails when nobody is signed in.
-- [ ] RLS tests: user B can't read or change user A's `locale`. They fail with the policy disabled.
-- [ ] Migration adds the nullable column, the format `CHECK` and the function, which runs with the caller's rights.
-- [ ] `/auth/login` and `/auth/register` return `user.locale`.
+- [x] Integration tests first: `set_locale` sets a value, clears it with null, rejects a malformed one, and fails when nobody is signed in.
+- [x] RLS tests: user B can't read or change user A's `locale`. They fail with the policy disabled.
+- [x] Migration adds the nullable column, the format `CHECK` and the function, which runs with the caller's rights.
+- [x] `/auth/login` and `/auth/register` return `user.locale`.
 
 **Verification:**
-- [ ] `pnpm db:migrate` and `pnpm test:db:setup` run cleanly
-- [ ] `pnpm test:api:int locale auth`
+- [x] `pnpm db:migrate` and `pnpm test:db:setup` run cleanly
+- [x] `pnpm test:api:int locale auth`
 
 **Files:** `apps/api/src/db/migrations/029_user-locale.ts`, `apps/api/src/auth/routes.ts`, a new integration test
 **Scope:** S
@@ -173,15 +173,15 @@ Rules for every strings task (4–7):
 ### Task 11: Starter content
 
 **Acceptance criteria:**
-- [ ] Integration tests first: `/auth/register` with `es-ES` creates Spanish content and leaves `users.locale` null; without `locale` it creates English content; with an unsupported or non-string value it returns `400 unsupported_locale` and creates no user.
-- [ ] `starter-content.ts` replaces `welcome-document.ts`, with project title, chapter title and welcome document per language, and word counts taken from the text.
-- [ ] `create_project` and `start_plot` take the names as required arguments. `start_plot` rejects an empty list of beats. Both keep their ownership checks, and their RLS tests still pass.
-- [ ] The web app sends the names from the language files, and the page's language when registering.
-- [ ] Spanish beats are Planteamiento, Nudo, Desenlace.
+- [x] Integration tests first: `/auth/register` with `es-ES` creates Spanish content and leaves `users.locale` null; without `locale` it creates English content; with an unsupported or non-string value it returns `400 unsupported_locale` and creates no user.
+- [x] `starter-content.ts` replaces `welcome-document.ts`, with project title, chapter title and welcome document per language, and word counts taken from the text.
+- [x] `create_project` and `start_plot` take the names as required arguments. `start_plot` rejects an empty list of beats. Both keep their ownership checks, and their RLS tests still pass.
+- [x] The web app sends the names from the language files, and the page's language when registering.
+- [x] Spanish beats are Planteamiento, Nudo, Desenlace.
 
 **Verification:**
-- [ ] `pnpm test:api:int auth projects plot`
-- [ ] `pnpm test:web auth project plot-page use-plot-mutations`
+- [x] `pnpm test:api:int auth projects plot`
+- [x] `pnpm test:web auth project plot-page use-plot-mutations`
 
 **Files:** `apps/api/src/constants/starter-content.ts`, `apps/api/src/auth/routes.ts`, `apps/api/src/db/migrations/030_starter-content-names.ts`, their tests, `auth.api.ts`, `project.api.ts`, `plot.api.ts`, their hooks, `apps/web/src/test/mocks/handlers.ts`
 **Scope:** M
@@ -189,15 +189,15 @@ Rules for every strings task (4–7):
 ### Task 12: Language selection
 
 **Acceptance criteria:**
-- [ ] Unit tests first for the picking function: saved choice; saved but unsupported; exact browser match; `es-MX` → `es-ES`; second browser language used when the first isn't supported; nothing matches → `en-GB`.
-- [ ] The first render is already in the right language, with no effect needed.
-- [ ] `AuthUser` has `locale`. A user stored before this change counts as "follow the browser".
-- [ ] Signing in applies the account's choice. Signing out goes back to the browser's language.
-- [ ] The app shell reads `locale` on start and applies a different value. If the read fails, the stored one stays.
-- [ ] `<html lang>` follows every change.
+- [x] Unit tests first for the picking function: saved choice; saved but unsupported; exact browser match; `es-MX` → `es-ES`; second browser language used when the first isn't supported; nothing matches → `en-GB`.
+- [x] The first render is already in the right language, with no effect needed.
+- [x] `AuthUser` has `locale`. A user stored before this change counts as "follow the browser".
+- [x] Signing in applies the account's choice. Signing out goes back to the browser's language.
+- [x] The app shell reads `locale` on start and applies a different value. If the read fails, the stored one stays.
+- [x] `<html lang>` follows every change.
 
 **Verification:**
-- [ ] `pnpm test:web language locale use-auth use-logout app`
+- [x] `pnpm test:web language locale use-auth use-logout app`
 
 **Files:** `apps/web/src/shared/lib/i18n.ts`, a new picking function and its test, `apps/web/src/shared/lib/auth.ts`, `apps/web/src/features/language/` (read and apply), `app.tsx`, `handlers.ts`, `fixtures.ts`
 **Scope:** M
@@ -205,15 +205,15 @@ Rules for every strings task (4–7):
 ### Task 13: Language menu
 
 **Acceptance criteria:**
-- [ ] Tests first: choosing Español changes the interface at once and saves `es-ES`; Browser default saves null; a failed save restores the last saved language and shows a toast.
-- [ ] A slow read on app start doesn't undo a pick, and two quick picks end on the second. Both tested.
-- [ ] Changing language keeps the editor's unsaved text and doesn't remount it. Tested.
-- [ ] **Language ▸** sits next to **Projects ▸** with a languages icon and radio items. Each language is written in itself with its own `lang`.
-- [ ] A story covers the open submenu in English and in Spanish.
+- [x] Tests first: choosing Español changes the interface at once and saves `es-ES`; Browser default saves null; a failed save restores the last saved language and shows a toast.
+- [x] A slow read on app start doesn't undo a pick, and two quick picks end on the second. Both tested.
+- [x] Changing language keeps the editor's unsaved text and doesn't remount it. Tested.
+- [x] **Language ▸** sits next to **Projects ▸** with a languages icon and radio items. Each language is written in itself with its own `lang`.
+- [x] A story covers the open submenu in English and in Spanish.
 
 **Verification:**
-- [ ] `pnpm test:web language sidebar-footer-actions document-page`
-- [ ] `pnpm test:storybook sidebar-footer-actions language`
+- [x] `pnpm test:web language sidebar-footer-actions document-page`
+- [x] `pnpm test:storybook sidebar-footer-actions language`
 
 **Files:** `apps/web/src/features/language/`, `sidebar-footer-actions.tsx`, `packages/ui/src/components/icon/icon.tsx`, a new story, the language files
 **Scope:** M
@@ -221,16 +221,16 @@ Rules for every strings task (4–7):
 ### Task 14: E2E, checks and finish PR 2
 
 **Acceptance criteria:**
-- [ ] One e2e journey in an `es-ES` browser: register, see Spanish starter content, type, switch to English without losing the text, reload, still English.
-- [ ] `a11y.spec.ts` scans the open Language submenu.
-- [ ] By hand, every screen, dialog and menu in Spanish, at 1280 px and at mobile width: nothing cut off, no English left. Drag announcements checked with a screen reader or the live region's text.
-- [ ] `.claude/rules/frontend.md` lists the steps to add a language.
-- [ ] `/security-review` run, with findings fixed or recorded in the PR.
-- [ ] The spec's success criteria are ticked and its status line links the PR.
+- [x] One e2e journey in an `es-ES` browser: register, see Spanish starter content, type, switch to English without losing the text, reload, still English.
+- [x] `a11y.spec.ts` scans the open Language submenu.
+- [x] By hand, every screen, dialog and menu in Spanish, at 1280 px and at mobile width: nothing cut off, no English left. Drag announcements checked with a screen reader or the live region's text.
+- [x] `.claude/rules/frontend.md` lists the steps to add a language.
+- [x] `/security-review` run, with findings fixed or recorded in the PR.
+- [x] The spec's success criteria are ticked and its status line links the PR.
 
 **Verification:**
-- [ ] `pnpm test:e2e`, `pnpm test:lighthouse`, `pnpm lint`
-- [ ] Full `pnpm test:web`, `pnpm test:api:int`, `pnpm test:storybook`
+- [x] `pnpm test:e2e`, `pnpm test:lighthouse`, `pnpm lint`
+- [x] Full `pnpm test:web`, `pnpm test:api:int`, `pnpm test:storybook`
 
 **Files:** `e2e/tests/register.spec.ts` or a new spec, `e2e/tests/a11y.spec.ts`, `.claude/rules/frontend.md`, the spec
 **Scope:** M

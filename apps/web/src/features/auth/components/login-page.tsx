@@ -16,7 +16,7 @@ import {
 } from '@ui/components/ui/card';
 
 export function LoginPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const isAuthenticated = useAtomValue(isAuthenticatedAtom);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -36,6 +36,7 @@ export function LoginPage() {
         email,
         password,
         displayName: displayName || undefined,
+        locale: i18n.language,
       });
     } else {
       login.mutate({ email, password });

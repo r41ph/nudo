@@ -186,6 +186,20 @@ export const handlers = [
     });
   }),
 
+  graphql.query('GetUserLocale', ({ variables }) => {
+    return HttpResponse.json({
+      data: { userById: { id: variables.id, locale: MOCK_USER.locale } },
+    });
+  }),
+
+  graphql.mutation('SetLocale', ({ variables }) => {
+    return HttpResponse.json({
+      data: {
+        setLocale: { user: { id: MOCK_USER.id, locale: variables.locale } },
+      },
+    });
+  }),
+
   graphql.query('GetCurrentUser', () => {
     return HttpResponse.json({
       data: { userById: MOCK_USER_SETTINGS },

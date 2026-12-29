@@ -30,7 +30,7 @@
     "replyError": "Failed to add reply.",
     "replyPlaceholder": "Reply...",
     "resolveError": "Failed to resolve discussion.",
-    "tooQuick": "You are operating too quickly, please try again later."
+    "tooQuick": "Wait a moment, the comment is still being saved."
   },
   "document": {
     "createError": "Couldn't create the document. Please try again.",
@@ -78,6 +78,10 @@
       "purple": "Purple",
       "red": "Red",
       "yellow": "Yellow"
+    },
+    "fontSize": {
+      "decrease": "Decrease font size",
+      "increase": "Increase font size"
     },
     "label": "Document content",
     "placeholder": "Type...",
@@ -134,6 +138,11 @@
     "summaryPlaceholder": "What's this about?",
     "title": "Title",
     "updated": "Updated"
+  },
+  "language": {
+    "browserDefault": "Browser default",
+    "menuLabel": "Language",
+    "saveError": "Couldn't save your language. Please try again."
   },
   "outline": {
     "actionsFor": "Actions for {{title}}",
@@ -352,13 +361,24 @@
     "toggle": "Toggle Sidebar",
     "trash": "Trash"
   },
+  "starter": {
+    "beats": {
+      "beginning": "Beginning",
+      "end": "End",
+      "middle": "Middle"
+    },
+    "chapter": "Chapter One",
+    "document": "Untitled",
+    "plotline": "Main plot"
+  },
   "status": {
     "current": "Status: {{status}}",
     "done": "Done",
     "drafting": "Drafting",
     "label": "Status",
     "none": "No status",
-    "planned": "Planned",
+    "planned": "To write",
+    "selected": "(selected)",
     "set": "Set status"
   },
   "suggestion": {

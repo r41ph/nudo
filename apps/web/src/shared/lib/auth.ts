@@ -5,6 +5,9 @@ export interface AuthUser {
   id: string;
   email: string;
   displayName: string | null;
+  // Null follows the browser. So does undefined, for a user stored before the
+  // API returned it.
+  locale?: string | null;
 }
 
 export function getToken(): string | null {
@@ -31,6 +34,11 @@ export function getStoredUser(): AuthUser | null {
 
 export function setStoredUser(user: AuthUser): void {
   localStorage.setItem(USER_KEY, JSON.stringify(user));
+}
+
+export function setStoredLocale(locale: string | null): void {
+  const user = getStoredUser();
+  if (user) setStoredUser({ ...user, locale });
 }
 
 // The server's Clear-Site-Data on logout is async and needs the request to

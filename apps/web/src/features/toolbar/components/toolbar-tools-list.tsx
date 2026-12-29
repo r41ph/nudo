@@ -20,13 +20,17 @@ export const ToolbarToolsList = memo(function ToolbarToolsList({
   onToggleTool,
 }: ToolbarToolsListProps) {
   return (
-    <div className="grid-cols-2 grid gap-4 overflow-y-auto min-h-0">
+    <div className="grid gap-4 sm:grid-cols-2 overflow-y-auto min-h-0">
       {tools.map((tool) => (
         <div
           key={tool.name}
           className="flex justify-self-stretch gap-3 items-center"
         >
-          <Icon name={tool.name as IconName} className="my-auto" />
+          <Icon
+            name={tool.name as IconName}
+            decorative
+            className="my-auto shrink-0"
+          />
           <Switch
             className="hover:cursor-pointer"
             id={tool.name}
