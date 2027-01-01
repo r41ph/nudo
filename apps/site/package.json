@@ -13,8 +13,8 @@
     "@astrojs/sitemap": "^3.7.8",
     "@nudo/ui": "workspace:*",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.5.3",
-    "satteri": "^0.11.7",
+    "astro": "^7.5.4",
+    "satteri": "^0.12.0",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
